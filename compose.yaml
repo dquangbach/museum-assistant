@@ -43,6 +43,11 @@ services:
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.1-flash-lite}
       DUT_AI_API_KEY: ${DUT_AI_API_KEY:-}
       DUT_AI_BASE_URL: ${DUT_AI_BASE_URL:-https://textembedding.dutai.io.vn}
+      RAG_CHUNK_SIZE_TOKENS: ${RAG_CHUNK_SIZE_TOKENS:-500}
+      RAG_CHUNK_OVERLAP_TOKENS: ${RAG_CHUNK_OVERLAP_TOKENS:-80}
+      RAG_EMBEDDING_INCLUDE_CONTEXT: ${RAG_EMBEDDING_INCLUDE_CONTEXT:-true}
+      RAG_HYBRID_ALPHA: ${RAG_HYBRID_ALPHA:-0.7}
+      RAG_MIN_RERANK_SCORE: ${RAG_MIN_RERANK_SCORE:-0.05}
     volumes:
       - ./Dataset:/data/Dataset:ro
     ports:

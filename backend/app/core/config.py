@@ -7,7 +7,7 @@ from sqlalchemy.engine import URL
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+    model_config = SettingsConfigDict(env_file=("../.env", ".env"), env_file_encoding="utf-8", extra="ignore")
     database_url: str = ""
     postgres_host: str = "localhost"
     postgres_user: str = "museum"
@@ -17,6 +17,13 @@ class Settings(BaseSettings):
     admin_api_key: str = ""
     gemini_api_key: str = ""
     gemini_model: str = "gemini-3.1-flash-lite"
+    dut_ai_api_key: str = ""
+    dut_ai_base_url: str = "https://textembedding.dutai.io.vn"
+    rag_chunk_size_tokens: int = 500
+    rag_chunk_overlap_tokens: int = 80
+    rag_embedding_include_context: bool = True
+    rag_hybrid_alpha: float = 0.7
+    rag_min_rerank_score: float = 0.05
     cors_origins: list[str] = []
 
     @model_validator(mode="after")

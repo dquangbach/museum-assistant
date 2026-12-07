@@ -1,0 +1,1530 @@
+{
+  "answerable_count": 8,
+  "question_count": 10,
+  "stats": {
+    "keyword": {
+      "hit_at_1": 4,
+      "hit_at_3": 6
+    },
+    "embedding": {
+      "hit_at_1": 6,
+      "hit_at_3": 7
+    },
+    "hybrid": {
+      "hit_at_1": 5,
+      "hit_at_3": 7
+    },
+    "reranking": {
+      "hit_at_1": 5,
+      "hit_at_3": 8
+    }
+  },
+  "details": [
+    {
+      "id": "EXP001",
+      "question": "Súng thần công bằng đồng tại khu trưng bày cuộc chiến 1858–1860 được phát hiện ở đâu và khi nào?",
+      "topic_id": null,
+      "answerable": true,
+      "expected_answer": "Phát hiện tại đoạn bờ biển Xuân Thiều – Nam Ô (Đà Nẵng) ngày 22/5/2019.",
+      "expected_chunk_ids": [
+        "CUR_TOPIC013_04_v1_001"
+      ],
+      "results": {
+        "keyword": [
+          "CUR_TOPIC013_03_v1_001",
+          "CUR_TOPIC013_04_v1_001",
+          "CUR_TOPIC001_01_v1_001"
+        ],
+        "embedding": [
+          "CUR_TOPIC013_04_v1_001",
+          "CUR_TOPIC013_04_v1_002",
+          "CUR_TOPIC013_03_v1_001"
+        ],
+        "hybrid": [
+          "CUR_TOPIC013_04_v1_001",
+          "CUR_TOPIC013_04_v1_002",
+          "CUR_TOPIC013_03_v1_001"
+        ],
+        "reranking": [
+          "CUR_TOPIC013_04_v1_001",
+          "CUR_TOPIC013_04_v1_002",
+          "CUR_TOPIC013_01_v1_001"
+        ]
+      },
+      "embedding_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC013_04_v1_001",
+          "score": 0.715022434598104
+        },
+        {
+          "chunk_id": "CUR_TOPIC013_04_v1_002",
+          "score": 0.5900009276674189
+        },
+        {
+          "chunk_id": "CUR_TOPIC013_03_v1_001",
+          "score": 0.4842725098163445
+        },
+        {
+          "chunk_id": "CUR_TOPIC013_01_v1_001",
+          "score": 0.47066763933733624
+        },
+        {
+          "chunk_id": "CUR_TOPIC018_03_v1_002",
+          "score": 0.464690402804723
+        },
+        {
+          "chunk_id": "CUR_TOPIC018_03_v1_001",
+          "score": 0.46267337007941806
+        },
+        {
+          "chunk_id": "CUR_TOPIC013_01_v1_002",
+          "score": 0.460802842446213
+        },
+        {
+          "chunk_id": "CUR_TOPIC013_02_v1_001",
+          "score": 0.4576871635579046
+        },
+        {
+          "chunk_id": "CUR_TOPIC028_03_v1_002",
+          "score": 0.457408680646663
+        },
+        {
+          "chunk_id": "CUR_TOPIC028_03_v1_001",
+          "score": 0.4539656757874129
+        }
+      ],
+      "hybrid_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC013_04_v1_001",
+          "score": 0.01639344262295082,
+          "cosine": 0.715022434598104,
+          "bm25": 88.69536060169051
+        },
+        {
+          "chunk_id": "CUR_TOPIC013_04_v1_002",
+          "score": 0.016129032258064516,
+          "cosine": 0.5900009276674189,
+          "bm25": 85.55974102016343
+        },
+        {
+          "chunk_id": "CUR_TOPIC013_03_v1_001",
+          "score": 0.01579861111111111,
+          "cosine": 0.4842725098163445,
+          "bm25": 59.2077350163747
+        },
+        {
+          "chunk_id": "CUR_TOPIC013_01_v1_001",
+          "score": 0.01569940476190476,
+          "cosine": 0.47066763933733624,
+          "bm25": 71.25073692731694
+        },
+        {
+          "chunk_id": "CUR_TOPIC013_01_v1_002",
+          "score": 0.015063145809414466,
+          "cosine": 0.460802842446213,
+          "bm25": 56.76294624060442
+        },
+        {
+          "chunk_id": "CUR_TOPIC013_02_v1_001",
+          "score": 0.014839572192513369,
+          "cosine": 0.4576871635579046,
+          "bm25": 41.61840608564459
+        },
+        {
+          "chunk_id": "CUR_TOPIC018_03_v1_001",
+          "score": 0.014264597191426458,
+          "cosine": 0.46267337007941806,
+          "bm25": 27.533876508684266
+        },
+        {
+          "chunk_id": "CUR_TOPIC028_03_v1_002",
+          "score": 0.01404103143233578,
+          "cosine": 0.457408680646663,
+          "bm25": 28.84724825359141
+        },
+        {
+          "chunk_id": "CUR_TOPIC028_03_v1_001",
+          "score": 0.013947368421052632,
+          "cosine": 0.4539656757874129,
+          "bm25": 28.9058137557571
+        },
+        {
+          "chunk_id": "CUR_TOPIC024_03_v1_001",
+          "score": 0.013451970914657482,
+          "cosine": 0.4336775568557717,
+          "bm25": 39.84576113794663
+        }
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "CUR_TOPIC013_04_v1_001",
+          "score": 0.9969785
+        },
+        {
+          "chunk_id": "CUR_TOPIC013_04_v1_002",
+          "score": 0.7025584
+        },
+        {
+          "chunk_id": "CUR_TOPIC013_01_v1_001",
+          "score": 0.66106576
+        }
+      ]
+    },
+    {
+      "id": "EXP002",
+      "question": "Thành Điện Hải được xây dựng lần đầu vào năm nào dưới triều vua nào?",
+      "topic_id": null,
+      "answerable": true,
+      "expected_answer": "Năm 1813 dưới triều vua Gia Long.",
+      "expected_chunk_ids": [
+        "CUR_TOPIC013_02_v1_001"
+      ],
+      "results": {
+        "keyword": [
+          "CUR_TOPIC013_02_v1_001",
+          "CUR_TOPIC001_01_v1_001",
+          "CUR_TOPIC008_01_v1_002"
+        ],
+        "embedding": [
+          "CUR_TOPIC013_02_v1_001",
+          "CUR_TOPIC001_01_v1_001",
+          "CUR_TOPIC009_01_v1_002"
+        ],
+        "hybrid": [
+          "CUR_TOPIC013_02_v1_001",
+          "CUR_TOPIC001_01_v1_001",
+          "CUR_TOPIC006_01_v1_001"
+        ],
+        "reranking": [
+          "CUR_TOPIC013_02_v1_001",
+          "CUR_TOPIC001_01_v1_001",
+          "CUR_TOPIC008_01_v1_002"
+        ]
+      },
+      "embedding_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC013_02_v1_001",
+          "score": 0.5464604804161286
+        },
+        {
+          "chunk_id": "CUR_TOPIC001_01_v1_001",
+          "score": 0.48550495150245015
+        },
+        {
+          "chunk_id": "CUR_TOPIC009_01_v1_002",
+          "score": 0.4256376497615504
+        },
+        {
+          "chunk_id": "CUR_TOPIC006_01_v1_001",
+          "score": 0.4252489591790108
+        },
+        {
+          "chunk_id": "CUR_TOPIC009_03_v1_002",
+          "score": 0.4251816213167658
+        },
+        {
+          "chunk_id": "CUR_TOPIC010_01_v1_003",
+          "score": 0.42453529748597846
+        },
+        {
+          "chunk_id": "CUR_TOPIC015_01_v1_002",
+          "score": 0.41467389746533945
+        },
+        {
+          "chunk_id": "CUR_TOPIC010_01_v1_002",
+          "score": 0.412827287069204
+        },
+        {
+          "chunk_id": "CUR_TOPIC010_01_v1_001",
+          "score": 0.4108492338579742
+        },
+        {
+          "chunk_id": "CUR_TOPIC009_02_v1_001",
+          "score": 0.41077739685255404
+        }
+      ],
+      "hybrid_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC013_02_v1_001",
+          "score": 0.01631411951348493,
+          "cosine": 0.5464604804161286,
+          "bm25": 47.12451111526324
+        },
+        {
+          "chunk_id": "CUR_TOPIC001_01_v1_001",
+          "score": 0.01597782258064516,
+          "cosine": 0.48550495150245015,
+          "bm25": 26.1625462440172
+        },
+        {
+          "chunk_id": "CUR_TOPIC006_01_v1_001",
+          "score": 0.014833603896103897,
+          "cosine": 0.4252489591790108,
+          "bm25": 20.454629399674513
+        },
+        {
+          "chunk_id": "CUR_TOPIC008_01_v1_002",
+          "score": 0.01477718771646271,
+          "cosine": 0.40879197641363463,
+          "bm25": 55.10442715900126
+        },
+        {
+          "chunk_id": "CUR_TOPIC010_01_v1_002",
+          "score": 0.013703208556149734,
+          "cosine": 0.412827287069204,
+          "bm25": 17.212194326565157
+        },
+        {
+          "chunk_id": "CUR_TOPIC008_01_v1_001",
+          "score": 0.013622664255575647,
+          "cosine": 0.39459771548475225,
+          "bm25": 37.71603573446099
+        },
+        {
+          "chunk_id": "CUR_TOPIC006_04_v1_002",
+          "score": 0.013435194942044256,
+          "cosine": 0.4064881584573601,
+          "bm25": 20.058795155337766
+        },
+        {
+          "chunk_id": "CUR_TOPIC032_01_v1_003",
+          "score": 0.012771827328789355,
+          "cosine": 0.3948216445662597,
+          "bm25": 18.96501504434073
+        },
+        {
+          "chunk_id": "CUR_TOPIC028_04_v1_002",
+          "score": 0.012333333333333333,
+          "cosine": 0.4000535089936527,
+          "bm25": 15.371613147007999
+        },
+        {
+          "chunk_id": "CUR_TOPIC031_01_v1_002",
+          "score": 0.012307692307692308,
+          "cosine": 0.37135630646958795,
+          "bm25": 25.681053917230823
+        }
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "CUR_TOPIC013_02_v1_001",
+          "score": 0.9616126
+        },
+        {
+          "chunk_id": "CUR_TOPIC001_01_v1_001",
+          "score": 0.8845451
+        },
+        {
+          "chunk_id": "CUR_TOPIC008_01_v1_002",
+          "score": 0.6589413
+        }
+      ]
+    },
+    {
+      "id": "EXP003",
+      "question": "Trận đánh của Mẹ Nhu và bảy dũng sĩ Thanh Khê diễn ra vào ngày nào và tiêu diệt bao nhiêu địch?",
+      "topic_id": null,
+      "answerable": true,
+      "expected_answer": "Ngày 26/12/1968, tiêu diệt và làm bị thương hơn 80 tên địch.",
+      "expected_chunk_ids": [
+        "CUR_TOPIC022_01_v1_001",
+        "CUR_TOPIC022_01_v1_002",
+        "CUR_TOPIC022_02_v1_001"
+      ],
+      "results": {
+        "keyword": [
+          "CUR_TOPIC021_04_v1_001",
+          "CUR_TOPIC022_01_v1_002",
+          "CUR_TOPIC018_01_v1_001"
+        ],
+        "embedding": [
+          "CUR_TOPIC022_01_v1_003",
+          "CUR_TOPIC022_01_v1_002",
+          "CUR_TOPIC022_02_v1_001"
+        ],
+        "hybrid": [
+          "CUR_TOPIC022_01_v1_003",
+          "CUR_TOPIC022_01_v1_002",
+          "CUR_TOPIC022_02_v1_001"
+        ],
+        "reranking": [
+          "CUR_TOPIC021_04_v1_001",
+          "CUR_TOPIC022_01_v1_002",
+          "CUR_TOPIC022_02_v1_001"
+        ]
+      },
+      "embedding_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC022_01_v1_003",
+          "score": 0.7301262678874785
+        },
+        {
+          "chunk_id": "CUR_TOPIC022_01_v1_002",
+          "score": 0.6889308812858259
+        },
+        {
+          "chunk_id": "CUR_TOPIC022_02_v1_001",
+          "score": 0.6698697743463572
+        },
+        {
+          "chunk_id": "CUR_TOPIC021_04_v1_001",
+          "score": 0.66138603896687
+        },
+        {
+          "chunk_id": "CUR_TOPIC022_01_v1_001",
+          "score": 0.6572526099929046
+        },
+        {
+          "chunk_id": "CUR_TOPIC022_02_v1_003",
+          "score": 0.6454416490358035
+        },
+        {
+          "chunk_id": "CUR_TOPIC021_04_v1_002",
+          "score": 0.6016048934475594
+        },
+        {
+          "chunk_id": "CUR_TOPIC022_02_v1_002",
+          "score": 0.5637668414040297
+        },
+        {
+          "chunk_id": "CUR_TOPIC018_02_v1_002",
+          "score": 0.5178667892237316
+        },
+        {
+          "chunk_id": "CUR_TOPIC018_02_v1_001",
+          "score": 0.45091020331167725
+        }
+      ],
+      "hybrid_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC022_01_v1_003",
+          "score": 0.016237314597970336,
+          "cosine": 0.7301262678874785,
+          "bm25": 132.1178892376354
+        },
+        {
+          "chunk_id": "CUR_TOPIC022_01_v1_002",
+          "score": 0.016208355367530406,
+          "cosine": 0.6889308812858259,
+          "bm25": 141.01328268716023
+        },
+        {
+          "chunk_id": "CUR_TOPIC022_02_v1_001",
+          "score": 0.01579861111111111,
+          "cosine": 0.6698697743463572,
+          "bm25": 118.74388033625439
+        },
+        {
+          "chunk_id": "CUR_TOPIC022_01_v1_001",
+          "score": 0.015607940446650124,
+          "cosine": 0.6572526099929046,
+          "bm25": 135.86621964530008
+        },
+        {
+          "chunk_id": "CUR_TOPIC021_04_v1_001",
+          "score": 0.015552884615384614,
+          "cosine": 0.66138603896687,
+          "bm25": 114.9606791803452
+        },
+        {
+          "chunk_id": "CUR_TOPIC022_02_v1_003",
+          "score": 0.015151515151515152,
+          "cosine": 0.6454416490358035,
+          "bm25": 109.82201480662701
+        },
+        {
+          "chunk_id": "CUR_TOPIC021_04_v1_002",
+          "score": 0.014859525899912202,
+          "cosine": 0.6016048934475594,
+          "bm25": 101.79091010336715
+        },
+        {
+          "chunk_id": "CUR_TOPIC022_02_v1_002",
+          "score": 0.01477172958735733,
+          "cosine": 0.5637668414040297,
+          "bm25": 102.11259566509477
+        },
+        {
+          "chunk_id": "CUR_TOPIC018_02_v1_002",
+          "score": 0.014492753623188406,
+          "cosine": 0.5178667892237316,
+          "bm25": 78.7192596769263
+        },
+        {
+          "chunk_id": "CUR_TOPIC018_02_v1_001",
+          "score": 0.014285714285714287,
+          "cosine": 0.45091020331167725,
+          "bm25": 53.156847522039584
+        }
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "CUR_TOPIC021_04_v1_001",
+          "score": 0.99949276
+        },
+        {
+          "chunk_id": "CUR_TOPIC022_01_v1_002",
+          "score": 0.9994173
+        },
+        {
+          "chunk_id": "CUR_TOPIC022_02_v1_001",
+          "score": 0.99875784
+        }
+      ]
+    },
+    {
+      "id": "EXP004",
+      "question": "Vì sao người Việt gọi đèn dầu phương Tây là Đèn dầu Hoa Kỳ?",
+      "topic_id": null,
+      "answerable": true,
+      "expected_answer": "Do hãng dầu Socony của Hoa Kỳ tặng kèm đèn cho người mua dầu hỏa.",
+      "expected_chunk_ids": [
+        "DOC003_v1_001",
+        "CUR_TOPIC038_02_v1_003"
+      ],
+      "results": {
+        "keyword": [
+          "CUR_TOPIC038_02_v1_001",
+          "CUR_TOPIC038_02_v1_002",
+          "CUR_TOPIC038_01_v1_001"
+        ],
+        "embedding": [
+          "DOC003_v1_001",
+          "CUR_TOPIC038_01_v1_003",
+          "CUR_TOPIC038_02_v1_002"
+        ],
+        "hybrid": [
+          "CUR_TOPIC038_01_v1_003",
+          "CUR_TOPIC038_02_v1_002",
+          "DOC003_v1_001"
+        ],
+        "reranking": [
+          "CUR_TOPIC038_02_v1_002",
+          "DOC003_v1_001",
+          "CUR_TOPIC038_02_v1_003"
+        ]
+      },
+      "embedding_candidates": [
+        {
+          "chunk_id": "DOC003_v1_001",
+          "score": 0.6503127512104085
+        },
+        {
+          "chunk_id": "CUR_TOPIC038_01_v1_003",
+          "score": 0.6317022612168108
+        },
+        {
+          "chunk_id": "CUR_TOPIC038_02_v1_002",
+          "score": 0.6142085555364105
+        },
+        {
+          "chunk_id": "CUR_TOPIC038_02_v1_003",
+          "score": 0.5945104457274867
+        },
+        {
+          "chunk_id": "CUR_TOPIC038_01_v1_002",
+          "score": 0.5879374705389743
+        },
+        {
+          "chunk_id": "CUR_TOPIC038_02_v1_001",
+          "score": 0.5568613407122791
+        },
+        {
+          "chunk_id": "CUR_TOPIC038_01_v1_001",
+          "score": 0.5315887641918818
+        },
+        {
+          "chunk_id": "CUR_TOPIC038_02_v1_004",
+          "score": 0.5072913610653089
+        },
+        {
+          "chunk_id": "DOC004_v1_001",
+          "score": 0.46753047160832456
+        },
+        {
+          "chunk_id": "CUR_TOPIC011_02_v1_001",
+          "score": 0.4305241092351554
+        }
+      ],
+      "hybrid_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC038_01_v1_003",
+          "score": 0.01597782258064516,
+          "cosine": 0.6317022612168108,
+          "bm25": 61.52085556688286
+        },
+        {
+          "chunk_id": "CUR_TOPIC038_02_v1_002",
+          "score": 0.015949820788530467,
+          "cosine": 0.6142085555364105,
+          "bm25": 63.732811224835075
+        },
+        {
+          "chunk_id": "DOC003_v1_001",
+          "score": 0.015887174541947928,
+          "cosine": 0.6503127512104085,
+          "bm25": 41.92821703557057
+        },
+        {
+          "chunk_id": "CUR_TOPIC038_01_v1_002",
+          "score": 0.015531135531135531,
+          "cosine": 0.5879374705389743,
+          "bm25": 62.77359030920114
+        },
+        {
+          "chunk_id": "CUR_TOPIC038_02_v1_003",
+          "score": 0.015482954545454546,
+          "cosine": 0.5945104457274867,
+          "bm25": 58.58434560452249
+        },
+        {
+          "chunk_id": "CUR_TOPIC038_01_v1_001",
+          "score": 0.015365793980915095,
+          "cosine": 0.5315887641918818,
+          "bm25": 64.78166340288755
+        },
+        {
+          "chunk_id": "CUR_TOPIC038_02_v1_001",
+          "score": 0.01522144522144522,
+          "cosine": 0.5568613407122791,
+          "bm25": 61.01695566571627
+        },
+        {
+          "chunk_id": "CUR_TOPIC038_02_v1_004",
+          "score": 0.01477172958735733,
+          "cosine": 0.5072913610653089,
+          "bm25": 47.614444405664884
+        },
+        {
+          "chunk_id": "CUR_TOPIC011_02_v1_001",
+          "score": 0.014225352112676056,
+          "cosine": 0.4305241092351554,
+          "bm25": 34.12279066821406
+        },
+        {
+          "chunk_id": "CUR_TOPIC029_04_v1_001",
+          "score": 0.01388888888888889,
+          "cosine": 0.40929660710142646,
+          "bm25": 28.369230761092304
+        }
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "CUR_TOPIC038_02_v1_002",
+          "score": 0.99054736
+        },
+        {
+          "chunk_id": "DOC003_v1_001",
+          "score": 0.98617655
+        },
+        {
+          "chunk_id": "CUR_TOPIC038_02_v1_003",
+          "score": 0.9310352
+        }
+      ]
+    },
+    {
+      "id": "EXP005",
+      "question": "Hàng rào điện tử McNamara được quân đội Mỹ triển khai tại Quảng Nam – Đà Nẵng từ thời gian nào?",
+      "topic_id": null,
+      "answerable": true,
+      "expected_answer": "Triển khai từ khoảng tháng 6/1968 tại phía tây Hòa Vang qua Điện Bàn xuống Điện Ngọc – Điện Dương.",
+      "expected_chunk_ids": [
+        "CUR_TOPIC028_04_v1_002"
+      ],
+      "results": {
+        "keyword": [
+          "CUR_TOPIC028_04_v1_002",
+          "CUR_TOPIC016_02_v1_001",
+          "CUR_TOPIC005_01_v1_002"
+        ],
+        "embedding": [
+          "CUR_TOPIC028_04_v1_002",
+          "CUR_TOPIC028_04_v1_001",
+          "CUR_TOPIC017_01_v1_001"
+        ],
+        "hybrid": [
+          "CUR_TOPIC028_04_v1_002",
+          "CUR_TOPIC028_04_v1_001",
+          "CUR_TOPIC029_04_v1_002"
+        ],
+        "reranking": [
+          "CUR_TOPIC028_04_v1_002",
+          "CUR_TOPIC028_04_v1_001",
+          "CUR_TOPIC028_03_v1_002"
+        ]
+      },
+      "embedding_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC028_04_v1_002",
+          "score": 0.7954884249153586
+        },
+        {
+          "chunk_id": "CUR_TOPIC028_04_v1_001",
+          "score": 0.6650828084688988
+        },
+        {
+          "chunk_id": "CUR_TOPIC017_01_v1_001",
+          "score": 0.5510460789197942
+        },
+        {
+          "chunk_id": "CUR_TOPIC028_03_v1_002",
+          "score": 0.5390285227778981
+        },
+        {
+          "chunk_id": "CUR_TOPIC029_04_v1_002",
+          "score": 0.5293461690837193
+        },
+        {
+          "chunk_id": "CUR_TOPIC028_03_v1_001",
+          "score": 0.5145677293027495
+        },
+        {
+          "chunk_id": "CUR_TOPIC028_02_v1_001",
+          "score": 0.5119764738674878
+        },
+        {
+          "chunk_id": "CUR_TOPIC032_01_v1_003",
+          "score": 0.5065222398297331
+        },
+        {
+          "chunk_id": "CUR_TOPIC013_02_v1_001",
+          "score": 0.5036485221375302
+        },
+        {
+          "chunk_id": "CUR_TOPIC018_03_v1_002",
+          "score": 0.5026856591925549
+        }
+      ],
+      "hybrid_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC028_04_v1_002",
+          "score": 0.01639344262295082,
+          "cosine": 0.7954884249153586,
+          "bm25": 99.41522822175145
+        },
+        {
+          "chunk_id": "CUR_TOPIC028_04_v1_001",
+          "score": 0.016129032258064516,
+          "cosine": 0.6650828084688988,
+          "bm25": 87.42803126187634
+        },
+        {
+          "chunk_id": "CUR_TOPIC029_04_v1_002",
+          "score": 0.015314685314685314,
+          "cosine": 0.5293461690837193,
+          "bm25": 38.57209552357844
+        },
+        {
+          "chunk_id": "CUR_TOPIC028_02_v1_001",
+          "score": 0.015209665955934612,
+          "cosine": 0.5119764738674878,
+          "bm25": 44.71548294015227
+        },
+        {
+          "chunk_id": "CUR_TOPIC028_03_v1_002",
+          "score": 0.01504708904109589,
+          "cosine": 0.5390285227778981,
+          "bm25": 29.601105201919424
+        },
+        {
+          "chunk_id": "CUR_TOPIC028_03_v1_001",
+          "score": 0.014606060606060605,
+          "cosine": 0.5145677293027495,
+          "bm25": 29.52713618210519
+        },
+        {
+          "chunk_id": "CUR_TOPIC017_01_v1_001",
+          "score": 0.014481897627965043,
+          "cosine": 0.5510460789197942,
+          "bm25": 24.692995594817923
+        },
+        {
+          "chunk_id": "CUR_TOPIC028_02_v1_002",
+          "score": 0.01427654109589041,
+          "cosine": 0.49434786017363397,
+          "bm25": 39.65289376385644
+        },
+        {
+          "chunk_id": "CUR_TOPIC029_04_v1_003",
+          "score": 0.01382591093117409,
+          "cosine": 0.4904005277287642,
+          "bm25": 38.70299910205597
+        },
+        {
+          "chunk_id": "CUR_TOPIC017_01_v1_002",
+          "score": 0.013130801687763713,
+          "cosine": 0.49090223331364735,
+          "bm25": 26.830423263951335
+        }
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "CUR_TOPIC028_04_v1_002",
+          "score": 0.9998586
+        },
+        {
+          "chunk_id": "CUR_TOPIC028_04_v1_001",
+          "score": 0.9137564
+        },
+        {
+          "chunk_id": "CUR_TOPIC028_03_v1_002",
+          "score": 0.12066881
+        }
+      ]
+    },
+    {
+      "id": "EXP006",
+      "question": "sung than cong thanh dien hai",
+      "topic_id": null,
+      "answerable": true,
+      "expected_answer": "Súng thần công và đạn súng thần công phát hiện trong khuôn viên thành Điện Hải năm 2008.",
+      "expected_chunk_ids": [
+        "CUR_TOPIC013_04_v1_001"
+      ],
+      "results": {
+        "keyword": [
+          "CUR_TOPIC010_02_v1_001",
+          "CUR_TOPIC015_02_v1_002",
+          "CUR_TOPIC022_02_v1_001"
+        ],
+        "embedding": [
+          "CUR_TOPIC037_02_v1_002",
+          "CUR_TOPIC014_03_v1_002",
+          "CUR_TOPIC037_02_v1_001"
+        ],
+        "hybrid": [
+          "CUR_TOPIC022_01_v1_003",
+          "CUR_TOPIC037_02_v1_003",
+          "CUR_TOPIC021_04_v1_001"
+        ],
+        "reranking": [
+          "CUR_TOPIC013_04_v1_001",
+          "CUR_TOPIC021_04_v1_001",
+          "CUR_TOPIC011_02_v1_001"
+        ]
+      },
+      "embedding_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC037_02_v1_002",
+          "score": 0.399523775633986
+        },
+        {
+          "chunk_id": "CUR_TOPIC014_03_v1_002",
+          "score": 0.39446640676923905
+        },
+        {
+          "chunk_id": "CUR_TOPIC037_02_v1_001",
+          "score": 0.3923834888575282
+        },
+        {
+          "chunk_id": "CUR_TOPIC037_02_v1_003",
+          "score": 0.39155382228011854
+        },
+        {
+          "chunk_id": "CUR_TOPIC002_02_v1_002",
+          "score": 0.39056048886847783
+        },
+        {
+          "chunk_id": "CUR_TOPIC009_04_v1_002",
+          "score": 0.3890308962727905
+        },
+        {
+          "chunk_id": "CUR_TOPIC018_04_v1_002",
+          "score": 0.3877793257787027
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_001",
+          "score": 0.3870680891127235
+        },
+        {
+          "chunk_id": "CUR_TOPIC014_04_v1_001",
+          "score": 0.3837523656182644
+        },
+        {
+          "chunk_id": "CUR_TOPIC007_03_v1_001",
+          "score": 0.37926045702236894
+        }
+      ],
+      "hybrid_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC022_01_v1_003",
+          "score": 0.014621059691482226,
+          "cosine": 0.37805178564632747,
+          "bm25": 17.611794756100284
+        },
+        {
+          "chunk_id": "CUR_TOPIC037_02_v1_003",
+          "score": 0.014095394736842105,
+          "cosine": 0.39155382228011854,
+          "bm25": 6.2161237749965625
+        },
+        {
+          "chunk_id": "CUR_TOPIC021_04_v1_001",
+          "score": 0.01355868544600939,
+          "cosine": 0.374527699851981,
+          "bm25": 12.77943114815038
+        },
+        {
+          "chunk_id": "CUR_TOPIC021_04_v1_002",
+          "score": 0.012703252032520325,
+          "cosine": 0.3705383202906749,
+          "bm25": 11.806704593121202
+        },
+        {
+          "chunk_id": "CUR_TOPIC013_04_v1_001",
+          "score": 0.012425249169435215,
+          "cosine": 0.36926215030257087,
+          "bm25": 12.846753424657742
+        },
+        {
+          "chunk_id": "CUR_TOPIC022_02_v1_002",
+          "score": 0.012040133779264214,
+          "cosine": 0.3643633588053154,
+          "bm25": 13.640922791022668
+        },
+        {
+          "chunk_id": "CUR_TOPIC011_02_v1_002",
+          "score": 0.011975308641975308,
+          "cosine": 0.371162724473946,
+          "bm25": 6.914128622315813
+        },
+        {
+          "chunk_id": "CUR_TOPIC037_02_v1_002",
+          "score": 0.011475409836065573,
+          "cosine": 0.399523775633986,
+          "bm25": 0.0
+        },
+        {
+          "chunk_id": "CUR_TOPIC014_03_v1_002",
+          "score": 0.01129032258064516,
+          "cosine": 0.39446640676923905,
+          "bm25": 0.0
+        },
+        {
+          "chunk_id": "CUR_TOPIC011_02_v1_001",
+          "score": 0.011170977011494254,
+          "cosine": 0.36881603992508316,
+          "bm25": 6.145225341620763
+        }
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "CUR_TOPIC013_04_v1_001",
+          "score": 0.13889249
+        },
+        {
+          "chunk_id": "CUR_TOPIC021_04_v1_001",
+          "score": 0.004302651
+        },
+        {
+          "chunk_id": "CUR_TOPIC011_02_v1_001",
+          "score": 0.0025577121
+        }
+      ]
+    },
+    {
+      "id": "EXP007",
+      "question": "Mộ chum Tabhing được khai quật vào năm nào và ở đâu?",
+      "topic_id": null,
+      "answerable": true,
+      "expected_answer": "Khai quật năm 1986 tại Tabhing, khu vực Bến Giằng (Nam Giang, Quảng Nam).",
+      "expected_chunk_ids": [
+        "CUR_TOPIC005_03_v1_001"
+      ],
+      "results": {
+        "keyword": [
+          "CUR_TOPIC005_03_v1_001",
+          "CUR_TOPIC005_02_v1_001",
+          "CUR_TOPIC005_02_v1_002"
+        ],
+        "embedding": [
+          "CUR_TOPIC005_03_v1_001",
+          "CUR_TOPIC006_02_v1_001",
+          "DOC002_v1_001"
+        ],
+        "hybrid": [
+          "CUR_TOPIC005_03_v1_001",
+          "CUR_TOPIC006_02_v1_001",
+          "CUR_TOPIC005_02_v1_001"
+        ],
+        "reranking": [
+          "CUR_TOPIC005_03_v1_001",
+          "CUR_TOPIC005_01_v1_002",
+          "CUR_TOPIC005_02_v1_002"
+        ]
+      },
+      "embedding_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC005_03_v1_001",
+          "score": 0.5518675242216257
+        },
+        {
+          "chunk_id": "CUR_TOPIC006_02_v1_001",
+          "score": 0.4127345935552833
+        },
+        {
+          "chunk_id": "DOC002_v1_001",
+          "score": 0.407302861470194
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_001",
+          "score": 0.40056054917365763
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_002",
+          "score": 0.39126730568662793
+        },
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.3848549555238155
+        },
+        {
+          "chunk_id": "CUR_TOPIC006_03_v1_001",
+          "score": 0.3767101943325558
+        },
+        {
+          "chunk_id": "CUR_TOPIC006_01_v1_002",
+          "score": 0.37437538070643117
+        },
+        {
+          "chunk_id": "CUR_TOPIC007_04_v1_001",
+          "score": 0.371971294860182
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_002",
+          "score": 0.36764791547178727
+        }
+      ],
+      "hybrid_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC005_03_v1_001",
+          "score": 0.01639344262295082,
+          "cosine": 0.5518675242216257,
+          "bm25": 74.36660416480366
+        },
+        {
+          "chunk_id": "CUR_TOPIC006_02_v1_001",
+          "score": 0.015905707196029777,
+          "cosine": 0.4127345935552833,
+          "bm25": 17.99553165514486
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_001",
+          "score": 0.01569940476190476,
+          "cosine": 0.40056054917365763,
+          "bm25": 32.41154192134664
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_002",
+          "score": 0.015607940446650124,
+          "cosine": 0.39126730568662793,
+          "bm25": 39.295881475076
+        },
+        {
+          "chunk_id": "DOC002_v1_001",
+          "score": 0.015522875816993464,
+          "cosine": 0.407302861470194,
+          "bm25": 13.58005906998462
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_002",
+          "score": 0.014687500000000001,
+          "cosine": 0.36764791547178727,
+          "bm25": 22.53185377586007
+        },
+        {
+          "chunk_id": "CUR_TOPIC006_01_v1_002",
+          "score": 0.013355342136854742,
+          "cosine": 0.37437538070643117,
+          "bm25": 7.967849131845843
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_001",
+          "score": 0.013097826086956522,
+          "cosine": 0.3458316762334317,
+          "bm25": 12.682773474758825
+        },
+        {
+          "chunk_id": "CUR_TOPIC001_04_v1_002",
+          "score": 0.012237762237762238,
+          "cosine": 0.32741408666739824,
+          "bm25": 15.86490712622017
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_001",
+          "score": 0.012231203294189417,
+          "cosine": 0.3368464718299609,
+          "bm25": 10.626527854242024
+        }
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "CUR_TOPIC005_03_v1_001",
+          "score": 0.99678254
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_002",
+          "score": 0.009533979
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_002",
+          "score": 0.004556468
+        }
+      ]
+    },
+    {
+      "id": "EXP008",
+      "question": "Diện tích đất nhiễm dioxin tại sân bay Đà Nẵng đã được xử lý hoàn tất là bao nhiêu ha?",
+      "topic_id": null,
+      "answerable": true,
+      "expected_answer": "32,4 ha hoàn tất xử lý vào tháng 11/2018.",
+      "expected_chunk_ids": [
+        "CUR_TOPIC028_01_v1_002"
+      ],
+      "results": {
+        "keyword": [
+          "CUR_TOPIC028_01_v1_002",
+          "CUR_TOPIC029_02_v1_001",
+          "CUR_TOPIC029_02_v1_002"
+        ],
+        "embedding": [
+          "CUR_TOPIC028_01_v1_002",
+          "CUR_TOPIC029_02_v1_002",
+          "CUR_TOPIC029_02_v1_001"
+        ],
+        "hybrid": [
+          "CUR_TOPIC028_01_v1_002",
+          "CUR_TOPIC029_02_v1_002",
+          "CUR_TOPIC029_02_v1_001"
+        ],
+        "reranking": [
+          "CUR_TOPIC029_02_v1_002",
+          "CUR_TOPIC028_01_v1_002",
+          "CUR_TOPIC029_02_v1_001"
+        ]
+      },
+      "embedding_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC028_01_v1_002",
+          "score": 0.6767112154121545
+        },
+        {
+          "chunk_id": "CUR_TOPIC029_02_v1_002",
+          "score": 0.6589113639572907
+        },
+        {
+          "chunk_id": "CUR_TOPIC029_02_v1_001",
+          "score": 0.6581048531366139
+        },
+        {
+          "chunk_id": "CUR_TOPIC029_01_v1_001",
+          "score": 0.5692034203180745
+        },
+        {
+          "chunk_id": "CUR_TOPIC029_03_v1_001",
+          "score": 0.5180913512277489
+        },
+        {
+          "chunk_id": "CUR_TOPIC003_01_v1_001",
+          "score": 0.4645075664969276
+        },
+        {
+          "chunk_id": "CUR_TOPIC002_01_v1_003",
+          "score": 0.459130125304998
+        },
+        {
+          "chunk_id": "CUR_TOPIC028_02_v1_002",
+          "score": 0.45401195300004027
+        },
+        {
+          "chunk_id": "CUR_TOPIC002_01_v1_004",
+          "score": 0.4520660674995699
+        },
+        {
+          "chunk_id": "CUR_TOPIC029_01_v1_002",
+          "score": 0.4407403876732603
+        }
+      ],
+      "hybrid_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC028_01_v1_002",
+          "score": 0.016237314597970336,
+          "cosine": 0.6767112154121545,
+          "bm25": 73.54960771203905
+        },
+        {
+          "chunk_id": "CUR_TOPIC029_02_v1_002",
+          "score": 0.016208355367530406,
+          "cosine": 0.6589113639572907,
+          "bm25": 88.6044016464007
+        },
+        {
+          "chunk_id": "CUR_TOPIC029_02_v1_001",
+          "score": 0.015949820788530467,
+          "cosine": 0.6581048531366139,
+          "bm25": 86.07361691553105
+        },
+        {
+          "chunk_id": "CUR_TOPIC029_01_v1_001",
+          "score": 0.015625,
+          "cosine": 0.5692034203180745,
+          "bm25": 41.53326766568787
+        },
+        {
+          "chunk_id": "CUR_TOPIC002_01_v1_003",
+          "score": 0.013744464490733146,
+          "cosine": 0.459130125304998,
+          "bm25": 17.907497397419558
+        },
+        {
+          "chunk_id": "CUR_TOPIC018_02_v1_001",
+          "score": 0.013473612760902766,
+          "cosine": 0.4365782493238042,
+          "bm25": 18.864328482042513
+        },
+        {
+          "chunk_id": "CUR_TOPIC028_02_v1_002",
+          "score": 0.013294117647058824,
+          "cosine": 0.45401195300004027,
+          "bm25": 16.985894478738707
+        },
+        {
+          "chunk_id": "CUR_TOPIC028_02_v1_001",
+          "score": 0.01320945945945946,
+          "cosine": 0.4319236680843345,
+          "bm25": 20.729178035589005
+        },
+        {
+          "chunk_id": "CUR_TOPIC028_01_v1_001",
+          "score": 0.012432689261957553,
+          "cosine": 0.4032198413794766,
+          "bm25": 21.586085157331635
+        },
+        {
+          "chunk_id": "CUR_TOPIC019_02_v1_002",
+          "score": 0.012193588937774984,
+          "cosine": 0.392226599092821,
+          "bm25": 23.12781173698062
+        }
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "CUR_TOPIC029_02_v1_002",
+          "score": 0.99974734
+        },
+        {
+          "chunk_id": "CUR_TOPIC028_01_v1_002",
+          "score": 0.99792707
+        },
+        {
+          "chunk_id": "CUR_TOPIC029_02_v1_001",
+          "score": 0.6489042
+        }
+      ]
+    },
+    {
+      "id": "EXP009",
+      "question": "Bảo tàng Đà Nẵng mở cửa từ mấy giờ đến mấy giờ và giá vé bao nhiêu?",
+      "topic_id": null,
+      "answerable": false,
+      "expected_answer": "Tư liệu hiện có chưa cung cấp giờ mở cửa và giá vé.",
+      "expected_chunk_ids": [],
+      "results": {
+        "keyword": [
+          "CUR_TOPIC007_01_v1_001",
+          "CUR_TOPIC010_01_v1_001",
+          "CUR_TOPIC012_01_v1_002"
+        ],
+        "embedding": [
+          "CUR_TOPIC001_01_v1_002",
+          "CUR_TOPIC001_01_v1_001",
+          "CUR_TOPIC001_02_v1_002"
+        ],
+        "hybrid": [
+          "CUR_TOPIC001_01_v1_002",
+          "CUR_TOPIC001_01_v1_001",
+          "CUR_TOPIC001_02_v1_001"
+        ],
+        "reranking": [
+          "CUR_TOPIC001_01_v1_001",
+          "CUR_TOPIC001_01_v1_002",
+          "CUR_TOPIC001_02_v1_001"
+        ]
+      },
+      "embedding_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC001_01_v1_002",
+          "score": 0.6790958300168931
+        },
+        {
+          "chunk_id": "CUR_TOPIC001_01_v1_001",
+          "score": 0.631527983818082
+        },
+        {
+          "chunk_id": "CUR_TOPIC001_02_v1_002",
+          "score": 0.5924182764327424
+        },
+        {
+          "chunk_id": "CUR_TOPIC001_02_v1_001",
+          "score": 0.591832786539623
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_001",
+          "score": 0.5716801490802529
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_001",
+          "score": 0.5678941293240837
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_002",
+          "score": 0.5664130438489493
+        },
+        {
+          "chunk_id": "CUR_TOPIC001_04_v1_001",
+          "score": 0.5626535518063168
+        },
+        {
+          "chunk_id": "CUR_TOPIC001_04_v1_002",
+          "score": 0.5614113844382437
+        },
+        {
+          "chunk_id": "CUR_TOPIC018_01_v1_002",
+          "score": 0.5594105520234799
+        }
+      ],
+      "hybrid_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC001_01_v1_002",
+          "score": 0.015953021776364082,
+          "cosine": 0.6790958300168931,
+          "bm25": 23.382145678888666
+        },
+        {
+          "chunk_id": "CUR_TOPIC001_01_v1_001",
+          "score": 0.015905707196029777,
+          "cosine": 0.631527983818082,
+          "bm25": 24.5782908544952
+        },
+        {
+          "chunk_id": "CUR_TOPIC001_02_v1_001",
+          "score": 0.015776209677419356,
+          "cosine": 0.591832786539623,
+          "bm25": 27.73465728533514
+        },
+        {
+          "chunk_id": "CUR_TOPIC001_02_v1_002",
+          "score": 0.01511111111111111,
+          "cosine": 0.5924182764327424,
+          "bm25": 20.10413321021487
+        },
+        {
+          "chunk_id": "CUR_TOPIC001_04_v1_001",
+          "score": 0.01457983193277311,
+          "cosine": 0.5626535518063168,
+          "bm25": 21.843727527848216
+        },
+        {
+          "chunk_id": "CUR_TOPIC021_01_v1_002",
+          "score": 0.014146959459459459,
+          "cosine": 0.545442069714058,
+          "bm25": 25.2896040157169
+        },
+        {
+          "chunk_id": "CUR_TOPIC021_01_v1_001",
+          "score": 0.01351981351981352,
+          "cosine": 0.5341452881311544,
+          "bm25": 23.873653879338068
+        },
+        {
+          "chunk_id": "CUR_TOPIC001_04_v1_002",
+          "score": 0.013237711041386522,
+          "cosine": 0.5614113844382437,
+          "bm25": 15.829393532708373
+        },
+        {
+          "chunk_id": "CUR_TOPIC008_02_v1_001",
+          "score": 0.013210594315245478,
+          "cosine": 0.5511139835122446,
+          "bm25": 16.859401904172497
+        },
+        {
+          "chunk_id": "CUR_TOPIC001_03_v1_001",
+          "score": 0.012526728439059158,
+          "cosine": 0.5197297685364416,
+          "bm25": 28.641897403128457
+        }
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "CUR_TOPIC001_01_v1_001",
+          "score": 0.6135079
+        },
+        {
+          "chunk_id": "CUR_TOPIC001_01_v1_002",
+          "score": 0.4405617
+        },
+        {
+          "chunk_id": "CUR_TOPIC001_02_v1_001",
+          "score": 0.22485028
+        }
+      ]
+    },
+    {
+      "id": "EXP010",
+      "question": "Món mì Quảng có nguồn gốc từ năm nào?",
+      "topic_id": null,
+      "answerable": false,
+      "expected_answer": "Tư liệu trưng bày hiện tại không đề cập nguồn gốc món mì Quảng.",
+      "expected_chunk_ids": [],
+      "results": {
+        "keyword": [
+          "CUR_TOPIC007_03_v1_001",
+          "CUR_TOPIC026_03_v1_002",
+          "CUR_TOPIC001_04_v1_001"
+        ],
+        "embedding": [
+          "CUR_TOPIC033_01_v1_001",
+          "CUR_TOPIC037_02_v1_001",
+          "CUR_TOPIC014_02_v1_001"
+        ],
+        "hybrid": [
+          "CUR_TOPIC033_01_v1_001",
+          "CUR_TOPIC014_02_v1_001",
+          "CUR_TOPIC006_01_v1_002"
+        ],
+        "reranking": [
+          "CUR_TOPIC033_01_v1_001",
+          "CUR_TOPIC001_04_v1_002",
+          "CUR_TOPIC007_03_v1_002"
+        ]
+      },
+      "embedding_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC033_01_v1_001",
+          "score": 0.43448203893924864
+        },
+        {
+          "chunk_id": "CUR_TOPIC037_02_v1_001",
+          "score": 0.4203844039300417
+        },
+        {
+          "chunk_id": "CUR_TOPIC014_02_v1_001",
+          "score": 0.41456341765398597
+        },
+        {
+          "chunk_id": "CUR_TOPIC006_04_v1_002",
+          "score": 0.41386388531133417
+        },
+        {
+          "chunk_id": "CUR_TOPIC015_01_v1_002",
+          "score": 0.409450662021323
+        },
+        {
+          "chunk_id": "CUR_TOPIC006_01_v1_002",
+          "score": 0.4083599124061379
+        },
+        {
+          "chunk_id": "CUR_TOPIC012_02_v1_003",
+          "score": 0.4050560129293131
+        },
+        {
+          "chunk_id": "DOC002_v1_001",
+          "score": 0.404221483991157
+        },
+        {
+          "chunk_id": "CUR_TOPIC037_02_v1_003",
+          "score": 0.4035951316155637
+        },
+        {
+          "chunk_id": "CUR_TOPIC037_02_v1_002",
+          "score": 0.39985942018987186
+        }
+      ],
+      "hybrid_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC033_01_v1_001",
+          "score": 0.015642076502732243,
+          "cosine": 0.43448203893924864,
+          "bm25": 13.550779457125124
+        },
+        {
+          "chunk_id": "CUR_TOPIC014_02_v1_001",
+          "score": 0.014481897627965043,
+          "cosine": 0.41456341765398597,
+          "bm25": 9.763999606576803
+        },
+        {
+          "chunk_id": "CUR_TOPIC006_01_v1_002",
+          "score": 0.014403528960490986,
+          "cosine": 0.4083599124061379,
+          "bm25": 11.025220393566814
+        },
+        {
+          "chunk_id": "CUR_TOPIC007_03_v1_002",
+          "score": 0.013435878428465529,
+          "cosine": 0.39560185897453837,
+          "bm25": 13.562515687051022
+        },
+        {
+          "chunk_id": "CUR_TOPIC037_02_v1_002",
+          "score": 0.013333333333333334,
+          "cosine": 0.39985942018987186,
+          "bm25": 9.763182472514163
+        },
+        {
+          "chunk_id": "CUR_TOPIC035_01_v1_002",
+          "score": 0.012870462870462871,
+          "cosine": 0.3941344679803563,
+          "bm25": 11.198340355644891
+        },
+        {
+          "chunk_id": "CUR_TOPIC033_04_v1_001",
+          "score": 0.012742424242424243,
+          "cosine": 0.3963044168501718,
+          "bm25": 9.852690186129912
+        },
+        {
+          "chunk_id": "CUR_TOPIC001_04_v1_002",
+          "score": 0.012616487455197133,
+          "cosine": 0.3813994115198752,
+          "bm25": 29.43199264343881
+        },
+        {
+          "chunk_id": "CUR_TOPIC014_02_v1_002",
+          "score": 0.011938997821350762,
+          "cosine": 0.38618073763427996,
+          "bm25": 10.922851246928115
+        },
+        {
+          "chunk_id": "CUR_TOPIC024_03_v1_001",
+          "score": 0.011860759493670886,
+          "cosine": 0.3927871120483102,
+          "bm25": 8.896571957648879
+        }
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "CUR_TOPIC033_01_v1_001",
+          "score": 0.30225185
+        },
+        {
+          "chunk_id": "CUR_TOPIC001_04_v1_002",
+          "score": 0.0016329593
+        },
+        {
+          "chunk_id": "CUR_TOPIC007_03_v1_002",
+          "score": 0.0011265439
+        }
+      ]
+    }
+  ],
+  "candidate_limit": 10,
+  "hybrid_alpha": 0.7,
+  "created_at": "2026-11-30T15:29:32.670711+00:00",
+  "source_sha256": "bf90277b7a1d8436807de832b84aeb99740c2c732a665192e450ab3cd45286bf",
+  "embedding_model": "BAAI/bge-m3",
+  "embedded_field": "contextual_v1",
+  "scope": "verified"
+}

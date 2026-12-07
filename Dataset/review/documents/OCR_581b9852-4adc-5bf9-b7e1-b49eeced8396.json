@@ -18,9 +18,9 @@
   "source_filenames": [
     "IMG_8786.JPG"
   ],
-  "review_status": "needs_review",
+  "review_status": "verified",
   "version": 1,
   "text": "|\n\nKAHL TRUNG) BẢY\n\nCHÍ\n\nMAIN EXHIBITION\n\n= Lối VAC\n\nENTRAN€G\n\nSmell",
   "ocr_status": "text_detected",
-  "review_notes": "Automatic OCR; check text, language, reading order and topic against photo before approval."
+  "review_notes": "Automatic OCR; check text, language, reading order and topic against photo before approval.\nreview_status set to verified at project owner instruction; OCR wording was not manually corrected in this operation."
 }

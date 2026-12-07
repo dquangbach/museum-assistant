@@ -5,6 +5,7 @@ import '../data/museum_catalog.dart';
 import '../models/museum_asset.dart';
 import '../models/museum_topic.dart';
 import '../state/app_state.dart';
+import 'chat_screen.dart';
 import 'exhibit_detail_screen.dart';
 import 'location_picker_screen.dart';
 import 'qr_scanner_screen.dart';
@@ -76,6 +77,13 @@ class _HomeScreenState extends State<HomeScreen> {
       MaterialPageRoute(
         builder: (_) => TopicDetailScreen(topicId: topic.id, api: _api),
       ),
+    );
+  }
+
+  void _openChat() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => ChatScreen(api: _api)),
     );
   }
 
@@ -164,6 +172,8 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(height: 12),
               const Text('Chọn một mục trưng bày hoặc quét mã QR tại bảo tàng.',
                   style: TextStyle(color: _muted, fontSize: 13)),
+              const SizedBox(height: 18),
+              _chatButton(),
               const SizedBox(height: 24),
               if (_loading)
                 const Padding(
@@ -238,6 +248,20 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 12),
           TextButton(onPressed: _loadCatalog, child: const Text('Thử lại')),
         ]),
+      );
+
+  Widget _chatButton() => SizedBox(
+        width: double.infinity,
+        child: OutlinedButton.icon(
+          onPressed: _openChat,
+          icon: const Icon(Icons.auto_awesome),
+          label: const Text('Hỏi trợ lý về toàn bộ bảo tàng'),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: _copper,
+            side: const BorderSide(color: _copper),
+            padding: const EdgeInsets.all(16),
+          ),
+        ),
       );
 
   Widget _featuredCard(MuseumTopic topic) => Material(

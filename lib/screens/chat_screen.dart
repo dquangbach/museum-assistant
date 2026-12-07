@@ -2,16 +2,9 @@ import 'package:flutter/material.dart';
 import '../data/museum_api.dart';
 
 class ChatScreen extends StatefulWidget {
-  final String topicId;
-  final String topicName;
   final MuseumCatalogApi? api;
 
-  const ChatScreen({
-    super.key,
-    required this.topicId,
-    required this.topicName,
-    this.api,
-  });
+  const ChatScreen({super.key, this.api});
 
   @override
   State<ChatScreen> createState() => _ChatScreenState();
@@ -33,7 +26,7 @@ class _ChatScreenState extends State<ChatScreen> {
       {
         'isUser': false,
         'text':
-            'Bạn có thể hỏi về "${widget.topicName}". Trợ lý chỉ dùng tư liệu đã được xác minh; nếu chưa có đủ nguồn, trợ lý sẽ báo rõ.',
+            'Bạn có thể hỏi về toàn bộ chủ đề trong bảo tàng. Trợ lý dựa trên tư liệu đã được duyệt và sẽ báo nếu nguồn chưa đủ.',
       },
     ];
   }
@@ -55,7 +48,7 @@ class _ChatScreenState extends State<ChatScreen> {
     _textController.clear();
     _scrollToBottom();
     try {
-      final result = await _api.askQuestion(query, topicId: widget.topicId);
+      final result = await _api.askQuestion(query);
       if (!mounted) return;
       setState(() {
         _messages.add({
@@ -99,9 +92,9 @@ class _ChatScreenState extends State<ChatScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFF121212),
       appBar: AppBar(
-        title: Text(
-          widget.topicName,
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+        title: const Text(
+          'Trợ lý bảo tàng',
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
         ),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
@@ -111,7 +104,7 @@ class _ChatScreenState extends State<ChatScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            // Banner ngữ cảnh hiện vật phong cách Dark-Luxury
+            // Banner chat tìm kiếm trên toàn bộ kho tư liệu.
             Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
@@ -127,10 +120,10 @@ class _ChatScreenState extends State<ChatScreen> {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  Expanded(
+                  const Expanded(
                     child: Text(
-                      'Hỏi đáp chủ đề • ${widget.topicName}',
-                      style: const TextStyle(
+                      'Hỏi đáp trên toàn bộ kho tư liệu',
+                      style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: Color(0xFF8E8E93),
@@ -270,7 +263,7 @@ class _ChatScreenState extends State<ChatScreen> {
                         style:
                             const TextStyle(color: Colors.white, fontSize: 13),
                         decoration: const InputDecoration(
-                          hintText: 'Hỏi về chủ đề này...',
+                          hintText: 'Hỏi về bảo tàng hoặc một chủ đề...',
                           hintStyle:
                               TextStyle(fontSize: 13, color: Color(0xFF666666)),
                           border: InputBorder.none,

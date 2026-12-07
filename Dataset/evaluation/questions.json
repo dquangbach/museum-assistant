@@ -13,7 +13,7 @@
     "topic_id": "TOPIC005",
     "answerable": true,
     "expected_answer": "Hậu Xá, Tam Mỹ và Vườn Đình Khuê Bắc.",
-    "expected_chunk_ids": ["DOC002_v1_002"]
+    "expected_chunk_ids": ["DOC002_v1_001", "CUR_TOPIC005_01_v1_001", "CUR_TOPIC005_01_v1_002", "CUR_TOPIC005_02_v1_001", "CUR_TOPIC005_03_v1_001"]
   },
   {
     "id": "Q003",
@@ -37,7 +37,7 @@
     "topic_id": "TOPIC005",
     "answerable": true,
     "expected_answer": "Vùng cửa sông và ven biển.",
-    "expected_chunk_ids": ["DOC001_v1_002"]
+    "expected_chunk_ids": ["DOC001_v1_001", "CUR_TOPIC005_01_v1_001", "CUR_TOPIC005_01_v1_002"]
   },
   {
     "id": "Q006",
@@ -45,7 +45,7 @@
     "topic_id": "TOPIC005",
     "answerable": true,
     "expected_answer": "Táng thức bằng mộ chum.",
-    "expected_chunk_ids": ["DOC002_v1_001"]
+    "expected_chunk_ids": ["DOC002_v1_001", "CUR_TOPIC005_03_v1_001"]
   },
   {
     "id": "Q007",
@@ -53,7 +53,7 @@
     "topic_id": "TOPIC005",
     "answerable": true,
     "expected_answer": "Theo bảng thuyết minh, khoảng 3.000 đến 3.500 năm cách nay.",
-    "expected_chunk_ids": ["DOC001_v1_003"]
+    "expected_chunk_ids": ["DOC001_v1_001", "CUR_TOPIC005_02_v1_001"]
   },
   {
     "id": "Q008",
@@ -61,7 +61,7 @@
     "topic_id": "TOPIC005",
     "answerable": true,
     "expected_answer": "Kỹ thuật làm thủy tinh nhân tạo với kiểu dáng và màu sắc phong phú.",
-    "expected_chunk_ids": ["DOC002_v1_001"]
+    "expected_chunk_ids": ["DOC002_v1_001", "CUR_TOPIC005_04_v1_002"]
   },
   {
     "id": "Q009",

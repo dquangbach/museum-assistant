@@ -1,0 +1,82 @@
+[
+  {
+    "id": "EXP001",
+    "question": "Súng thần công bằng đồng tại khu trưng bày cuộc chiến 1858–1860 được phát hiện ở đâu và khi nào?",
+    "topic_id": null,
+    "answerable": true,
+    "expected_answer": "Phát hiện tại đoạn bờ biển Xuân Thiều – Nam Ô (Đà Nẵng) ngày 22/5/2019.",
+    "expected_chunk_ids": ["CUR_TOPIC013_04_v1_001"]
+  },
+  {
+    "id": "EXP002",
+    "question": "Thành Điện Hải được xây dựng lần đầu vào năm nào dưới triều vua nào?",
+    "topic_id": null,
+    "answerable": true,
+    "expected_answer": "Năm 1813 dưới triều vua Gia Long.",
+    "expected_chunk_ids": ["CUR_TOPIC013_02_v1_001"]
+  },
+  {
+    "id": "EXP003",
+    "question": "Trận đánh của Mẹ Nhu và bảy dũng sĩ Thanh Khê diễn ra vào ngày nào và tiêu diệt bao nhiêu địch?",
+    "topic_id": null,
+    "answerable": true,
+    "expected_answer": "Ngày 26/12/1968, tiêu diệt và làm bị thương hơn 80 tên địch.",
+    "expected_chunk_ids": ["CUR_TOPIC022_01_v1_001", "CUR_TOPIC022_01_v1_002", "CUR_TOPIC022_02_v1_001"]
+  },
+  {
+    "id": "EXP004",
+    "question": "Vì sao người Việt gọi đèn dầu phương Tây là Đèn dầu Hoa Kỳ?",
+    "topic_id": null,
+    "answerable": true,
+    "expected_answer": "Do hãng dầu Socony của Hoa Kỳ tặng kèm đèn cho người mua dầu hỏa.",
+    "expected_chunk_ids": ["DOC003_v1_001", "CUR_TOPIC038_02_v1_003"]
+  },
+  {
+    "id": "EXP005",
+    "question": "Hàng rào điện tử McNamara được quân đội Mỹ triển khai tại Quảng Nam – Đà Nẵng từ thời gian nào?",
+    "topic_id": null,
+    "answerable": true,
+    "expected_answer": "Triển khai từ khoảng tháng 6/1968 tại phía tây Hòa Vang qua Điện Bàn xuống Điện Ngọc – Điện Dương.",
+    "expected_chunk_ids": ["CUR_TOPIC028_04_v1_002"]
+  },
+  {
+    "id": "EXP006",
+    "question": "sung than cong thanh dien hai",
+    "topic_id": null,
+    "answerable": true,
+    "expected_answer": "Súng thần công và đạn súng thần công phát hiện trong khuôn viên thành Điện Hải năm 2008.",
+    "expected_chunk_ids": ["CUR_TOPIC013_04_v1_001"]
+  },
+  {
+    "id": "EXP007",
+    "question": "Mộ chum Tabhing được khai quật vào năm nào và ở đâu?",
+    "topic_id": null,
+    "answerable": true,
+    "expected_answer": "Khai quật năm 1986 tại Tabhing, khu vực Bến Giằng (Nam Giang, Quảng Nam).",
+    "expected_chunk_ids": ["CUR_TOPIC005_03_v1_001"]
+  },
+  {
+    "id": "EXP008",
+    "question": "Diện tích đất nhiễm dioxin tại sân bay Đà Nẵng đã được xử lý hoàn tất là bao nhiêu ha?",
+    "topic_id": null,
+    "answerable": true,
+    "expected_answer": "32,4 ha hoàn tất xử lý vào tháng 11/2018.",
+    "expected_chunk_ids": ["CUR_TOPIC028_01_v1_002"]
+  },
+  {
+    "id": "EXP009",
+    "question": "Bảo tàng Đà Nẵng mở cửa từ mấy giờ đến mấy giờ và giá vé bao nhiêu?",
+    "topic_id": null,
+    "answerable": false,
+    "expected_answer": "Tư liệu hiện có chưa cung cấp giờ mở cửa và giá vé.",
+    "expected_chunk_ids": []
+  },
+  {
+    "id": "EXP010",
+    "question": "Món mì Quảng có nguồn gốc từ năm nào?",
+    "topic_id": null,
+    "answerable": false,
+    "expected_answer": "Tư liệu trưng bày hiện tại không đề cập nguồn gốc món mì Quảng.",
+    "expected_chunk_ids": []
+  }
+]

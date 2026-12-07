@@ -120,7 +120,10 @@ class MuseumCatalogApi {
           .postUrl(_url('chat'))
           .timeout(const Duration(seconds: 8));
       request.headers.contentType = ContentType.json;
-      request.write(jsonEncode({'question': question, 'topic_id': topicId}));
+      request.write(jsonEncode({
+        'question': question,
+        if (topicId != null) 'topic_id': topicId,
+      }));
       final response =
           await request.close().timeout(const Duration(seconds: 35));
       final body = await utf8.decoder.bind(response).join();

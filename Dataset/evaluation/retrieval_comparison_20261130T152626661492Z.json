@@ -1,0 +1,1434 @@
+{
+  "answerable_count": 7,
+  "question_count": 10,
+  "stats": {
+    "keyword": {
+      "hit_at_1": 4,
+      "hit_at_3": 7
+    },
+    "embedding": {
+      "hit_at_1": 7,
+      "hit_at_3": 7
+    },
+    "hybrid": {
+      "hit_at_1": 7,
+      "hit_at_3": 7
+    },
+    "reranking": {
+      "hit_at_1": 7,
+      "hit_at_3": 7
+    }
+  },
+  "details": [
+    {
+      "id": "Q001",
+      "question": "Người cổ ở Bàu Dũ sinh sống bằng phương thức nào?",
+      "topic_id": "TOPIC005",
+      "answerable": true,
+      "expected_answer": "Người cổ sinh sống chủ yếu bằng săn bắt và hái lượm.",
+      "expected_chunk_ids": [
+        "DOC001_v1_001"
+      ],
+      "results": {
+        "keyword": [
+          "DOC001_v1_001",
+          "CUR_TOPIC005_01_v1_001",
+          "CUR_TOPIC005_03_v1_001"
+        ],
+        "embedding": [
+          "DOC001_v1_001",
+          "CUR_TOPIC005_01_v1_001",
+          "CUR_TOPIC005_02_v1_001"
+        ],
+        "hybrid": [
+          "DOC001_v1_001",
+          "CUR_TOPIC005_01_v1_001",
+          "CUR_TOPIC005_02_v1_001"
+        ],
+        "reranking": [
+          "DOC001_v1_001",
+          "CUR_TOPIC005_01_v1_001",
+          "DOC002_v1_001"
+        ]
+      },
+      "embedding_candidates": [
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.5501251799512292
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_001",
+          "score": 0.45765202753523926
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_001",
+          "score": 0.4180690503417833
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_001",
+          "score": 0.4140238080287037
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_03_v1_001",
+          "score": 0.4099068360499569
+        },
+        {
+          "chunk_id": "DOC002_v1_001",
+          "score": 0.3989477676530465
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_002",
+          "score": 0.38715471483329444
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_002",
+          "score": 0.37526297294985583
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_002",
+          "score": 0.30647384964913277
+        }
+      ],
+      "hybrid_candidates": [
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.01639344262295082,
+          "cosine": 0.5501251799512292,
+          "bm25": 15.428979299831195
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_001",
+          "score": 0.01605222734254992,
+          "cosine": 0.45765202753523926,
+          "bm25": 8.39882736566386
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_001",
+          "score": 0.01579861111111111,
+          "cosine": 0.4180690503417833,
+          "bm25": 4.163581109766082
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_03_v1_001",
+          "score": 0.015607940446650124,
+          "cosine": 0.4099068360499569,
+          "bm25": 9.974329556925756
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_001",
+          "score": 0.015482954545454546,
+          "cosine": 0.4140238080287037,
+          "bm25": 3.3057750387587213
+        },
+        {
+          "chunk_id": "DOC002_v1_001",
+          "score": 0.015083672546359114,
+          "cosine": 0.3989477676530465,
+          "bm25": 3.03368766727844
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_002",
+          "score": 0.015063145809414466,
+          "cosine": 0.38715471483329444,
+          "bm25": 3.3108383627112072
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_002",
+          "score": 0.014641943734015346,
+          "cosine": 0.37526297294985583,
+          "bm25": 2.370719620064127
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_002",
+          "score": 0.014556692242114238,
+          "cosine": 0.30647384964913277,
+          "bm25": 2.590678391055273
+        }
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.99449426
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_001",
+          "score": 0.63326526
+        },
+        {
+          "chunk_id": "DOC002_v1_001",
+          "score": 0.004082207
+        }
+      ]
+    },
+    {
+      "id": "Q002",
+      "question": "Các di chỉ Sa Huỳnh tiêu biểu gồm những nơi nào?",
+      "topic_id": "TOPIC005",
+      "answerable": true,
+      "expected_answer": "Hậu Xá, Tam Mỹ và Vườn Đình Khuê Bắc.",
+      "expected_chunk_ids": [
+        "DOC002_v1_001",
+        "CUR_TOPIC005_01_v1_001",
+        "CUR_TOPIC005_01_v1_002",
+        "CUR_TOPIC005_02_v1_001",
+        "CUR_TOPIC005_03_v1_001"
+      ],
+      "results": {
+        "keyword": [
+          "CUR_TOPIC005_03_v1_001",
+          "CUR_TOPIC005_04_v1_001",
+          "DOC002_v1_001"
+        ],
+        "embedding": [
+          "DOC002_v1_001",
+          "CUR_TOPIC005_01_v1_002",
+          "DOC001_v1_001"
+        ],
+        "hybrid": [
+          "DOC002_v1_001",
+          "CUR_TOPIC005_01_v1_002",
+          "CUR_TOPIC005_02_v1_001"
+        ],
+        "reranking": [
+          "DOC002_v1_001",
+          "DOC001_v1_001",
+          "CUR_TOPIC005_01_v1_002"
+        ]
+      },
+      "embedding_candidates": [
+        {
+          "chunk_id": "DOC002_v1_001",
+          "score": 0.6330520865523703
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_002",
+          "score": 0.5892187563973679
+        },
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.5665876158783334
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_002",
+          "score": 0.5321931647845419
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_03_v1_001",
+          "score": 0.5129972363504012
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_001",
+          "score": 0.4983162345154275
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_001",
+          "score": 0.49801435975414987
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_001",
+          "score": 0.49527908295814593
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_002",
+          "score": 0.43623702399427255
+        }
+      ],
+      "hybrid_candidates": [
+        {
+          "chunk_id": "DOC002_v1_001",
+          "score": 0.01609079445145019,
+          "cosine": 0.6330520865523703,
+          "bm25": 5.707760564258173
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_002",
+          "score": 0.015767934520943667,
+          "cosine": 0.5892187563973679,
+          "bm25": 3.4411307632455346
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_001",
+          "score": 0.015524093392945852,
+          "cosine": 0.4983162345154275,
+          "bm25": 9.791801009184006
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_002",
+          "score": 0.015482954545454546,
+          "cosine": 0.5321931647845419,
+          "bm25": 4.911359564751972
+        },
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.015458937198067632,
+          "cosine": 0.5665876158783334,
+          "bm25": 3.163694585433898
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_03_v1_001",
+          "score": 0.01545673076923077,
+          "cosine": 0.5129972363504012,
+          "bm25": 6.09787463361982
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_001",
+          "score": 0.015209665955934612,
+          "cosine": 0.49801435975414987,
+          "bm25": 7.082563531192248
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_002",
+          "score": 0.01498363721365124,
+          "cosine": 0.43623702399427255,
+          "bm25": 9.68888690895403
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_001",
+          "score": 0.014705882352941176,
+          "cosine": 0.49527908295814593,
+          "bm25": 3.1650246926235646
+        }
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "DOC002_v1_001",
+          "score": 0.99815875
+        },
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.8711424
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_002",
+          "score": 0.8520195
+        }
+      ]
+    },
+    {
+      "id": "Q003",
+      "question": "Di chỉ Bàu Dũ được phát hiện bởi nhà khảo cổ nào?",
+      "topic_id": "TOPIC005",
+      "answerable": false,
+      "expected_answer": "Tư liệu hiện có chưa nêu nhà khảo cổ phát hiện di chỉ Bàu Dũ.",
+      "expected_chunk_ids": [],
+      "results": {
+        "keyword": [
+          "CUR_TOPIC005_01_v1_001",
+          "CUR_TOPIC005_02_v1_001",
+          "CUR_TOPIC005_03_v1_001"
+        ],
+        "embedding": [
+          "DOC001_v1_001",
+          "CUR_TOPIC005_02_v1_001",
+          "CUR_TOPIC005_01_v1_001"
+        ],
+        "hybrid": [
+          "CUR_TOPIC005_02_v1_001",
+          "DOC001_v1_001",
+          "CUR_TOPIC005_01_v1_001"
+        ],
+        "reranking": [
+          "DOC001_v1_001",
+          "CUR_TOPIC005_01_v1_001",
+          "CUR_TOPIC005_02_v1_001"
+        ]
+      },
+      "embedding_candidates": [
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.48892916449167023
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_001",
+          "score": 0.44001126154154574
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_001",
+          "score": 0.4028833776745907
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_03_v1_001",
+          "score": 0.37561202616015016
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_002",
+          "score": 0.36125478604387357
+        },
+        {
+          "chunk_id": "DOC002_v1_001",
+          "score": 0.35518815353717476
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_002",
+          "score": 0.35015289598605104
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_001",
+          "score": 0.29733673678329053
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_002",
+          "score": 0.22533705043817948
+        }
+      ],
+      "hybrid_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_001",
+          "score": 0.016208355367530406,
+          "cosine": 0.44001126154154574,
+          "bm25": 15.607490598818039
+        },
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.016162909836065574,
+          "cosine": 0.48892916449167023,
+          "bm25": 6.646241627550966
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_001",
+          "score": 0.015873015873015872,
+          "cosine": 0.4028833776745907,
+          "bm25": 7.175300216628907
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_002",
+          "score": 0.015607940446650124,
+          "cosine": 0.36125478604387357,
+          "bm25": 13.797434027367604
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_03_v1_001",
+          "score": 0.015482954545454546,
+          "cosine": 0.37561202616015016,
+          "bm25": 2.7561770276666144
+        },
+        {
+          "chunk_id": "DOC002_v1_001",
+          "score": 0.01501782531194296,
+          "cosine": 0.35518815353717476,
+          "bm25": 1.6937522817152217
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_002",
+          "score": 0.014925373134328356,
+          "cosine": 0.35015289598605104,
+          "bm25": 2.362013080575223
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_001",
+          "score": 0.01490950226244344,
+          "cosine": 0.29733673678329053,
+          "bm25": 3.1196299767887736
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_002",
+          "score": 0.014492753623188406,
+          "cosine": 0.22533705043817948,
+          "bm25": 0.8322601544800232
+        }
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.6441033
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_001",
+          "score": 0.5979854
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_001",
+          "score": 0.010237232
+        }
+      ]
+    },
+    {
+      "id": "Q004",
+      "question": "Người xưa tại Bàu Dũ kiếm thức ăn bằng cách nào?",
+      "topic_id": "TOPIC005",
+      "answerable": true,
+      "expected_answer": "Chủ yếu bằng săn bắt và hái lượm.",
+      "expected_chunk_ids": [
+        "DOC001_v1_001"
+      ],
+      "results": {
+        "keyword": [
+          "CUR_TOPIC005_01_v1_001",
+          "DOC001_v1_001",
+          "CUR_TOPIC005_03_v1_001"
+        ],
+        "embedding": [
+          "DOC001_v1_001",
+          "CUR_TOPIC005_01_v1_001",
+          "CUR_TOPIC005_03_v1_001"
+        ],
+        "hybrid": [
+          "DOC001_v1_001",
+          "CUR_TOPIC005_01_v1_001",
+          "CUR_TOPIC005_03_v1_001"
+        ],
+        "reranking": [
+          "DOC001_v1_001",
+          "CUR_TOPIC005_01_v1_001",
+          "DOC002_v1_001"
+        ]
+      },
+      "embedding_candidates": [
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.5079176466131932
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_001",
+          "score": 0.4249070823697552
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_03_v1_001",
+          "score": 0.40756856501005423
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_001",
+          "score": 0.4046522868729891
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_002",
+          "score": 0.3840257871702447
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_001",
+          "score": 0.38251553561872426
+        },
+        {
+          "chunk_id": "DOC002_v1_001",
+          "score": 0.37336889900205994
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_002",
+          "score": 0.3484009213432345
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_002",
+          "score": 0.2779552005985239
+        }
+      ],
+      "hybrid_candidates": [
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.01631411951348493,
+          "cosine": 0.5079176466131932,
+          "bm25": 10.847790561786235
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_001",
+          "score": 0.01605222734254992,
+          "cosine": 0.4249070823697552,
+          "bm25": 10.661516755818454
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_03_v1_001",
+          "score": 0.016029143897996357,
+          "cosine": 0.40756856501005423,
+          "bm25": 13.596059562942907
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_001",
+          "score": 0.015625,
+          "cosine": 0.4046522868729891,
+          "bm25": 4.085156810156168
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_002",
+          "score": 0.015117056856187291,
+          "cosine": 0.3840257871702447,
+          "bm25": 0.13489679685316358
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_001",
+          "score": 0.015083672546359114,
+          "cosine": 0.38251553561872426,
+          "bm25": 2.3992544399125233
+        },
+        {
+          "chunk_id": "DOC002_v1_001",
+          "score": 0.014993215739484395,
+          "cosine": 0.37336889900205994,
+          "bm25": 2.9330777977378903
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_002",
+          "score": 0.014760312151616498,
+          "cosine": 0.2779552005985239,
+          "bm25": 3.28929501182308
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_002",
+          "score": 0.014705882352941176,
+          "cosine": 0.3484009213432345,
+          "bm25": 0.7086416020817489
+        }
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.7258828
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_001",
+          "score": 0.13306908
+        },
+        {
+          "chunk_id": "DOC002_v1_001",
+          "score": 0.0025237303
+        }
+      ]
+    },
+    {
+      "id": "Q005",
+      "question": "Cư dân Sa Huỳnh thường định cư ở những khu vực nào?",
+      "topic_id": "TOPIC005",
+      "answerable": true,
+      "expected_answer": "Vùng cửa sông và ven biển.",
+      "expected_chunk_ids": [
+        "DOC001_v1_001",
+        "CUR_TOPIC005_01_v1_001",
+        "CUR_TOPIC005_01_v1_002"
+      ],
+      "results": {
+        "keyword": [
+          "CUR_TOPIC005_03_v1_001",
+          "CUR_TOPIC005_02_v1_001",
+          "CUR_TOPIC005_01_v1_001"
+        ],
+        "embedding": [
+          "CUR_TOPIC005_01_v1_002",
+          "DOC002_v1_001",
+          "DOC001_v1_001"
+        ],
+        "hybrid": [
+          "CUR_TOPIC005_01_v1_002",
+          "DOC001_v1_001",
+          "DOC002_v1_001"
+        ],
+        "reranking": [
+          "CUR_TOPIC005_01_v1_002",
+          "DOC001_v1_001",
+          "CUR_TOPIC005_01_v1_001"
+        ]
+      },
+      "embedding_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_002",
+          "score": 0.5602452860535917
+        },
+        {
+          "chunk_id": "DOC002_v1_001",
+          "score": 0.5563174663624296
+        },
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.5190035059158017
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_002",
+          "score": 0.46770440280762476
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_001",
+          "score": 0.45848220952115365
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_001",
+          "score": 0.45678233421193365
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_03_v1_001",
+          "score": 0.44402097109167704
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_001",
+          "score": 0.40383975069376227
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_002",
+          "score": 0.36896242813001057
+        }
+      ],
+      "hybrid_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_002",
+          "score": 0.015953021776364082,
+          "cosine": 0.5602452860535917,
+          "bm25": 3.3419361855929957
+        },
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.015726495726495725,
+          "cosine": 0.5190035059158017,
+          "bm25": 4.740491696785158
+        },
+        {
+          "chunk_id": "DOC002_v1_001",
+          "score": 0.015638148667601683,
+          "cosine": 0.5563174663624296,
+          "bm25": 1.983281752330729
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_001",
+          "score": 0.015531135531135531,
+          "cosine": 0.45848220952115365,
+          "bm25": 6.7530480613989035
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_03_v1_001",
+          "score": 0.015365793980915095,
+          "cosine": 0.44402097109167704,
+          "bm25": 9.238565433737886
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_002",
+          "score": 0.015349264705882354,
+          "cosine": 0.46770440280762476,
+          "bm25": 2.639979524490003
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_001",
+          "score": 0.015151515151515152,
+          "cosine": 0.45678233421193365,
+          "bm25": 4.633273143306892
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_001",
+          "score": 0.015132827324478178,
+          "cosine": 0.40383975069376227,
+          "bm25": 7.493936469055789
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_002",
+          "score": 0.014832427536231884,
+          "cosine": 0.36896242813001057,
+          "bm25": 6.252537456422151
+        }
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_002",
+          "score": 0.61856776
+        },
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.5712379
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_001",
+          "score": 0.35540584
+        }
+      ]
+    },
+    {
+      "id": "Q006",
+      "question": "Người Sa Huỳnh chôn người chết theo hình thức gì?",
+      "topic_id": "TOPIC005",
+      "answerable": true,
+      "expected_answer": "Táng thức bằng mộ chum.",
+      "expected_chunk_ids": [
+        "DOC002_v1_001",
+        "CUR_TOPIC005_03_v1_001"
+      ],
+      "results": {
+        "keyword": [
+          "CUR_TOPIC005_03_v1_001",
+          "DOC001_v1_001",
+          "CUR_TOPIC005_01_v1_001"
+        ],
+        "embedding": [
+          "CUR_TOPIC005_03_v1_001",
+          "DOC002_v1_001",
+          "DOC001_v1_001"
+        ],
+        "hybrid": [
+          "CUR_TOPIC005_03_v1_001",
+          "DOC001_v1_001",
+          "DOC002_v1_001"
+        ],
+        "reranking": [
+          "CUR_TOPIC005_03_v1_001",
+          "DOC002_v1_001",
+          "DOC001_v1_001"
+        ]
+      },
+      "embedding_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC005_03_v1_001",
+          "score": 0.6227901399096245
+        },
+        {
+          "chunk_id": "DOC002_v1_001",
+          "score": 0.5805129883049693
+        },
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.5179027815525848
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_001",
+          "score": 0.5057213210721836
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_002",
+          "score": 0.5052694670111535
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_002",
+          "score": 0.4784221918835758
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_001",
+          "score": 0.4288655993842737
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_001",
+          "score": 0.4271703936447123
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_002",
+          "score": 0.41390931626016464
+        }
+      ],
+      "hybrid_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC005_03_v1_001",
+          "score": 0.01639344262295082,
+          "cosine": 0.6227901399096245,
+          "bm25": 17.41674007330422
+        },
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.015949820788530467,
+          "cosine": 0.5179027815525848,
+          "bm25": 7.896943535837405
+        },
+        {
+          "chunk_id": "DOC002_v1_001",
+          "score": 0.015702087286527514,
+          "cosine": 0.5805129883049693,
+          "bm25": 3.511387745274862
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_001",
+          "score": 0.015415111940298508,
+          "cosine": 0.5057213210721836,
+          "bm25": 3.7941703014416435
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_002",
+          "score": 0.015151515151515152,
+          "cosine": 0.4784221918835758,
+          "bm25": 4.533711095175799
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_002",
+          "score": 0.015117056856187291,
+          "cosine": 0.5052694670111535,
+          "bm25": 1.3313180084989207
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_001",
+          "score": 0.015063145809414466,
+          "cosine": 0.4288655993842737,
+          "bm25": 4.781832510144748
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_001",
+          "score": 0.014981617647058824,
+          "cosine": 0.4271703936447123,
+          "bm25": 4.841395894205127
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_002",
+          "score": 0.014906832298136646,
+          "cosine": 0.41390931626016464,
+          "bm25": 5.178823517478294
+        }
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "CUR_TOPIC005_03_v1_001",
+          "score": 0.9825287
+        },
+        {
+          "chunk_id": "DOC002_v1_001",
+          "score": 0.5404156
+        },
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.27897486
+        }
+      ]
+    },
+    {
+      "id": "Q007",
+      "question": "Di chỉ Vườn Đình Khuê Bắc có niên đại bao nhiêu năm?",
+      "topic_id": "TOPIC005",
+      "answerable": true,
+      "expected_answer": "Theo bảng thuyết minh, khoảng 3.000 đến 3.500 năm cách nay.",
+      "expected_chunk_ids": [
+        "DOC001_v1_001",
+        "CUR_TOPIC005_02_v1_001"
+      ],
+      "results": {
+        "keyword": [
+          "CUR_TOPIC005_02_v1_001",
+          "CUR_TOPIC005_02_v1_002",
+          "CUR_TOPIC005_03_v1_001"
+        ],
+        "embedding": [
+          "CUR_TOPIC005_02_v1_001",
+          "CUR_TOPIC005_02_v1_002",
+          "DOC001_v1_001"
+        ],
+        "hybrid": [
+          "CUR_TOPIC005_02_v1_001",
+          "CUR_TOPIC005_02_v1_002",
+          "DOC001_v1_001"
+        ],
+        "reranking": [
+          "CUR_TOPIC005_02_v1_001",
+          "DOC001_v1_001",
+          "CUR_TOPIC005_02_v1_002"
+        ]
+      },
+      "embedding_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_001",
+          "score": 0.6950323581138416
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_002",
+          "score": 0.6019314268358996
+        },
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.46485244805219506
+        },
+        {
+          "chunk_id": "DOC002_v1_001",
+          "score": 0.4368560848179439
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_001",
+          "score": 0.41985317697110247
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_002",
+          "score": 0.4012593340286791
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_03_v1_001",
+          "score": 0.36432528710184453
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_001",
+          "score": 0.32360414363928885
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_002",
+          "score": 0.24073772201784216
+        }
+      ],
+      "hybrid_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_001",
+          "score": 0.01639344262295082,
+          "cosine": 0.6950323581138416,
+          "bm25": 28.203814690824384
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_002",
+          "score": 0.016129032258064516,
+          "cosine": 0.6019314268358996,
+          "bm25": 27.78612553236669
+        },
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.015873015873015872,
+          "cosine": 0.46485244805219506,
+          "bm25": 7.427313907198573
+        },
+        {
+          "chunk_id": "DOC002_v1_001",
+          "score": 0.015625,
+          "cosine": 0.4368560848179439,
+          "bm25": 6.776026836405553
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_001",
+          "score": 0.015180995475113122,
+          "cosine": 0.41985317697110247,
+          "bm25": 3.0038217131928633
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_002",
+          "score": 0.015083672546359114,
+          "cosine": 0.4012593340286791,
+          "bm25": 3.106686435457579
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_03_v1_001",
+          "score": 0.015063145809414466,
+          "cosine": 0.36432528710184453,
+          "bm25": 5.4853714809180465
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_001",
+          "score": 0.014839572192513369,
+          "cosine": 0.32360414363928885,
+          "bm25": 4.069928378237069
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_002",
+          "score": 0.014492753623188406,
+          "cosine": 0.24073772201784216,
+          "bm25": 0.7592949921829117
+        }
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_001",
+          "score": 0.9999292
+        },
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.9969537
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_002",
+          "score": 0.986426
+        }
+      ]
+    },
+    {
+      "id": "Q008",
+      "question": "Văn hóa Sa Huỳnh có thành tựu nổi bật nào về chế tác thủy tinh?",
+      "topic_id": "TOPIC005",
+      "answerable": true,
+      "expected_answer": "Kỹ thuật làm thủy tinh nhân tạo với kiểu dáng và màu sắc phong phú.",
+      "expected_chunk_ids": [
+        "DOC002_v1_001",
+        "CUR_TOPIC005_04_v1_002"
+      ],
+      "results": {
+        "keyword": [
+          "CUR_TOPIC005_04_v1_001",
+          "CUR_TOPIC005_04_v1_002",
+          "DOC002_v1_001"
+        ],
+        "embedding": [
+          "CUR_TOPIC005_04_v1_002",
+          "DOC002_v1_001",
+          "CUR_TOPIC005_04_v1_001"
+        ],
+        "hybrid": [
+          "CUR_TOPIC005_04_v1_002",
+          "DOC002_v1_001",
+          "CUR_TOPIC005_04_v1_001"
+        ],
+        "reranking": [
+          "DOC002_v1_001",
+          "CUR_TOPIC005_04_v1_002",
+          "CUR_TOPIC005_01_v1_002"
+        ]
+      },
+      "embedding_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_002",
+          "score": 0.6810157650370022
+        },
+        {
+          "chunk_id": "DOC002_v1_001",
+          "score": 0.6517819900837876
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_001",
+          "score": 0.6008787282344266
+        },
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.5054581339608747
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_002",
+          "score": 0.49851945833849487
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_03_v1_001",
+          "score": 0.496600756521776
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_001",
+          "score": 0.43063148164975673
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_001",
+          "score": 0.4039095919508382
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_002",
+          "score": 0.39967641764729445
+        }
+      ],
+      "hybrid_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_002",
+          "score": 0.01639344262295082,
+          "cosine": 0.6810157650370022,
+          "bm25": 15.679819747130379
+        },
+        {
+          "chunk_id": "DOC002_v1_001",
+          "score": 0.01605222734254992,
+          "cosine": 0.6517819900837876,
+          "bm25": 10.648908133130087
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_001",
+          "score": 0.015949820788530467,
+          "cosine": 0.6008787282344266,
+          "bm25": 13.774789499180875
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_002",
+          "score": 0.01545673076923077,
+          "cosine": 0.49851945833849487,
+          "bm25": 6.152666840655563
+        },
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.015415111940298508,
+          "cosine": 0.5054581339608747,
+          "bm25": 4.963504641173521
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_001",
+          "score": 0.015063145809414466,
+          "cosine": 0.43063148164975673,
+          "bm25": 5.319937760655666
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_03_v1_001",
+          "score": 0.01501782531194296,
+          "cosine": 0.496600756521776,
+          "bm25": 4.821058031966874
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_001",
+          "score": 0.014839572192513369,
+          "cosine": 0.4039095919508382,
+          "bm25": 5.029410959249215
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_002",
+          "score": 0.014492753623188406,
+          "cosine": 0.39967641764729445,
+          "bm25": 4.5757118615863375
+        }
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "DOC002_v1_001",
+          "score": 0.99543935
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_002",
+          "score": 0.9782622
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_002",
+          "score": 0.46028876
+        }
+      ]
+    },
+    {
+      "id": "Q009",
+      "question": "Giá vé tham quan bảo tàng là bao nhiêu?",
+      "topic_id": "TOPIC005",
+      "answerable": false,
+      "expected_answer": "Tư liệu hiện có chưa cung cấp giá vé.",
+      "expected_chunk_ids": [],
+      "results": {
+        "keyword": [
+          "CUR_TOPIC005_02_v1_002",
+          "CUR_TOPIC005_04_v1_001",
+          "CUR_TOPIC005_01_v1_001"
+        ],
+        "embedding": [
+          "CUR_TOPIC005_02_v1_001",
+          "CUR_TOPIC005_01_v1_001",
+          "CUR_TOPIC005_02_v1_002"
+        ],
+        "hybrid": [
+          "CUR_TOPIC005_02_v1_001",
+          "CUR_TOPIC005_02_v1_002",
+          "CUR_TOPIC005_01_v1_001"
+        ],
+        "reranking": [
+          "CUR_TOPIC005_03_v1_001",
+          "CUR_TOPIC005_04_v1_001",
+          "CUR_TOPIC005_01_v1_001"
+        ]
+      },
+      "embedding_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_001",
+          "score": 0.4475608210217478
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_001",
+          "score": 0.4353397333389338
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_002",
+          "score": 0.42651672055171536
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_001",
+          "score": 0.42253338516208017
+        },
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.4009027770580356
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_03_v1_001",
+          "score": 0.3816743486550279
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_002",
+          "score": 0.38154872587813043
+        },
+        {
+          "chunk_id": "DOC002_v1_001",
+          "score": 0.37874272303032713
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_002",
+          "score": 0.3583261586681851
+        }
+      ],
+      "hybrid_candidates": [
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_001",
+          "score": 0.016162909836065574,
+          "cosine": 0.4475608210217478,
+          "bm25": 3.731834904383109
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_002",
+          "score": 0.016029143897996357,
+          "cosine": 0.42651672055171536,
+          "bm25": 8.822922320256396
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_001",
+          "score": 0.015905707196029777,
+          "cosine": 0.4353397333389338,
+          "bm25": 3.0532222287020483
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_001",
+          "score": 0.01569940476190476,
+          "cosine": 0.42253338516208017,
+          "bm25": 3.9381437874678475
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_03_v1_001",
+          "score": 0.015444770283479962,
+          "cosine": 0.3816743486550279,
+          "bm25": 4.980259374597912
+        },
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.015180995475113122,
+          "cosine": 0.4009027770580356,
+          "bm25": 0.43583907241496195
+        },
+        {
+          "chunk_id": "DOC002_v1_001",
+          "score": 0.014839572192513369,
+          "cosine": 0.37874272303032713,
+          "bm25": 2.822065007898918
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_002",
+          "score": 0.014795587280986372,
+          "cosine": 0.38154872587813043,
+          "bm25": 0.32864598816344215
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_002",
+          "score": 0.014622539476530392,
+          "cosine": 0.3583261586681851,
+          "bm25": 1.2977896326242695
+        }
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "CUR_TOPIC005_03_v1_001",
+          "score": 0.013947354
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_001",
+          "score": 0.0031906068
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_001",
+          "score": 0.0029719393
+        }
+      ]
+    },
+    {
+      "id": "Q010",
+      "question": "Di chỉ Bàu Dũ đã phát hiện tổng cộng bao nhiêu bộ di cốt người?",
+      "topic_id": "TOPIC005",
+      "answerable": false,
+      "expected_answer": "Tư liệu hiện có chưa nêu tổng số bộ di cốt người.",
+      "expected_chunk_ids": [],
+      "results": {
+        "keyword": [
+          "DOC001_v1_001",
+          "CUR_TOPIC005_01_v1_001",
+          "CUR_TOPIC005_02_v1_001"
+        ],
+        "embedding": [
+          "DOC001_v1_001",
+          "CUR_TOPIC005_02_v1_001",
+          "CUR_TOPIC005_01_v1_001"
+        ],
+        "hybrid": [
+          "DOC001_v1_001",
+          "CUR_TOPIC005_02_v1_001",
+          "CUR_TOPIC005_01_v1_001"
+        ],
+        "reranking": [
+          "CUR_TOPIC005_01_v1_001",
+          "DOC001_v1_001",
+          "CUR_TOPIC005_02_v1_001"
+        ]
+      },
+      "embedding_candidates": [
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.48877269978240706
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_001",
+          "score": 0.43872434398342647
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_001",
+          "score": 0.4139755878955767
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_03_v1_001",
+          "score": 0.3906381534614518
+        },
+        {
+          "chunk_id": "DOC002_v1_001",
+          "score": 0.3820155868951281
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_002",
+          "score": 0.35553287886091284
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_002",
+          "score": 0.35176611649247286
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_001",
+          "score": 0.3510234224661502
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_002",
+          "score": 0.28147673063739775
+        }
+      ],
+      "hybrid_candidates": [
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.01631411951348493,
+          "cosine": 0.48877269978240706,
+          "bm25": 12.166965197613234
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_001",
+          "score": 0.016208355367530406,
+          "cosine": 0.43872434398342647,
+          "bm25": 14.51302584610624
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_001",
+          "score": 0.015873015873015872,
+          "cosine": 0.4139755878955767,
+          "bm25": 11.601780988548624
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_03_v1_001",
+          "score": 0.015349264705882354,
+          "cosine": 0.3906381534614518,
+          "bm25": 4.952606975915617
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_002",
+          "score": 0.01513526119402985,
+          "cosine": 0.35176611649247286,
+          "bm25": 9.611267214255937
+        },
+        {
+          "chunk_id": "DOC002_v1_001",
+          "score": 0.015117056856187291,
+          "cosine": 0.3820155868951281,
+          "bm25": 2.840307401562576
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_002",
+          "score": 0.015083672546359114,
+          "cosine": 0.35553287886091284,
+          "bm25": 5.4527044103634825
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_001",
+          "score": 0.01490950226244344,
+          "cosine": 0.3510234224661502,
+          "bm25": 6.062191785194012
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_04_v1_002",
+          "score": 0.01469038208168643,
+          "cosine": 0.28147673063739775,
+          "bm25": 5.757430266238913
+        }
+      ],
+      "reranking_scores": [
+        {
+          "chunk_id": "CUR_TOPIC005_01_v1_001",
+          "score": 0.4132192
+        },
+        {
+          "chunk_id": "DOC001_v1_001",
+          "score": 0.2531492
+        },
+        {
+          "chunk_id": "CUR_TOPIC005_02_v1_001",
+          "score": 0.003865416
+        }
+      ]
+    }
+  ],
+  "candidate_limit": 20,
+  "hybrid_alpha": 0.7,
+  "created_at": "2026-11-30T15:26:26.661492+00:00",
+  "source_sha256": "bf90277b7a1d8436807de832b84aeb99740c2c732a665192e450ab3cd45286bf",
+  "embedding_model": "BAAI/bge-m3",
+  "embedded_field": "contextual_v1",
+  "scope": "verified"
+}

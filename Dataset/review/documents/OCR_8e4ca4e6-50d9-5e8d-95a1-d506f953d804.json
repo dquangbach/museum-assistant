@@ -18,9 +18,9 @@
   "source_filenames": [
     "IMG_8887.JPG"
   ],
-  "review_status": "needs_review",
+  "review_status": "verified",
   "version": 1,
   "text": "ome\n\nmobs BS ta\n\n1. Xe may Gobel, 1950\n\n4. Dai, thé ky 20\n\nGobel motorbike, 1950\n\nRadio, 20\" century\n\n2. Tivi, thé ky 20\n\n5. Máy anh, thế kỷ 20\n\nTelevision, 20\" century\n\nCamera, 20% century\n\n3. May Akai, thé ky 20\n\nAkai music player, 20\" century\n\n——",
   "ocr_status": "text_detected",
-  "review_notes": "Automatic OCR; check text, language, reading order and topic against photo before approval."
+  "review_notes": "Automatic OCR; check text, language, reading order and topic against photo before approval.\nreview_status set to verified at project owner instruction; OCR wording was not manually corrected in this operation."
 }
