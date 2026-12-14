@@ -113,8 +113,7 @@ Always record: timestamp, current agent, progress, test results, and exact next 
 
 ## Current Task
 
-- README đã mô tả narration đã thêm, Android integration và quy trình demo cho thành viên dùng MacBook/Flutter.
-- Trạng thái Android: Flutter 3.50.3, Android SDK 36 và JDK 17 build được APK debug. ADB chưa thấy thiết bị; emulator AVD thiếu dung lượng để boot. `lib/data/museum_api.dart` nhận `--dart-define=API_BASE_URL=...`; Android emulator dùng `http://10.0.2.2:8002`, điện thoại thật dùng IP LAN/domain backend.
+- Đã thêm CI bằng GitHub Actions cho Flutter, backend, RAG và Docker khi push mọi nhánh/PR vào `main`; job Flutter build APK debug làm artifact, không tự deploy server. README ghi cách xem artifact và bật required status checks. Workflow chưa chạy trên GitHub vì chưa được commit/push.
 
 ---
 
@@ -161,9 +160,9 @@ Always record: timestamp, current agent, progress, test results, and exact next 
 
 ## Last Checkpoint
 
-- **Timestamp**: `2026-12-14 17:52` (Asia/Ho_Chi_Minh)
+- **Timestamp**: `2026-12-15 00:23` (Asia/Ho_Chi_Minh)
 - **Agent**: Codex
-- **Status**: README có phần tổng quan narration (38 topic, tiếng Việt, status approved, TTS on-device), Android integration và hướng dẫn Mac setup/backend/run, URL emulator/điện thoại thật, build/cài APK cùng checklist demo catalog, TTS, QR, chat. Xác nhận TTS không dùng API ngoài; chat cần `GEMINI_API_KEY`.
-- **Modified Files**: `README.md`, `AGENTS.md`. Các thay đổi Android/narration và dữ liệu người dùng có sẵn được giữ nguyên.
-- **Test Results**: `git diff --check -- README.md AGENTS.md` PASS. Không chạy app tests vì lượt này chỉ cập nhật tài liệu. Các luồng Android thật chưa được xác minh do chưa có thiết bị kết nối.
-- **Exact Next Action**: Thành viên Mac làm theo README để chạy demo; khi có Android thật bật USB debugging, cài và kiểm thử catalog, QR, chat, TTS để hoàn tất xác minh mục 3.2.
+- **Status**: Đã thêm `.github/workflows/ci.yml`: push mọi nhánh, PR vào `main`, manual dispatch; Flutter analyze/test + APK debug artifact 7 ngày, backend pytest, RAG unittest, Compose config + build api/rag. Không có deploy hay secrets. README hướng dẫn trigger, jobs, artifact và branch protection.
+- **Modified Files**: `.github/workflows/ci.yml`, `README.md`, `AGENTS.md`; không sửa code sản phẩm.
+- **Test Results**: `git diff --check -- .github/workflows/ci.yml README.md AGENTS.md` PASS. Chưa chạy tests hoặc GitHub Actions tại máy; cần commit/push để workflow chạy lần đầu.
+- **Exact Next Action**: Stage thay đổi liên quan, commit và push nhánh hiện tại; sau đó xem tab GitHub Actions để kiểm tra lần chạy đầu và tải APK artifact.

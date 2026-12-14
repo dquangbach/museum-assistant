@@ -2,6 +2,18 @@
 
 Ứng dụng Flutter hỗ trợ tham quan Bảo tàng Đà Nẵng. Danh mục nhóm, mục trưng bày, mô tả và ảnh được tải từ FastAPI/PostgreSQL. Checkpoint xác nhận vị trí vẫn là dữ liệu mẫu trên điện thoại; chưa có sơ đồ chỉ đường thật.
 
+## CI tự động trên GitHub
+
+Workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) tự chạy khi có **push lên bất kỳ nhánh nào**, khi mở/cập nhật Pull Request vào `main`, hoặc khi được chạy thủ công trong tab **Actions**. Các job chạy song song để:
+
+- chạy `flutter analyze`, `flutter test` và build APK Android debug;
+- chạy pytest cho backend và unittest cho RAG (không cần database, API key hay dịch vụ bên ngoài);
+- kiểm tra Docker Compose và build image `api` + `rag`.
+
+Khi job Flutter thành công, APK `museum-assistant-android-debug` được lưu thành artifact của lần chạy workflow trong 7 ngày; tải trong **Actions → chọn lần chạy → Artifacts**. APK CI trỏ tới backend của Android Emulator (`http://10.0.2.2:8002`), không phải địa chỉ để cài lên điện thoại thật. Workflow chỉ kiểm tra và tạo artifact; **không đăng nhập server, không triển khai ứng dụng và không cần secrets**.
+
+Để bắt buộc CI xanh trước khi gộp PR vào `main`, quản trị viên repo cần bật rule bảo vệ nhánh `main` trong GitHub **Settings → Branches/Rulesets** và chọn các status checks của job `Flutter checks and Android APK`, `Backend tests`, `RAG tests` và `Docker configuration and builds`. Chọn các check sau khi workflow chạy thành công ít nhất một lần.
+
 ## Tính năng thuyết minh và Android
 
 - **Thuyết minh TTS:** app có 38 bản narration tiếng Việt gắn với `TOPIC001`–`TOPIC038` trong `assets/narration/narrations.json`; các bản hiện có mang `review_status: approved`. Đây là nội dung cho chủ đề trưng bày, chưa phải narration riêng cho từng hiện vật. App chỉ tải bản được đánh dấu duyệt.
