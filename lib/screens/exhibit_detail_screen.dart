@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import '../data/museum_api.dart';
 import '../models/museum_asset.dart';
 import '../models/museum_topic.dart';
+import '../data/narration_repository.dart';
+import '../models/museum_narration.dart';
+import '../services/narration_tts_service.dart';
 
 /// Chi tiết một mục trưng bày, không phải một hiện vật đơn lẻ.
 class TopicDetailScreen extends StatefulWidget {
@@ -22,6 +25,18 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
   static const _muted = Color(0xFF8E8E93);
 
   late final MuseumCatalogApi _api;
+  late final NarrationRepository _narrationRepository;
+  late final NarrationTtsService _ttsService;
+
+  List<MuseumNarration> _approvedNarrations = [];
+  MuseumNarration? _selectedNarration;
+  String _selectedLanguage = 'vi';
+  String? _ttsLocale;
+  List<Map<String, String>> _voices = [];
+  Map<String, String>? _selectedVoice;
+  String? _narrationMessage;
+  bool _isSpeaking = false;
+  bool _isPaused = false;
   MuseumTopic? _topic;
   List<MuseumAsset> _assets = [];
   String? _error;
@@ -31,7 +46,48 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
   void initState() {
     super.initState();
     _api = widget.api ?? MuseumCatalogApi();
+    _narrationRepository = NarrationRepository();
+    _ttsService = NarrationTtsService();
+    _ttsService.setStartHandler(() {
+      if (!mounted) return;
+      setState(() {
+        _isSpeaking = true;
+        _isPaused = false;
+      });
+    });
+
+    _ttsService.setCompletionHandler(() {
+      if (!mounted) return;
+      setState(() {
+        _isSpeaking = false;
+        _isPaused = false;
+      });
+    });
+
+    _ttsService.setPauseHandler(() {
+      if (!mounted) return;
+      setState(() => _isPaused = true);
+    });
+
+    _ttsService.setContinueHandler(() {
+      if (!mounted) return;
+      setState(() {
+        _isSpeaking = true;
+        _isPaused = false;
+      });
+    });
+
+    _ttsService.setErrorHandler((message) {
+      if (!mounted) return;
+      setState(() {
+        _isSpeaking = false;
+        _isPaused = false;
+        _narrationMessage = 'Không phát được thuyết minh.';
+      });
+    });
+
     _load();
+    _loadNarrations();
   }
 
   Future<void> _load() async {
@@ -55,6 +111,155 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
         _loading = false;
       });
     }
+  }
+
+  Future<void> _loadNarrations() async {
+    try {
+      final allNarrations = await _narrationRepository.loadApprovedNarrations();
+
+      final topicNarrations = allNarrations
+          .where((item) => item.topicId == widget.topicId)
+          .toList();
+
+      final deviceLanguages = await _ttsService.getAvailableLanguages();
+
+      final selectedLanguage =
+          topicNarrations.isEmpty ? 'vi' : topicNarrations.first.language;
+
+      MuseumNarration? narration;
+      for (final item in topicNarrations) {
+        if (item.language.toLowerCase() == selectedLanguage.toLowerCase()) {
+          narration = item;
+          break;
+        }
+      }
+
+      final locale = _findDeviceLocale(selectedLanguage, deviceLanguages);
+      final voices = locale == null
+          ? <Map<String, String>>[]
+          : await _ttsService.getVoices(locale);
+
+      if (!mounted) return;
+
+      setState(() {
+        _approvedNarrations = topicNarrations;
+        _selectedLanguage = selectedLanguage;
+        _selectedNarration = narration;
+        _ttsLocale = locale;
+        _voices = voices;
+        _selectedVoice = voices.isEmpty ? null : voices.first;
+
+        if (narration == null) {
+          _narrationMessage = 'Mục này chưa có thuyết minh được duyệt.';
+        } else if (locale == null) {
+          _narrationMessage = 'Thiết bị chưa có giọng đọc cho ngôn ngữ này.';
+        } else {
+          _narrationMessage = null;
+        }
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _narrationMessage = 'Không tải được nội dung thuyết minh.';
+      });
+    }
+  }
+
+  String? _findDeviceLocale(String language, List<String> deviceLanguages) {
+    for (final locale in deviceLanguages) {
+      final normalized = locale.toLowerCase();
+      final requested = language.toLowerCase();
+
+      if (normalized == requested || normalized.startsWith('$requested-')) {
+        return locale;
+      }
+    }
+    return null;
+  }
+
+  Future<void> _playNarration() async {
+    final narration = _selectedNarration;
+    final locale = _ttsLocale;
+
+    if (narration == null || locale == null) {
+      setState(() {
+        _narrationMessage ??= 'Chưa có thuyết minh hoặc giọng đọc phù hợp.';
+      });
+      return;
+    }
+
+    final started = await _ttsService.speak(
+      text: narration.text,
+      language: locale,
+      voice: _selectedVoice,
+    );
+
+    if (!started && mounted) {
+      setState(() {
+        _isSpeaking = false;
+        _narrationMessage = 'Thiết bị không phát được thuyết minh này.';
+      });
+    }
+  }
+
+  Future<void> _pauseNarration() async {
+    await _ttsService.pause();
+    if (mounted) setState(() => _isPaused = true);
+  }
+
+  Future<void> _resumeNarration() async {
+    final narration = _selectedNarration;
+    final locale = _ttsLocale;
+    if (narration == null || locale == null) return;
+
+    await _ttsService.speak(
+      text: narration.text,
+      language: locale,
+      voice: _selectedVoice,
+    );
+  }
+
+  Future<void> _stopNarration() async {
+    await _ttsService.stop();
+    if (!mounted) return;
+    setState(() {
+      _isSpeaking = false;
+      _isPaused = false;
+    });
+  }
+
+  Future<void> _selectNarrationLanguage(String language) async {
+    await _stopNarration();
+
+    MuseumNarration? narration;
+    for (final item in _approvedNarrations) {
+      if (item.language == language) {
+        narration = item;
+        break;
+      }
+    }
+
+    final locale = _findDeviceLocale(
+      language,
+      await _ttsService.getAvailableLanguages(),
+    );
+    final voices = locale == null
+        ? <Map<String, String>>[]
+        : await _ttsService.getVoices(locale);
+
+    if (!mounted) return;
+    setState(() {
+      _selectedLanguage = language;
+      _selectedNarration = narration;
+      _ttsLocale = locale;
+      _voices = voices;
+      _selectedVoice = voices.isEmpty ? null : voices.first;
+      _narrationMessage = narration == null
+          ? 'Chưa có thuyết minh được duyệt cho ngôn ngữ này.'
+          : locale == null
+              ? 'Thiết bị chưa có giọng đọc cho ngôn ngữ này.'
+              : null;
+    });
   }
 
   void _openImage(MuseumAsset asset) {
@@ -139,6 +344,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                               style: TextStyle(color: _muted, fontSize: 12)),
                         ),
                       _section('Giới thiệu', _topic!.summary),
+                      _narrationPanel(),
                       if (_topic!.materialsNotes.trim().isNotEmpty)
                         _section('Ghi chú tư liệu', _topic!.materialsNotes),
                       if (_topic!.sourceReference.trim().isNotEmpty)
@@ -228,6 +434,100 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
           ],
         ),
       );
+  Widget _narrationPanel() {
+    final languages =
+        _approvedNarrations.map((item) => item.language).toSet().toList();
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Thuyết minh',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+            ),
+            if (languages.isNotEmpty)
+              DropdownButton<String>(
+                value: _selectedLanguage,
+                isExpanded: true,
+                items: languages
+                    .map((language) => DropdownMenuItem(
+                          value: language,
+                          child: Text(
+                            language == 'vi'
+                                ? 'Tiếng Việt'
+                                : language == 'en'
+                                    ? 'English'
+                                    : language,
+                          ),
+                        ))
+                    .toList(),
+                onChanged: _isSpeaking || _isPaused
+                    ? null
+                    : (language) {
+                        if (language != null) {
+                          _selectNarrationLanguage(language);
+                        }
+                      },
+              ),
+            if (_voices.length > 1)
+              DropdownButton<Map<String, String>>(
+                value: _selectedVoice,
+                isExpanded: true,
+                items: _voices
+                    .map((voice) => DropdownMenuItem(
+                          value: voice,
+                          child: Text(
+                            voice['name'] ?? voice['identifier'] ?? 'Giọng đọc',
+                          ),
+                        ))
+                    .toList(),
+                onChanged: (voice) => setState(() => _selectedVoice = voice),
+              ),
+            if (_narrationMessage != null)
+              Text(
+                _narrationMessage!,
+                style: const TextStyle(color: _muted),
+              ),
+            Wrap(
+              spacing: 8,
+              children: [
+                if (_selectedNarration != null &&
+                    _ttsLocale != null &&
+                    !_isSpeaking &&
+                    !_isPaused)
+                  ElevatedButton.icon(
+                    onPressed: _playNarration,
+                    icon: const Icon(Icons.play_arrow),
+                    label: const Text('Nghe'),
+                  ),
+                if (_isSpeaking && !_isPaused)
+                  OutlinedButton.icon(
+                    onPressed: _pauseNarration,
+                    icon: const Icon(Icons.pause),
+                    label: const Text('Tạm dừng'),
+                  ),
+                if (_isPaused)
+                  ElevatedButton.icon(
+                    onPressed: _resumeNarration,
+                    icon: const Icon(Icons.play_arrow),
+                    label: const Text('Tiếp tục'),
+                  ),
+                if (_isSpeaking || _isPaused)
+                  TextButton.icon(
+                    onPressed: _stopNarration,
+                    icon: const Icon(Icons.stop),
+                    label: const Text('Dừng'),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
   Widget _imageTile(MuseumAsset asset) => Material(
         color: _surface,
@@ -262,4 +562,9 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
           ),
         ),
       );
+  @override
+  void dispose() {
+    _ttsService.stop();
+    super.dispose();
+  }
 }

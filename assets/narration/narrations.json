@@ -1,0 +1,268 @@
+[
+  {
+    "topic_id": "TOPIC001",
+    "language": "vi",
+    "text": "Chào mừng quý khách đến với Bảo tàng Đà Nẵng. Khu vực này giới thiệu không gian trưng bày qua sơ đồ mặt bằng, bảng chỉ dẫn, hình ảnh lịch sử và phim trình chiếu. Quý khách có thể tham khảo sơ đồ để định hướng hành trình tham quan.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8784–8790"
+  },
+  {
+    "topic_id": "TOPIC002",
+    "language": "vi",
+    "text": "Khu vực Thiên nhiên giới thiệu môi trường tự nhiên địa phương qua các mẫu vỏ sò, ốc, san hô, bản đồ và hình ảnh cảnh quan. Tên từng mẫu vật cần được đối chiếu với nhãn gốc trước khi bổ sung lời giới thiệu chi tiết.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8791–8792"
+  },
+  {
+    "topic_id": "TOPIC003",
+    "language": "vi",
+    "text": "Không gian Hệ sinh thái biển giới thiệu chủ đề biển qua bảng thuyết minh, màn hình và các mẫu trưng bày trong tủ. Hình ảnh hiện có chưa đủ rõ để xác định từng loài, vì vậy lời thuyết minh này chỉ giới thiệu khái quát về không gian.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8794–8795"
+  },
+  {
+    "topic_id": "TOPIC004",
+    "language": "vi",
+    "text": "Khu vực Địa chất và khoáng sản trưng bày các mẫu đá, khoáng vật cùng hình ảnh địa tầng và nội dung minh họa. Tên từng mẫu cần được kiểm tra theo nhãn hiện vật để có thể giới thiệu chính xác hơn.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8796–8797"
+  },
+  {
+    "topic_id": "TOPIC005",
+    "language": "vi",
+    "text": "Chủ đề Đà Nẵng thời tiền – sơ sử giới thiệu dấu tích cư trú, mai táng, sản xuất và trang sức. Tư liệu trưng bày gồm mộ chum, mộ nồi, công cụ, đồ trang sức, đồ gốm, bảng về di chỉ Vườn Đình Khuê Bắc và mô hình hố khai quật.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8798–8815"
+  },
+  {
+    "topic_id": "TOPIC006",
+    "language": "vi",
+    "text": "Khu vực này giới thiệu di sản Champa và các di chỉ khảo cổ tại địa phương. Các tư liệu được ghi nhận gồm bản dập văn khắc, đồ gốm, đồ trang sức, mặt ngói Kala và gạch Champa có niên đại thế kỷ thứ mười, cùng bảng về di chỉ Nam Thổ Sơn.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8816–8821"
+  },
+  {
+    "topic_id": "TOPIC007",
+    "language": "vi",
+    "text": "Chủ đề Làng xã giới thiệu đời sống cộng đồng qua bản đồ làng cổ, bản đồ giếng cổ, sắc phong, văn khắc và các đồ dùng được trưng bày. Những tư liệu này gợi mở câu chuyện về không gian sinh hoạt và di sản của các làng xưa.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8823–8840"
+  },
+  {
+    "topic_id": "TOPIC008",
+    "language": "vi",
+    "text": "Chủ đề Thương cảng Đà Nẵng thời Nguyễn giới thiệu hoạt động giao thương qua nhóm tư liệu và đồ vật được ghi nhận quanh khu vực trưng bày. Một số hiện vật và ranh giới giữa các mục lân cận vẫn cần được đối chiếu với nhãn gốc trước khi hoàn thiện lời thuyết minh.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8841–8849"
+  },
+  {
+    "topic_id": "TOPIC009",
+    "language": "vi",
+    "text": "Chủ đề Đà Nẵng thời phong kiến giới thiệu bối cảnh hành chính, dân cư và giao thông đường thủy. Bản đồ cổ, hình ảnh di tích, tài liệu hành chính và tư liệu về tuyến đường thủy Đà Nẵng – Hội An giúp trình bày các khía cạnh của thành phố trong giai đoạn này.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8850–8860"
+  },
+  {
+    "topic_id": "TOPIC010",
+    "language": "vi",
+    "text": "Khu vực này giới thiệu quá trình phát triển đô thị Đà Nẵng trong giai đoạn 1888 đến 1945. Bảng thuyết minh đề cập tổ chức và hạ tầng đô thị; hình ảnh xe kéo tay góp phần tái hiện một khía cạnh đời sống thành thị thời kỳ đó.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8883–8884"
+  },
+  {
+    "topic_id": "TOPIC011",
+    "language": "vi",
+    "text": "Chủ đề Văn hóa xã hội thời thuộc Pháp giới thiệu một số đồ dùng sinh hoạt như máy hát, đèn dầu, đồ ăn trầu, bình, cân, bàn là và ấm đồng. Nhóm hiện vật phản ánh những vật dụng trong đời sống xã hội; niên đại cụ thể cần căn cứ theo nhãn từng món.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8861–8882"
+  },
+  {
+    "topic_id": "TOPIC012",
+    "language": "vi",
+    "text": "Khu vực Đà Nẵng giai đoạn 1945 đến 1975 giới thiệu đời sống đô thị qua một số phương tiện và thiết bị sinh hoạt. Các tư liệu được ghi nhận gồm xe máy Gobel có nhãn năm 1950, ti vi, máy hát Akai, đài và máy ảnh.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8885–8887"
+  },
+  {
+    "topic_id": "TOPIC013",
+    "language": "vi",
+    "text": "Chủ đề này giới thiệu cuộc chiến với liên quân Pháp – Tây Ban Nha từ năm 1858 đến 1860 và hệ thống phòng thủ triều Nguyễn. Không gian trưng bày có tư liệu về Nguyễn Tri Phương, súng thần công, đạn, vũ khí, mô hình thuyền chiến và hình ảnh tái hiện.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8888–8904"
+  },
+  {
+    "topic_id": "TOPIC014",
+    "language": "vi",
+    "text": "Khu vực này giới thiệu các phong trào yêu nước tại Đà Nẵng trước năm 1930, gồm Nghĩa Hội, phong trào Duy Tân và phong trào chống thuế năm 1908. Tư liệu trưng bày có hình ảnh, bài viết, tài liệu và một số hiện vật gắn với các nhân vật được giới thiệu.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8905–8911"
+  },
+  {
+    "topic_id": "TOPIC015",
+    "language": "vi",
+    "text": "Chủ đề Phong trào cách mạng tại Đà Nẵng giai đoạn 1930 đến 1945 giới thiệu tư liệu về tổ chức cộng sản đầu tiên tại địa phương. Hình ảnh, tài liệu và hiện vật được trưng bày cần được đối chiếu với nhãn để xác định chính xác mối liên hệ của từng món.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8912–8914"
+  },
+  {
+    "topic_id": "TOPIC016",
+    "language": "vi",
+    "text": "Khu vực này giới thiệu Đà Nẵng trong kháng chiến chống thực dân Pháp giai đoạn 1945 đến 1954, với tư liệu về Xưởng vũ khí Nho Bản và sự tham gia chiến dịch Điện Biên Phủ. Bản vẽ, vũ khí tự chế, lựu đạn, khuôn đúc và ảnh tư liệu là các nhóm nội dung được ghi nhận.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8915–8924"
+  },
+  {
+    "topic_id": "TOPIC017",
+    "language": "vi",
+    "text": "Chủ đề Đà Nẵng trong kháng chiến chống Mỹ giai đoạn 1954 đến 1975 giới thiệu tư liệu về cuộc sống và hoạt động trong thời kỳ kháng chiến. Xe đạp thồ, xe máy, áo dài và hình ảnh phong trào xuất hiện trong khu trưng bày; thông tin về chủ nhân và công dụng cần xác minh theo nhãn.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8925–8929"
+  },
+  {
+    "topic_id": "TOPIC018",
+    "language": "vi",
+    "text": "Khu vực Biệt động thành Đà Nẵng giới thiệu hoạt động của lực lượng biệt động và các đồ dùng liên quan đến hoạt động bí mật. Tủ trưng bày có súng, ống nhòm, mũ, giấy tờ và một số dụng cụ nhỏ; chưa thể gắn chắc chắn từng món với một nhân vật cụ thể.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8930–8939"
+  },
+  {
+    "topic_id": "TOPIC019",
+    "language": "vi",
+    "text": "Chủ đề Căn cứ Mõm Nỏ giới thiệu địa điểm hoạt động tại Sơn Trà qua bảng thuyết minh, ảnh bờ biển, địa hình và di tích căn cứ. Đây chủ yếu là không gian tư liệu hình ảnh; chưa ghi nhận hiện vật rời có nhãn rõ trong dữ liệu hiện có.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8940–8941"
+  },
+  {
+    "topic_id": "TOPIC020",
+    "language": "vi",
+    "text": "Khu vực này giới thiệu nhân vật Khuất Thúc Cự, được ghi trên bảng trưng bày là Chủ tịch Ủy ban kháng chiến huyện Tam Kỳ. Bộ quần áo kaki và một số vật dụng được đặt trong tủ gần đó; mối liên hệ của từng vật dụng cần được xác nhận trước khi thuyết minh chi tiết.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8944–8948"
+  },
+  {
+    "topic_id": "TOPIC021",
+    "language": "vi",
+    "text": "Chủ đề Trong cánh cửa lao tù phản ánh đời sống trong tù và các kỷ vật thời chiến. Không gian có nhiều đồ dùng và tư liệu; việc xác định vật nào thuộc về nhân vật hay câu chuyện cụ thể cần tiếp tục đối chiếu với nhãn gốc.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8949–8966"
+  },
+  {
+    "topic_id": "TOPIC022",
+    "language": "vi",
+    "text": "Chủ đề này giới thiệu chiến công của Mẹ Nhu và bảy dũng sĩ Thanh Khê ngày 26 tháng 12 năm 1968. Bảng thuyết minh, chân dung và hình ảnh kỷ niệm là những tư liệu chính được ghi nhận trong khu vực trưng bày.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8967"
+  },
+  {
+    "topic_id": "TOPIC023",
+    "language": "vi",
+    "text": "Khu vực Căn cứ cách mạng K20 giới thiệu dấu tích hoạt động cách mạng qua bảng thuyết minh và hình ảnh nhà ở, lối xuống hầm cùng đường hầm. Các tư liệu giúp khách hình dung không gian di tích được giới thiệu tại đây.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8968; 8981"
+  },
+  {
+    "topic_id": "TOPIC024",
+    "language": "vi",
+    "text": "Chủ đề 76 ngày đêm đấu tranh của Đà Nẵng năm 1966 giới thiệu phong trào đấu tranh chính trị qua ảnh biểu tình, tư liệu báo chí và hình ảnh sinh hoạt. Một số hiện vật trong tủ cần được kiểm tra nhãn trước khi xác định mối liên hệ với sự kiện.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8982–8989"
+  },
+  {
+    "topic_id": "TOPIC025",
+    "language": "vi",
+    "text": "Khu vực này giới thiệu phong trào đấu tranh của học sinh, sinh viên qua tài liệu, ấn phẩm, biểu trưng và hình ảnh biểu tình. Một số thiết bị trong tủ chưa có nhãn đủ rõ để xác định tên gọi, nên lời giới thiệu tập trung vào chủ đề và tư liệu đã nhận diện.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8990; 8992–8993"
+  },
+  {
+    "topic_id": "TOPIC026",
+    "language": "vi",
+    "text": "Chủ đề Đặc khu ủy Quảng Đà giới thiệu tư liệu về tổ chức và hoạt động của cơ quan. Các vật dụng được ghi nhận gồm máy đánh chữ, máy ảnh, đồng hồ, tài liệu, thiết bị thông tin và đồ dùng cá nhân; thông tin cụ thể cần đối chiếu theo từng nhãn.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 9002–9007"
+  },
+  {
+    "topic_id": "TOPIC027",
+    "language": "vi",
+    "text": "Khu vực này giới thiệu Chiến dịch giải phóng Đà Nẵng ngày 29 tháng 3 năm 1975. Cờ, huân chương, hình ảnh lực lượng tiến vào thành phố và tư liệu về đời sống sau giải phóng là các nội dung được ghi nhận trong trưng bày.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 9008–9012"
+  },
+  {
+    "topic_id": "TOPIC028",
+    "language": "vi",
+    "text": "Chủ đề Chứng tích chiến tranh giới thiệu bom đạn và các dấu tích của chiến tranh tại Đà Nẵng. Tư liệu ghi nhận bom, đuôi bom, súng, đạn pháo và các bộ phận quân sự; tên gọi và thông số cần được kiểm tra đúng theo nhãn hiện vật.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 9013–9019"
+  },
+  {
+    "topic_id": "TOPIC029",
+    "language": "vi",
+    "text": "Khu vực này đề cập chất khai quang, hiểm họa da cam và các hoạt động khắc phục hậu quả chiến tranh. Báo chí, hình ảnh, mặt nạ phòng độc, quân trang và tài liệu được ghi nhận trong không gian; cách phân chia từng nhóm tư liệu cần được xác nhận.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 9020–9033"
+  },
+  {
+    "topic_id": "TOPIC030",
+    "language": "vi",
+    "text": "Chủ đề Đà Nẵng thời bao cấp, từ năm 1975 đến 1986, giới thiệu đời sống và bối cảnh kinh tế sau năm 1975. Bảng thuyết minh, hình ảnh và niên biểu là những tư liệu được ghi nhận; dữ liệu hiện có chưa xác định rõ các hiện vật rời thuộc riêng mục này.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 9034–9035"
+  },
+  {
+    "topic_id": "TOPIC031",
+    "language": "vi",
+    "text": "Khu vực này giới thiệu Đà Nẵng trong những năm đầu đổi mới, từ 1987 đến 1997. Bảng thuyết minh, hình ảnh công trình đô thị và các mốc năm trên niên biểu giúp trình bày những chuyển biến được chọn để giới thiệu.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 9035–9036"
+  },
+  {
+    "topic_id": "TOPIC032",
+    "language": "vi",
+    "text": "Chủ đề Đà Nẵng tương lai giới thiệu định hướng phát triển thành phố qua bảng nội dung, màn hình và hình ảnh cảnh quan, công trình. Đây là nội dung về định hướng, không phải một giai đoạn lịch sử đã kết thúc.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 9037–9038"
+  },
+  {
+    "topic_id": "TOPIC033",
+    "language": "vi",
+    "text": "Khu vực này giới thiệu văn hóa người Việt xứ Quảng và sinh hoạt cộng đồng làng xã qua hình ảnh lễ hội, đua thuyền, trống đồng, tư liệu làng xã và đồ thờ. Tên từng hiện vật nhỏ cần được xác minh từ ảnh nhãn trước khi bổ sung.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 9039–9045"
+  },
+  {
+    "topic_id": "TOPIC034",
+    "language": "vi",
+    "text": "Chủ đề Văn hóa biển giới thiệu đời sống, nghề nghiệp và tín ngưỡng của cư dân ven biển. Dụng cụ câu cá, thiết bị tín hiệu và định vị, cùng hình ảnh hoạt động nghề biển là các tư liệu được ghi nhận tại khu vực này.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 9046; 9050–9053"
+  },
+  {
+    "topic_id": "TOPIC035",
+    "language": "vi",
+    "text": "Khu vực Nghề nông truyền thống giới thiệu sinh kế nông nghiệp và hoạt động khai thác thủy sản đồng ruộng qua bảng thuyết minh. Ảnh hiện có chưa cho thấy rõ nhãn nông cụ riêng, nên cần bổ sung thông tin sau khi đối chiếu hiện vật.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 9054–9055"
+  },
+  {
+    "topic_id": "TOPIC036",
+    "language": "vi",
+    "text": "Chủ đề Nghề thủ công truyền thống giới thiệu nghề đan tre và nghề làm bánh tráng Túy Loan. Rổ, rá, nong nia, cối xay và dụng cụ làm bánh tráng cùng hình ảnh người làm nghề giúp minh họa các công việc thủ công được giới thiệu.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 9057–9058"
+  },
+  {
+    "topic_id": "TOPIC037",
+    "language": "vi",
+    "text": "Khu vực Nghệ thuật trình diễn giới thiệu nghệ thuật trình diễn xứ Quảng qua trang phục, trống, nhạc cụ dây, hình nhân tuồng và phim trình diễn. Tên từng nhạc cụ và vai diễn cần được xác nhận theo nhãn trước khi hoàn thiện lời thuyết minh.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 9056; 9059–9060"
+  },
+  {
+    "topic_id": "TOPIC038",
+    "language": "vi",
+    "text": "Chủ đề Đèn cổ giới thiệu bộ sưu tập đèn cổ qua bảng thuyết minh. Dữ liệu ảnh hiện có chưa cho thấy rõ các hiện vật đèn đi kèm, vì vậy chưa thể mô tả kiểu dáng, niên đại hay nguồn gốc của từng chiếc đèn.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 9061"
+  }
+]

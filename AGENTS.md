@@ -113,7 +113,8 @@ Always record: timestamp, current agent, progress, test results, and exact next 
 
 ## Current Task
 
-- Hoàn tất Home phương án B theo yêu cầu: lưới 2 cột ảnh từ API, tìm kiếm tiếng Việt không dấu theo tên/mô tả, lọc 5 nhóm, QR/chat toàn kho ở NavigationBar, vị trí trên header. Dùng lazy SliverGrid và cache Future ảnh; ảnh preview vẫn là ảnh đầu topic, chưa thêm thumbnail backend.
+- README đã mô tả narration đã thêm, Android integration và quy trình demo cho thành viên dùng MacBook/Flutter.
+- Trạng thái Android: Flutter 3.50.3, Android SDK 36 và JDK 17 build được APK debug. ADB chưa thấy thiết bị; emulator AVD thiếu dung lượng để boot. `lib/data/museum_api.dart` nhận `--dart-define=API_BASE_URL=...`; Android emulator dùng `http://10.0.2.2:8002`, điện thoại thật dùng IP LAN/domain backend.
 
 ---
 
@@ -152,16 +153,17 @@ Always record: timestamp, current agent, progress, test results, and exact next 
 
 ## Next Steps
 
-1. Tạo bộ đánh giá đa chủ đề trong `rag/data/eval/questions.json` + script `rag/scripts/eval.py` để đo Hit@1 / Hit@3 / Refusal Accuracy / Groundedness.
-2. (Tùy chọn) Tinh chỉnh `GEMINI_MODEL` / `GEMINI_THINKING_LEVEL` trong `.env` nếu cần giảm độ trễ phản hồi trên app Flutter (vd `gemini-3.5-flash-lite` + `minimal`).
+1. Người dùng kết nối điện thoại Android qua USB (bật USB debugging), hoặc giải phóng thêm dung lượng để khởi động AVD; emulator hiện cần thêm khoảng 1.3 GB trống ngoài mức 6.1 GB có sẵn.
+2. Cài APK đã build, xác nhận backend đang chạy và kiểm tra catalog, chi tiết/ảnh, QR, chat, narration.
+3. Build APK trỏ IP LAN cho điện thoại thật sau khi xác nhận IP/backend; lệnh hướng dẫn đã thêm trong README.
 
 ---
 
 ## Last Checkpoint
 
-- **Timestamp**: `2026-12-14` (Asia/Ho_Chi_Minh)
+- **Timestamp**: `2026-12-14 17:52` (Asia/Ho_Chi_Minh)
 - **Agent**: Codex
-- **Status**: Hoàn tất Home phương án B trong `lib/screens/home_screen.dart`; giữ API/RAG và điều hướng chi tiết/QR/vị trí. Lưới 2 cột, fallback 1 cột khi chiều rộng <340 hoặc text scale >1.5, header thu gọn khi bàn phím mở; trạng thái tải/lỗi/rỗng và kéo làm mới. Ảnh gốc vẫn tải qua API hiện có, cacheWidth chỉ giảm kích thước giải mã, chưa giảm dung lượng truyền.
-- **Modified Files**: `lib/screens/home_screen.dart`, `test/home_screen_test.dart` (mới), `test/widget_test.dart` (bỏ thao tác cuộn ListView cũ), `AGENTS.md`. Giữ nguyên các thay đổi có sẵn của người dùng.
-- **Test Results**: `flutter test` 11/11 PASS; targeted `flutter analyze lib/screens/home_screen.dart test/home_screen_test.dart test/widget_test.dart` PASS; `git diff --check` PASS. Full analyze có 3 lint prefer_const_constructors sẵn có tại navigation_screen.dart:164,165,385. Chưa chạy trên iPhone thật.
-- **Exact Next Action**: Người dùng chạy lại Flutter để xem Home mới với backend đang chạy. Có thể tiếp tục chọn ảnh bìa thủ công và bổ sung thumbnail/API cover nếu yêu cầu.
+- **Status**: README có phần tổng quan narration (38 topic, tiếng Việt, status approved, TTS on-device), Android integration và hướng dẫn Mac setup/backend/run, URL emulator/điện thoại thật, build/cài APK cùng checklist demo catalog, TTS, QR, chat. Xác nhận TTS không dùng API ngoài; chat cần `GEMINI_API_KEY`.
+- **Modified Files**: `README.md`, `AGENTS.md`. Các thay đổi Android/narration và dữ liệu người dùng có sẵn được giữ nguyên.
+- **Test Results**: `git diff --check -- README.md AGENTS.md` PASS. Không chạy app tests vì lượt này chỉ cập nhật tài liệu. Các luồng Android thật chưa được xác minh do chưa có thiết bị kết nối.
+- **Exact Next Action**: Thành viên Mac làm theo README để chạy demo; khi có Android thật bật USB debugging, cài và kiểm thử catalog, QR, chat, TTS để hoàn tất xác minh mục 3.2.
