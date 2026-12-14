@@ -36,138 +36,132 @@ Always record: timestamp, current agent, progress, test results, and exact next 
 
 ## Project Overview
 
-**Museum Guide App (`museum-assistant`)** — Hệ thống hướng dẫn tham quan Bảo tàng Đà Nẵng gồm ứng dụng di động Flutter, backend FastAPI + PostgreSQL, và pipeline RAG (Retrieval-Augmented Generation) hỏi đáp trên kho tư liệu đã xác minh thuộc **5 nhóm, 38 chủ đề, 236 ảnh gốc** (`Dataset/`).
+**Museum Guide App (`museum-assistant`)** — Hệ thống hướng dẫn tham quan Bảo tàng Đà Nẵng gồm:
+1. **Ứng dụng di động Flutter (`lib/`)**
+2. **Backend Catalog/Media/QR (`backend/`)**: FastAPI + SQLAlchemy + Alembic + PostgreSQL (`api`, cổng `8002`) phục vụ danh mục 5 nhóm, 38 chủ đề, 236 ảnh gốc (`Dataset/`) và hiện vật xuất bản.
+3. **Hệ thống RAG độc lập chạy trong Docker (`rag/`)**: Tách hoàn toàn khỏi `Dataset/` và `backend/`, sử dụng nguồn raw là **38 file Markdown (`rag/data/raw/TOPIC001.md`–`TOPIC038.md`)**, bỏ hoàn toàn OCR. Toàn bộ **chunks & chỉ mục BM25 tiếng Việt** lưu trong **PostgreSQL (`db`)**, toàn bộ **vector `BAAI/bge-m3` (1024d, `contextual_v1`)** lưu trong **Qdrant (`qdrant`, cổng `6333`)**, và phục vụ qua container **`rag` (cổng `8003`)**.
 
 ---
 
 ## Architecture & Tech Stack
 
 - **Mobile App (Flutter / Dart)**: `lib/` (`museum_api.dart`, `home_screen.dart`, `exhibit_detail_screen.dart`, `chat_screen.dart`, `qr_scanner_screen.dart`, `navigation_screen.dart`, `location_picker_screen.dart`).
-- **Backend API (Python 3.12 / FastAPI / SQLAlchemy / Alembic / PostgreSQL)**:
-  - `backend/app/main.py`, `backend/app/core/config.py`, `backend/app/api/{catalog,chat,exhibits}.py`, `backend/app/models/catalog.py`.
-  - Docker Compose (`compose.yaml`): PostgreSQL 17 (`db`), Alembic migration (`migrate`), FastAPI API (`api`, port `8002` -> `8000`). `Dataset/` được mount `:ro` vào `/data/Dataset`.
-- **RAG Pipeline (`backend/app/services/rag/`, `backend/scripts/`, `Dataset/`)**:
-  - **Ingestion** (`ingestion.py`): Token-based chunking cấu hình qua `.env` (`RAG_CHUNK_SIZE_TOKENS=500`, `RAG_CHUNK_OVERLAP_TOKENS=80`).
-  - **Embedding & Reranking** (`dut_client.py`, `vector_retrieval.py`, `build_embeddings.py`): DUT AI native TEI endpoints (`/embed`, `/rerank`) sử dụng `BAAI/bge-m3` (1024 chiều), `contextual_v1` embedding + Hybrid Retrieval (Dense Cosine + BM25 tiếng Việt có dấu/không dấu gộp bằng Weighted RRF) + Cross-Encoder Reranking.
-  - **Answer Generation** (`answer.py`, `chat.py`): Lọc ngưỡng `RAG_MIN_RERANK_SCORE` trước khi gọi Google Gemini (`google-genai`, mặc định `gemini-3.1-flash-lite`) với `GenerateContentConfig(system_instruction=..., temperature=0.2, max_output_tokens=700)`.
+- **Docker Stack (`docker-compose.yml`)**:
+  - `db` (`postgres:17-alpine`, volume `postgres_data`): lưu cả bảng Catalog/Exhibits (`backend/`) và bảng RAG (`rag_chunks`, `rag_bm25_postings`, `rag_index_meta`).
+  - `qdrant` (`qdrant/qdrant:v1.13.4`, volume `qdrant_data`, port `6333`): lưu collection `museum_chunks` (`1024d`, `Cosine`, payload index `topic_id`, `group_id`, `chunk_id`).
+  - `migrate` + `api` (`backend/`, port `8002` -> `8000`, mount `./Dataset:/data/Dataset:ro`): phục vụ Catalog/Media/QR/Exhibits và endpoint FastAPI `POST /api/v1/chat` gọi sang `http://rag:8003/ask` rồi join tiêu đề & ảnh thật từ PostgreSQL theo `topic_id`.
+  - `rag` (`rag/Dockerfile`, port `8003` -> `8003`, mount `./rag/data/raw:/app/rag/data/raw:ro` và `./rag/data/index:/app/rag/data/index`): chạy `rag/src/server.py` (`/health/live`, `/health/ready`, `/stats`, `POST /query`, `POST /ask`) và CLI `rag/src/cli.py`.
+- **Media & Catalog Dataset (`Dataset/`)**:
+  - Giữ nguyên 236 ảnh gốc (`topics/`, `shared/IMG_9035.JPG`, `unassigned/IMG_8991.JPG`) và `metadata/{groups,topics,assets,topic_assets,...}.json`.
+- **Standalone RAG (`rag/`, chỉ phụ thuộc `psycopg[binary]==3.3.6` và `google-genai==3.9.0`)**:
+  - `rag/data/raw/`: 38 file `.md` (`TOPIC001.md`–`TOPIC038.md`, ~84.279 từ).
+  - `rag/data/index/`: chỉ giữ `embeddings.cache.json` (gitignored, seed cache tùy chọn); đã xóa các file JSON index local (`chunks.json`, `bm25_index.json`, `embeddings.json`).
+  - `rag/scripts/`: bộ script vận hành & test chạy trực tiếp trên host Mac (tự chuyển qua `docker compose exec rag` khi cần) hoặc trong container: `_runner.py`, `ingest.py`, `index.py`, `rebuild.py` (1 lệnh đồng bộ trọn gói sau khi sửa raw `.md`), `stats.py`, `search.py`, `chat.py`.
+  - `rag/src/{config,schemas,cli,server}.py`, `rag/src/ingestion/{markdown_loader,chunker}.py`, `rag/src/storage/{postgres_store,qdrant_store}.py`, `rag/src/clients/dut_ai.py`, `rag/src/retrieval/{bm25,dense,hybrid}.py`, `rag/src/generation/{prompts,gemini_client,generator}.py`.
+  - `rag/tests/{test_ingestion,test_bm25,test_hybrid,test_stores,test_generation,test_chat_cli,test_scripts}.py`.
 
 ---
 
 ## Requirements & Constraints
 
-- **Metadata integrity**: Tuyệt đối không sửa `Dataset/metadata/{groups,topics,assets,topic_assets}.json` ngoài luồng chuẩn để tránh lệch `import_dataset.py` và PostgreSQL.
-- **Preserved manual docs**: Giữ nguyên `DOC001`–`DOC004` trong `Dataset/curated/documents.json`; giữ `source_filenames` khớp đúng 1-1 và đúng thứ tự với `source_asset_ids`.
-- **Special assets**: `IMG_9035.JPG` dùng chung cho `TOPIC030` và `TOPIC031`; `IMG_8991.JPG` giữ trạng thái `unassigned` trong `Dataset/unassigned/`, không đưa vào curated retrieval.
-- **Verified-only boundary**: Public `/api/v1/chat` chỉ đọc `Dataset/processed/chunks.json` và `verified_embeddings.json` (`review_status == "verified"`), không trộn OCR `needs_review` hay `catalog_chunks.json`.
-- **Dependencies**: Các module RAG core (`ingestion.py`, `retrieval.py`, `vector_retrieval.py`, `dut_client.py`, `build_embeddings.py`, `evaluate_vector_retrieval.py`) chỉ dùng Python standard library; không thêm dependency ngoài `backend/requirements.txt` nếu không cần thiết.
-- **Secrets**: Không commit `.env` hoặc đưa `GEMINI_API_KEY`, `DUT_AI_API_KEY`, `ADMIN_API_KEY` vào code, Flutter hay `AGENTS.md`.
+- **Metadata & raw image integrity**: Tuyệt đối không xóa/di chuyển `Dataset/metadata/*`, `Dataset/topics/`, `Dataset/shared/IMG_9035.JPG`, `Dataset/unassigned/IMG_8991.JPG`.
+- **RAG separation**: Nguồn raw của RAG chỉ là file `.md` trong `rag/data/raw/`, liên kết với Catalog/Media qua `group_id`/`topic_id` (không OCR, không ảnh raw trong `rag/`).
+- **Minimal dependencies**: `rag/requirements.txt` chỉ cài `psycopg[binary]==3.3.6` và `google-genai==3.9.0`; Qdrant client, DUT AI client và HTTP server đều dùng Python standard library.
+- **Secrets**: Không commit `.env` hoặc đưa `GEMINI_API_KEY`, `DUT_AI_API_KEY`, `ADMIN_API_KEY`, `QDRANT_API_KEY` vào code, Flutter hay `AGENTS.md`.
+- **Git hygiene**: Không commit hoặc push khi chưa được người dùng cho phép.
 
 ---
 
 ## Coding Conventions
 
-- Backend chạy các module/script từ thư mục `backend/` (`python3 -m app.services.rag...`, `python3 -m scripts...`, `python3 -m unittest discover -s tests/rag -v`).
-- Ghi file JSON/index phải atomic qua file tạm cùng thư mục rồi `os.replace` / `Path.replace` để tránh hỏng index khi lỗi giữa chừng.
-- Unit tests RAG trong `backend/tests/rag/` và `backend/tests/test_chat.py` phải dùng client giả (`FakeClient` / `FakeDUTClient` / `generator` mock), không gửi request mạng thật hay tiêu tốn quota.
-- Kết nối DUT AI từ `backend/` có thể đọc `.env` ở cả gốc repo (`ROOT/.env`) lẫn `cwd/.env`, trong đó `os.environ` luôn ưu tiên cao nhất.
+- Vận hành RAG trong Docker từ gốc repo: `docker compose exec rag python -m rag.src.cli {ingest|index|query|ask|stats}` và `docker compose exec rag python -m unittest discover -s rag/tests -v`.
+- Unit tests trong `rag/tests/` dùng `FakeConnection`, `FakeClient`, `patch.object` và `tempfile.TemporaryDirectory()`, chạy offline không tốn quota và không phụ thuộc DB/Qdrant thật.
 
 ---
 
 ## Technical Decisions
 
-1. **Làm giàu dữ liệu từ ảnh gốc + web (`Dataset/curated/`)**:
-   - Đã xem trực tiếp toàn bộ ảnh gốc của 38 chủ đề và tra cứu nguồn lịch sử chính thống, tạo bản biên tập sạch theo từng chủ đề tại `Dataset/curated/topics/TOPIC001.json`..`TOPIC038.json` và hợp nhất vào `Dataset/curated/documents.json`.
-   - Loại bỏ 201 bản `OCR_*` thô khỏi `curated/documents.json` (bản OCR gốc vẫn giữ nguyên trong `Dataset/ocr/draft_documents.json`). Kết quả: **122 tài liệu `verified`** (~67.274 từ, 121 `vi` + 1 `en`), phủ 38/38 chủ đề và 234/235 ảnh đã gán chủ đề.
-2. **Token-based Ingestion (`ingestion.py`)**:
-   - Đọc `RAG_CHUNK_SIZE_TOKENS=500`, `RAG_CHUNK_OVERLAP_TOKENS=80` từ `.env` via `load_rag_env()`.
-   - Dùng `tiktoken` (`cl100k_base`) nếu có, hoặc `estimate_tokens()` hiệu chuẩn cho tiếng Việt (`BAAI/bge-m3`).
-   - `split_text_by_tokens()` gộp tiêu đề ngắn với đoạn ngay sau, gom đoạn/câu không vượt 500 tokens và gối đầu câu cuối theo overlap 80 tokens. Mỗi chunk lưu thêm `token_count`, `topic_title`, `group_title`.
-   - Sửa lỗi `ocr_search_text()`: chỉ chạy trên tài liệu chưa `verified` (`review_status != "verified"`).
-3. **Contextual Embedding & Hybrid Retrieval**:
-   - `build_embedding_text(chunk, include_context=True)` tạo chuỗi `contextual_v1` gồm `Chủ đề`, `Nhóm`, `Tiêu đề`, `Nội dung`; `.cache.json` tách cache theo `(model, embedded_field)`.
-   - `bm25_search_chunks()` tính BM25 trên cả tiếng Việt có dấu và không dấu (`fold_vietnamese()`) kèm boost `title`/`topic_title`.
-   - `VectorRetriever.retrieve()` gộp Dense Cosine + BM25 bằng Weighted RRF (`RAG_HYBRID_ALPHA=0.7`), hỗ trợ query LRU cache (256 mục). `rerank()` gửi `title\ntext` sang DUT AI `/rerank`.
-4. **Resilience & Answer Generation (`dut_client.py`, `answer.py`, `chat.py`)**:
-   - `DUTClient._post()` retry tối đa 3 lần với exponential backoff cho `HTTP 429/502/503/504`, `URLError`, `TimeoutError`.
-   - `answer_question()` cache `VectorRetriever` theo `(chunks_path, index_path, mtime_ns, size)` và instance/cấu hình client; dùng `candidate_k=10` để tối ưu độ trễ `/rerank`; lọc `score >= RAG_MIN_RERANK_SCORE (0.05)` trước khi gọi Gemini.
-   - `chat.py` kiểm tra cả `GEMINI_API_KEY` và `DUT_AI_API_KEY` (trả `503` nếu thiếu).
+1. **PostgreSQL làm kho Chunks + Inverted Index BM25 (`rag/src/storage/postgres_store.py`)**:
+   - Tạo schema độc lập (`rag_chunks` có GIN `tsvector`, `rag_bm25_postings`, `rag_index_meta`) để không ảnh hưởng Alembic migration của `backend/`.
+   - Dùng `COPY` bulk-insert `275.251` postings (`bm25_vi_v2`: unigram + syllable bigram `2.0x`, có dấu & không dấu) vào PostgreSQL và chấm điểm Okapi BM25 trực tiếp bằng SQL (khớp 6 chữ số thập phân với bản local).
+2. **Qdrant làm Vector Database (`rag/src/storage/qdrant_store.py`)**:
+   - Collection `museum_chunks` (`1024d`, `Cosine`) kèm keyword payload index (`topic_id`, `group_id`, `chunk_id`); ánh xạ `chunk_id` sang UUID5 cố định để upsert idempotent.
+   - Đồng bộ incremental dựa theo `(text_sha256, embedded_field)` lưu trên Qdrant + tái sử dụng `embeddings.cache.json` nếu có, tự xóa point cũ không còn trong PostgreSQL. Khi tìm kiếm trên Qdrant, hydrate đầy đủ text/metadata từ `rag_chunks` của PostgreSQL.
+3. **Hybrid Weighted RRF + Rerank + HTTP Service (`hybrid.py`, `server.py`)**:
+   - Kết hợp điểm Qdrant Cosine + PostgreSQL BM25 qua Weighted RRF (`RAG_HYBRID_ALPHA=0.7`), Query LRU cache (256), gửi `breadcrumb\ntext` sang DUT AI `/rerank`.
+   - Container `rag` chạy `rag/src/server.py` (cổng `8003`) với `/health/live`, `/health/ready`, `/stats`, `POST /query`, `POST /ask`.
+4. **Generation với Gemini Interactions API (`rag/src/generation/`)**:
+   - Dùng SDK chính thức `google-genai==3.9.0` gọi `client.interactions.create(...)` (v1), mặc định `gemini-4-hydrogen`, `thinking_level="low"`, `max_output_tokens=2048`, `store=False`, không truyền tham số sampling deprecated (`temperature`/`top_p`/`top_k`).
+   - Prompt `museum_clean_v1`: định vai thuyết minh viên Bảo tàng Đà Nẵng, khóa nguồn nghiêm ngặt theo thẻ XML (`<context>/<passage>/<question>`, escape XML chống prompt injection, ẩn `chunk_id`), đầu ra văn bản thuần sạch không chèn trích dẫn rườm rà và không Markdown, kết hợp hậu xử lý `clean_answer_text` + cơ chế từ chối 2 lớp (Pre-LLM ngưỡng `RAG_MIN_RERANK_SCORE` + Post-LLM `is_refusal_answer`). Thông tin `sources` (`topic_id`, `chunk_id`, `breadcrumb`, `score`) trả riêng trong JSON để `backend/` ghép ảnh.
+   - Cơ chế fallback tự động (`bm25_fallback` / `hybrid_fallback` trong `RAGGenerator.ask`): khi chế độ `hybrid` gặp lỗi tạm thời từ DUT AI (như Cloudflare HTTP 530), tự động chuyển sang PostgreSQL BM25 cục bộ để chat không bị gián đoạn.
+5. **FastAPI Backend Bridge & Flutter Chat (`backend/` + `lib/`)**:
+   - `backend/app/services/rag_client.py` (thuần stdlib, bỏ proxy nội bộ cho host `rag`/`localhost`) + `backend/app/schemas/chat.py` + `backend/app/api/chat.py` (`POST /api/v1/chat`) nối FastAPI (`:8002`) sang `http://rag:8003/ask`, khử trùng lặp nguồn theo `topic_id` và join 2 truy vấn batch lấy `Topic.title` + tối đa 4 ảnh trưng bày (`/api/v1/assets/{id}/file`) từ PostgreSQL.
+   - Flutter `lib/data/museum_api.dart` (tăng timeout chat lên 120s, thêm `topicId`, `sectionTitle`, `imageUrls`, `assetFileUrl`) & `lib/screens/chat_screen.dart` (hiển thị câu trả lời văn bản sạch + thẻ "Chủ đề liên quan" kèm ảnh thu nhỏ có thể chạm mở thẳng `TopicDetailScreen`, ẩn mã kỹ thuật `chunk_id`/`IMG_`).
 
 ---
 
 ## Completed Tasks
 
-- Kiểm tra toàn diện phần RAG và xác định các điểm thiếu (dữ liệu OCR thô, chunking chưa theo token/overlap, embedding thiếu ngữ cảnh, chưa hybrid, lỗi test).
-- Làm giàu dữ liệu cho đủ 38 chủ đề (`TOPIC001`–`TOPIC038`) từ ảnh gốc + tìm kiếm lịch sử trực tuyến (`Dataset/curated/topics/` và `Dataset/curated/documents.json`).
-- Cấu hình `.env`, `.env.example`, `backend/.env.example`, `compose.yaml`, `backend/app/core/config.py` với `RAG_CHUNK_SIZE_TOKENS=500`, `RAG_CHUNK_OVERLAP_TOKENS=80`, `RAG_EMBEDDING_INCLUDE_CONTEXT=true`, `RAG_HYBRID_ALPHA=0.7`, `RAG_MIN_RERANK_SCORE=0.05`.
-- Nâng cấp `ingestion.py`, `dut_client.py`, `retrieval.py`, `vector_retrieval.py`, `build_embeddings.py`, `answer.py`, `chat.py`, `evaluate_vector_retrieval.py`.
-- Chạy lại ingestion (`chunks.json`: 240 chunks, avg `342.4` tokens, max `500` tokens) và build lại `verified_embeddings.json` (`240` vectors `contextual_v1`).
-- Cập nhật `Dataset/evaluation/questions.json`, tạo `Dataset/evaluation/questions_expanded.json`, chạy đánh giá qua DUT AI và cập nhật các unit test (`test_pipeline.py`, `test_vector_retrieval.py`, `test_chat.py`).
-- Tạo `AGENTS.md` làm bộ nhớ chung cho Codex và Antigravity.
-- Bổ sung tài liệu cấu trúc thư mục RAG, sơ đồ kiến trúc tổng thể (Mermaid), bảng biến `.env` và hướng dẫn chạy các script kiểm thử/đánh giá RAG vào `README.md`.
+- Xóa sạch RAG/OCR cũ, giữ nguyên toàn vẹn 236 ảnh raw + metadata trong `Dataset/`.
+- Triển khai tầng Markdown Ingestion (~500 tokens, overlap 80), BM25 v2 (unigram + bigram có/không dấu), Contextual Embedding (`BAAI/bge-m3`, `contextual_v1`) và Hybrid RRF + Rerank.
+- Đưa toàn bộ chunks & BM25 inverted index vào **PostgreSQL (`db`)**, đưa toàn bộ 294 vector vào **Qdrant (`qdrant`)**, đóng gói container **`rag`** (`rag/Dockerfile`, `rag/src/server.py`) và chạy toàn bộ stack trong **Docker Compose** (`docker-compose.yml`, đã đổi tên từ `compose.yaml`, OrbStack).
+- Nạp 38 file `.md` → 294 chunks + 275.251 postings BM25 vào PostgreSQL và 294 vector vào Qdrant (`api=0`, tái sử dụng 294/294 vector từ seed cache), xóa các file JSON index cũ ở `rag/data/index/`.
+- Xác minh toàn bộ 4 container healthy (`db`, `qdrant`, `api`, `rag`), triển khai tầng Generation (`rag/src/generation/`) dùng Gemini Interactions API (`google-genai==3.9.0`, `gemini-4-hydrogen`, prompt `museum_clean_v1`, có `bm25_fallback`), thêm `POST /ask`, CLI `ask` và đầy đủ bộ script `rag/scripts/{_runner,ingest,index,rebuild,stats,search,chat}.py`.
+- Nối RAG qua FastAPI `backend/` (`POST /api/v1/chat`, join `Topic` + ảnh từ PostgreSQL theo `topic_id`) và cập nhật Flutter (`lib/data/museum_api.dart`, `lib/screens/chat_screen.dart`) hiển thị text sạch + thẻ chủ đề liên quan có ảnh chạm mở chi tiết; pass 43/43 RAG tests, 12/12 backend pytest, 5/5 Flutter tests và xác minh live end-to-end.
 
 ---
 
 ## Current Task
 
-- Đã hoàn tất cập nhật `README.md` về cấu trúc, kiến trúc và script test RAG; không có tác vụ coding nào đang dang dở.
+- Hoàn tất Home phương án B theo yêu cầu: lưới 2 cột ảnh từ API, tìm kiếm tiếng Việt không dấu theo tên/mô tả, lọc 5 nhóm, QR/chat toàn kho ở NavigationBar, vị trí trên header. Dùng lazy SliverGrid và cache Future ảnh; ảnh preview vẫn là ảnh đầu topic, chưa thêm thumbnail backend.
 
 ---
 
 ## Modified Files
 
-- **Config & Docker**: `.env` (local, gitignored), `.env.example`, `backend/.env.example`, `compose.yaml`, `backend/app/core/config.py`
-- **Backend RAG & API**: `backend/app/api/chat.py`, `backend/app/services/rag/{ingestion,dut_client,retrieval,vector_retrieval,answer}.py`, `backend/scripts/{build_embeddings,evaluate_vector_retrieval}.py`
-- **Tests**: `backend/tests/test_chat.py`, `backend/tests/rag/{test_pipeline,test_vector_retrieval}.py`
-- **Dataset & Evaluation**: `Dataset/curated/{documents.json,topics/*.json}`, `Dataset/processed/{chunks.json,review_chunks.json,verified_embeddings.json}`, `Dataset/evaluation/{questions.json,questions_expanded.json,retrieval_comparison_20261130T152626661492Z.json,retrieval_comparison_20261130T152932670711Z.json}`
-- **Docs & Memory**: `README.md`, `AGENTS.md`
-- *(Lưu ý: working tree còn có thay đổi trước đó ở `Dataset/review/documents/`, `Dataset/review/topics/TOPIC038.md`, `lib/data/museum_api.dart`, `lib/screens/{chat,exhibit_detail,home}_screen.dart`, `Dataset/processed/review_embeddings.json`.)*
+- **Created (`rag/`)**: `rag/Dockerfile`, `rag/requirements.txt`, `rag/__init__.py`, `rag/scripts/{__init__,_runner,ingest,index,rebuild,stats,search,chat}.py`, `rag/src/{__init__,config,schemas,cli,server}.py`, `rag/src/ingestion/{__init__,markdown_loader,chunker}.py`, `rag/src/storage/{__init__,postgres_store,qdrant_store}.py`, `rag/src/clients/{__init__,dut_ai}.py`, `rag/src/retrieval/{__init__,bm25,dense,hybrid}.py`, `rag/src/generation/{__init__,prompts,gemini_client,generator}.py`, `rag/tests/{__init__,test_ingestion,test_bm25,test_hybrid,test_stores,test_generation,test_chat_cli,test_scripts}.py`
+- **Created (`backend/`)**: `backend/app/schemas/chat.py`, `backend/app/services/rag_client.py`, `backend/app/api/chat.py`, `backend/tests/test_chat.py`
+- **Removed superseded local indices**: `rag/data/index/{chunks.json,bm25_index.json,embeddings.json}` (giữ `embeddings.cache.json` gitignored)
+- **Renamed**: `compose.yaml` → `docker-compose.yml`
+- **Updated**: `docker-compose.yml`, `.env` (local, gitignored), `.env.example`, `backend/.env.example`, `backend/app/core/config.py`, `backend/app/main.py`, `lib/data/museum_api.dart`, `lib/screens/chat_screen.dart`, `test/museum_api_test.dart`, `test/widget_test.dart`, `README.md`, `AGENTS.md`
 
 ---
 
 ## Known Issues & Blockers
 
-- **Host Python environment**: `pytest` và `fastapi` chưa cài trong Python trên máy host (`backend/.venv` không tồn tại trên host; Docker image mới cài đầy đủ). Vì vậy các test `TestClient` trong `backend/tests/test_chat.py` và `backend/tests/test_backend.py` cần chạy trong Docker container hoặc virtualenv cài `requirements-dev.txt`.
-- **`review_embeddings.json` chưa đồng bộ với `contextual_v1`**: Đã chạy lại `ingestion --review` (`review_chunks.json`: 241 chunks), nhưng mới build lại `verified_embeddings.json`; nếu muốn test CLI `vector_retrieval.py --review`, cần chạy `python3 -m scripts.build_embeddings --review --force`.
-- **Các cải tiến RAG/UX còn có thể làm tiếp** (chưa triển khai trong scope vừa rồi):
-  - Multi-turn chat memory / query rewriting trong `/api/v1/chat`.
-  - Citation verification & lọc `sources` theo mã `[chunk_id]` thực sự xuất hiện trong câu trả lời.
-  - Rate limiting & structured observability cho `/api/v1/chat`.
-  - Đồng bộ bảng `exhibits` từ PostgreSQL sang RAG khi xuất bản hiện vật qua Admin API.
-  - Hiển thị ảnh nguồn, tên chủ đề và lọc `topic_id` trực tiếp trong Flutter `ChatScreen` / `TopicDetailScreen`.
-  - Cập nhật `docs/rag-workflow.md`, `docs/dut-vector-retrieval.md`, `backend/README.md` cho khớp kiến trúc hiện tại.
+- Bộ đánh giá tự động (`rag/data/eval/questions.json`) chưa được tạo.
+- Server DUT AI (`textembedding.dutai.io.vn`) đôi khi có lúc chập chờn (đã ghi nhận Cloudflare HTTP 530); tầng `RAGGenerator` đã có tự động fallback sang PostgreSQL BM25 (`bm25_fallback`) để không làm gián đoạn chat trên Flutter.
+- Lệnh `docker compose ...`, `flutter test` và gọi API ngoài sandbox cần chạy với `BypassSandbox: true` (OrbStack đang chạy).
 
 ---
 
 ## Test Results
 
-- `cd backend && python3 -m scripts.check_knowledge` → **PASS** (`chunks.json`: 240 chunks / 38 topics; `review_chunks.json`: 241 chunks / 38 topics; `catalog_chunks.json`: 38 chunks / 38 topics).
-- `cd backend && python3 -m unittest discover -s tests/rag -v` → **29/29 PASS** (`test_pipeline.py`, `test_vector_retrieval.py`).
-- `test_answer_uses_only_verified_chunks_and_returns_backend_sources` (`backend/tests/test_chat.py`, chạy trực tiếp bằng Python) → **PASS**.
-- `cd backend && python3 -m scripts.evaluate_vector_retrieval` (`Dataset/evaluation/questions.json`, báo cáo `retrieval_comparison_20261130T152626661492Z.json`):
-  - `keyword`: Hit@1 `4/7 (57.1%)`, Hit@3 `7/7 (100.0%)`
-  - `embedding` / `hybrid` / `reranking`: Hit@1 **`7/7 (100.0%)`**, Hit@3 **`7/7 (100.0%)`**
-- `cd backend && python3 -m scripts.evaluate_vector_retrieval --questions Dataset/evaluation/questions_expanded.json --candidate-k 10` (báo cáo `retrieval_comparison_20261130T152932670711Z.json`):
-  - `keyword`: Hit@1 `4/8 (50.0%)`, Hit@3 `6/8 (75.0%)`
-  - `embedding`: Hit@1 `6/8 (75.0%)`, Hit@3 `7/8 (87.5%)`
-  - `hybrid`: Hit@1 `5/8 (62.5%)`, Hit@3 `7/8 (87.5%)`
-  - `reranking`: Hit@1 `5/8 (62.5%)`, Hit@3 **`8/8 (100.0%)`**
-- CLI spot-check (`vector_retrieval.py --candidate-k 10`):
-  - `"Súng thần công Thành Điện Hải"` → `#1 CUR_TOPIC013_04_v1_001` (`0.985664`)
-  - `"me nhu bay dung si thanh khe"` → `#1 CUR_TOPIC021_04_v1_001` (`0.966942`), `#2 CUR_TOPIC022_02_v1_001` (`0.937605`), `#3 CUR_TOPIC022_01_v1_003` (`0.869107`)
+- `docker compose config --quiet` & `docker compose up --build -d api rag` → **PASS**, **4/4 services healthy** (`db`, `qdrant`, `api` `:8002`, `rag` `:8003`).
+- `docker compose exec rag python -m unittest discover -s rag/tests -v` → **43/43 PASS** (`0.044s`), gồm tests cho ingestion, BM25, hybrid, Postgres/Qdrant stores, generation (kèm `bm25_fallback`), `chat.py` và `rag/scripts/*`.
+- Backend FastAPI `pytest` (`tests/test_backend.py` + `tests/test_chat.py`) → **12/12 PASS** (`1.61s`).
+- Flutter `/Users/bach/flutter/bin/flutter test` → **5/5 PASS** (gồm `museum_api_test.dart`, `museum_qr_test.dart`, `HomeScreen` và `ChatScreen`).
+- Live operational scripts trên host Mac:
+  - `python3 rag/scripts/rebuild.py` → **PASS** (`11s`, `38 topics -> 294 chunks`, `BM25 275251 postings`, `Qdrant unchanged=294, api=0`).
+  - `python3 rag/scripts/stats.py` & `python3 rag/scripts/search.py --q "sung than cong thanh dien hai" --mode bm25 --top-k 2` → **PASS** (`0.07s`, `#1 TOPIC013_S05_C01`).
+- Live FastAPI Bridge `POST http://localhost:8002/api/v1/chat`:
+  - `"Người xưa tại Bàu Dũ kiếm thức ăn bằng cách nào?"` → **PASS** (`HTTP 200`, `answered=True`, `model=gemini-4-hydrogen`, text thuần sạch, join thành công `TOPIC005` + 4 ảnh `/api/v1/assets/.../file` từ PostgreSQL; đồng thời xác minh `bm25_fallback` hoạt động mượt khi DUT AI trả 530).
+  - `"Thời tiết ở Tokyo hôm nay bao nhiêu độ?"` → **PASS** (`HTTP 200`, `answered=False`, `sources=[]`).
 
 ---
 
 ## Next Steps
 
-1. (Nếu cần kiểm tra full FastAPI + DB + Docker) Chạy `docker compose up --build -d api` và chạy `pytest -q` trong container `api` hoặc virtualenv `backend/.venv`.
-2. (Nếu muốn) Tùy chọn triển khai tiếp các hạng mục còn mở: multi-turn chat, lọc `sources` theo citation, rate limit `/api/v1/chat`, hiển thị nguồn/ảnh trên Flutter `ChatScreen`, hoặc cập nhật `docs/`.
-3. Rà soát `git status` và chỉ commit khi người dùng yêu cầu.
+1. Tạo bộ đánh giá đa chủ đề trong `rag/data/eval/questions.json` + script `rag/scripts/eval.py` để đo Hit@1 / Hit@3 / Refusal Accuracy / Groundedness.
+2. (Tùy chọn) Tinh chỉnh `GEMINI_MODEL` / `GEMINI_THINKING_LEVEL` trong `.env` nếu cần giảm độ trễ phản hồi trên app Flutter (vd `gemini-3.5-flash-lite` + `minimal`).
 
 ---
 
 ## Last Checkpoint
 
-- **Timestamp**: `2026-12-01T11:11:15+07:00`
-- **Agent**: Antigravity
-- **Status**: Đã cập nhật `README.md` với cấu trúc thư mục RAG, sơ đồ kiến trúc tổng thể (Offline + Online), bảng cấu hình `.env` và đầy đủ lệnh chạy test/đánh giá RAG.
-- **Exact Next Action**: Chờ yêu cầu tiếp theo từ người dùng (hoặc tự động đọc `AGENTS.md` và thực hiện từ `Next Steps` nếu người dùng nói `continue`/`resume`/`tiếp tục`).
+- **Timestamp**: `2026-12-14` (Asia/Ho_Chi_Minh)
+- **Agent**: Codex
+- **Status**: Hoàn tất Home phương án B trong `lib/screens/home_screen.dart`; giữ API/RAG và điều hướng chi tiết/QR/vị trí. Lưới 2 cột, fallback 1 cột khi chiều rộng <340 hoặc text scale >1.5, header thu gọn khi bàn phím mở; trạng thái tải/lỗi/rỗng và kéo làm mới. Ảnh gốc vẫn tải qua API hiện có, cacheWidth chỉ giảm kích thước giải mã, chưa giảm dung lượng truyền.
+- **Modified Files**: `lib/screens/home_screen.dart`, `test/home_screen_test.dart` (mới), `test/widget_test.dart` (bỏ thao tác cuộn ListView cũ), `AGENTS.md`. Giữ nguyên các thay đổi có sẵn của người dùng.
+- **Test Results**: `flutter test` 11/11 PASS; targeted `flutter analyze lib/screens/home_screen.dart test/home_screen_test.dart test/widget_test.dart` PASS; `git diff --check` PASS. Full analyze có 3 lint prefer_const_constructors sẵn có tại navigation_screen.dart:164,165,385. Chưa chạy trên iPhone thật.
+- **Exact Next Action**: Người dùng chạy lại Flutter để xem Home mới với backend đang chạy. Có thể tiếp tục chọn ảnh bìa thủ công và bổ sung thumbnail/API cover nếu yêu cầu.

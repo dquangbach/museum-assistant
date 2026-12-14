@@ -1,5 +1,18 @@
 import 'package:flutter/material.dart';
 import '../data/museum_api.dart';
+import 'exhibit_detail_screen.dart';
+
+class _ChatMessage {
+  final bool isUser;
+  final String text;
+  final List<MuseumChatSource> sources;
+
+  const _ChatMessage({
+    required this.isUser,
+    required this.text,
+    this.sources = const [],
+  });
+}
 
 class ChatScreen extends StatefulWidget {
   final MuseumCatalogApi? api;
@@ -16,18 +29,18 @@ class _ChatScreenState extends State<ChatScreen> {
   bool _isLoading = false;
   late final MuseumCatalogApi _api;
 
-  late final List<Map<String, dynamic>> _messages;
+  late final List<_ChatMessage> _messages;
 
   @override
   void initState() {
     super.initState();
     _api = widget.api ?? MuseumCatalogApi();
     _messages = [
-      {
-        'isUser': false,
-        'text':
-            'Bạn có thể hỏi về toàn bộ chủ đề trong bảo tàng. Trợ lý dựa trên tư liệu đã được duyệt và sẽ báo nếu nguồn chưa đủ.',
-      },
+      const _ChatMessage(
+        isUser: false,
+        text:
+            'Xin chào! Bạn có thể hỏi về các chủ đề, hiện vật và lịch sử trưng bày tại Bảo tàng Đà Nẵng.',
+      ),
     ];
   }
 
@@ -40,9 +53,9 @@ class _ChatScreenState extends State<ChatScreen> {
 
   Future<void> _sendMessage() async {
     final query = _textController.text.trim();
-    if (query.length < 3 || _isLoading) return;
+    if (query.length < 2 || _isLoading) return;
     setState(() {
-      _messages.add({'isUser': true, 'text': query});
+      _messages.add(_ChatMessage(isUser: true, text: query));
       _isLoading = true;
     });
     _textController.clear();
@@ -51,28 +64,34 @@ class _ChatScreenState extends State<ChatScreen> {
       final result = await _api.askQuestion(query);
       if (!mounted) return;
       setState(() {
-        _messages.add({
-          'isUser': false,
-          'text': result.answer,
-          if (result.sources.isNotEmpty)
-            'source': result.sources
-                .map(
-                    (item) => '${item.chunkId} · ${item.imageNames.join(', ')}')
-                .join('\n'),
-        });
+        _messages.add(_ChatMessage(
+          isUser: false,
+          text: result.answer,
+          sources: result.answered ? result.sources : const [],
+        ));
       });
     } catch (error) {
       if (!mounted) return;
-      setState(() => _messages.add({
-            'isUser': false,
-            'text': error.toString(),
-          }));
+      setState(() => _messages.add(_ChatMessage(
+            isUser: false,
+            text: error.toString(),
+          )));
     } finally {
       if (mounted) {
         setState(() => _isLoading = false);
         _scrollToBottom();
       }
     }
+  }
+
+  void _openTopic(String topicId) {
+    if (topicId.isEmpty) return;
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => TopicDetailScreen(topicId: topicId, api: _api),
+      ),
+    );
   }
 
   void _scrollToBottom() {
@@ -85,6 +104,86 @@ class _ChatScreenState extends State<ChatScreen> {
         );
       }
     });
+  }
+
+  Widget _buildRelatedTopicCard(MuseumChatSource source) {
+    final firstImage =
+        source.imageUrls.isNotEmpty ? source.imageUrls.first : null;
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Material(
+        color: const Color(0xFF222222),
+        borderRadius: BorderRadius.circular(12),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: source.topicId.isEmpty
+              ? null
+              : () => _openTopic(source.topicId),
+          child: Padding(
+            padding: const EdgeInsets.all(8),
+            child: Row(
+              children: [
+                if (firstImage != null) ...[
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: Image.network(
+                      _api.assetFileUrl(firstImage).toString(),
+                      width: 42,
+                      height: 42,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => Container(
+                        width: 42,
+                        height: 42,
+                        color: const Color(0xFF2D2D2D),
+                        child: const Icon(
+                          Icons.museum_outlined,
+                          size: 18,
+                          color: Color(0xFFEAC0A2),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        source.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFFEAC0A2),
+                        ),
+                      ),
+                      if (source.sectionTitle.isNotEmpty)
+                        Text(
+                          source.sectionTitle,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: Color(0xFF8E8E93),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                if (source.topicId.isNotEmpty)
+                  const Icon(
+                    Icons.chevron_right,
+                    size: 16,
+                    color: Color(0xFF8E8E93),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   @override
@@ -104,7 +203,6 @@ class _ChatScreenState extends State<ChatScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            // Banner chat tìm kiếm trên toàn bộ kho tư liệu.
             Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
@@ -122,7 +220,7 @@ class _ChatScreenState extends State<ChatScreen> {
                   const SizedBox(width: 8),
                   const Expanded(
                     child: Text(
-                      'Hỏi đáp trên toàn bộ kho tư liệu',
+                      'Hỏi đáp trên toàn bộ kho tư liệu Bảo tàng Đà Nẵng',
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
@@ -136,7 +234,6 @@ class _ChatScreenState extends State<ChatScreen> {
             ),
             const Divider(height: 1, color: Color(0xFF2A2A2A)),
 
-            // Danh sách tin nhắn
             Expanded(
               child: ListView.builder(
                 controller: _scrollController,
@@ -144,16 +241,14 @@ class _ChatScreenState extends State<ChatScreen> {
                 itemCount: _messages.length,
                 itemBuilder: (context, index) {
                   final msg = _messages[index];
-                  final isUser = msg['isUser'] as bool;
-                  final text = msg['text'] as String;
-                  final source = msg['source'] as String?;
+                  final isUser = msg.isUser;
 
                   return Align(
                     alignment:
                         isUser ? Alignment.centerRight : Alignment.centerLeft,
                     child: Container(
                       constraints: BoxConstraints(
-                        maxWidth: MediaQuery.of(context).size.width * 0.8,
+                        maxWidth: MediaQuery.of(context).size.width * 0.82,
                       ),
                       margin: const EdgeInsets.only(bottom: 14),
                       padding: const EdgeInsets.symmetric(
@@ -176,7 +271,7 @@ class _ChatScreenState extends State<ChatScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            text,
+                            msg.text,
                             style: TextStyle(
                               color: isUser
                                   ? const Color(0xFF121212)
@@ -187,26 +282,17 @@ class _ChatScreenState extends State<ChatScreen> {
                                   isUser ? FontWeight.w600 : FontWeight.normal,
                             ),
                           ),
-                          if (source != null) ...[
-                            const SizedBox(height: 8),
-                            Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                const Icon(Icons.bookmark_border,
-                                    size: 12, color: Color(0xFF8E8E93)),
-                                const SizedBox(width: 4),
-                                Flexible(
-                                  child: Text(
-                                    source,
-                                    style: const TextStyle(
-                                      fontSize: 11,
-                                      fontStyle: FontStyle.italic,
-                                      color: Color(0xFF8E8E93),
-                                    ),
-                                  ),
-                                ),
-                              ],
+                          if (msg.sources.isNotEmpty) ...[
+                            const SizedBox(height: 10),
+                            const Text(
+                              'Chủ đề liên quan',
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                                color: Color(0xFF8E8E93),
+                              ),
                             ),
+                            ...msg.sources.map(_buildRelatedTopicCard),
                           ],
                         ],
                       ),
@@ -216,7 +302,6 @@ class _ChatScreenState extends State<ChatScreen> {
               ),
             ),
 
-            // Trạng thái đang tải
             if (_isLoading)
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20, vertical: 6),
@@ -232,7 +317,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     ),
                     SizedBox(width: 10),
                     Text(
-                      'Đang tìm tư liệu đã xác minh...',
+                      'Đang tra cứu tư liệu Bảo tàng Đà Nẵng...',
                       style: TextStyle(
                         fontSize: 12,
                         color: Color(0xFF8E8E93),
@@ -243,7 +328,6 @@ class _ChatScreenState extends State<ChatScreen> {
                 ),
               ),
 
-            // Thanh nhập câu hỏi dạng viên thuốc bo tròn (Pill input bar)
             Container(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
               color: const Color(0xFF121212),

@@ -26,6 +26,8 @@ class _HomeScreenState extends State<HomeScreen> {
   static const _muted = Color(0xFF8E8E93);
 
   late final MuseumCatalogApi _api;
+  final _searchController = TextEditingController();
+  final _scrollController = ScrollController();
   final Map<String, Future<MuseumAsset?>> _covers = {};
   List<MuseumGroup> _groups = [];
   List<MuseumTopic> _topics = [];
@@ -122,318 +124,386 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   @override
+  void dispose() {
+    _searchController.dispose();
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  // Match Vietnamese input with or without accents, including combining marks.
+  String _searchText(String value) {
+    var result = value.toLowerCase();
+    const accents = {
+      'a': 'àáạảãâầấậẩẫăằắặẳẵ',
+      'e': 'èéẹẻẽêềếệểễ',
+      'i': 'ìíịỉĩ',
+      'o': 'òóọỏõôồốộổỗơờớợởỡ',
+      'u': 'ùúụủũưừứựửữ',
+      'y': 'ỳýỵỷỹ',
+      'd': 'đ',
+    };
+    accents.forEach((letter, variants) {
+      for (final rune in variants.runes) {
+        result = result.replaceAll(String.fromCharCode(rune), letter);
+      }
+    });
+    return result.replaceAll(RegExp(r'[\u0300-\u036f]'), '').trim();
+  }
+
+  void _updateFilter({String? groupId, bool clearSearch = false}) {
+    setState(() {
+      _selectedGroupId = groupId;
+      if (clearSearch) _searchController.clear();
+    });
+    _scrollToTop();
+  }
+
+  void _scrollToTop() {
+    if (_scrollController.hasClients) _scrollController.jumpTo(0);
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final query = _searchText(_searchController.text);
+    final words = query.split(RegExp(r'\s+')).where((word) => word.isNotEmpty);
+    final visibleTopics = _topics.where((topic) {
+      if (_selectedGroupId != null && topic.groupId != _selectedGroupId) {
+        return false;
+      }
+      final text = _searchText('${topic.title} ${topic.summary}');
+      return words.every(text.contains);
+    }).toList();
     final appState = AppStateScope.of(context);
-    final visibleTopics = _selectedGroupId == null
-        ? _topics
-        : _topics.where((topic) => topic.groupId == _selectedGroupId).toList();
-    final groupNames = {for (final group in _groups) group.id: group.title};
-    final featured = visibleTopics.isEmpty ? null : visibleTopics.first;
+    final compactHeader = MediaQuery.viewInsetsOf(context).bottom > 0 ||
+        MediaQuery.sizeOf(context).height < 450;
 
     return Scaffold(
       backgroundColor: _ink,
+      bottomNavigationBar: NavigationBar(
+        backgroundColor: _surface,
+        indicatorColor: const Color(0xFF40332C),
+        selectedIndex: 0,
+        onDestinationSelected: (index) {
+          FocusScope.of(context).unfocus();
+          switch (index) {
+            case 0:
+              _scrollToTop();
+            case 1:
+              _scanQr();
+            case 2:
+              _openChat();
+          }
+        },
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.explore_outlined, color: _copper),
+            selectedIcon: Icon(Icons.explore, color: _copper),
+            label: 'Khám phá',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.qr_code_scanner, color: _copper),
+            label: 'Quét QR',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.chat_bubble_outline, color: _copper),
+            label: 'Trợ lý',
+          ),
+        ],
+      ),
       body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: _loadCatalog,
-          color: _copper,
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(20, 18, 20, 32),
-            children: [
-              Row(children: [
-                const Icon(Icons.account_balance_outlined, color: _copper),
-                const SizedBox(width: 10),
-                const Text('MUSEO',
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontFamily: 'serif',
-                        fontSize: 22,
-                        letterSpacing: 2)),
-                const Spacer(),
-                IconButton(
-                  tooltip: 'Tải lại danh mục',
-                  onPressed: _loadCatalog,
-                  icon: const Icon(Icons.refresh, color: _copper),
+        bottom: false,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 760),
+            child: Column(children: [
+              if (!compactHeader)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 12, 0),
+                  child: Row(children: [
+                    const Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('MUSEO',
+                              style: TextStyle(
+                                color: _copper,
+                                fontFamily: 'serif',
+                                fontSize: 22,
+                                letterSpacing: 3,
+                              )),
+                          Text('Bảo tàng Đà Nẵng',
+                              style: TextStyle(
+                                color: _muted,
+                                fontSize: 12,
+                              )),
+                        ],
+                      ),
+                    ),
+                    IconButton(
+                      tooltip:
+                          appState.confirmedLocation ?? 'Chọn vị trí tham quan',
+                      onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => LocationPickerScreen(api: _api),
+                          )),
+                      icon: const Icon(Icons.place_outlined, color: _copper),
+                    ),
+                  ]),
                 ),
-              ]),
-              const SizedBox(height: 30),
-              const Text('BẢO TÀNG ĐÀ NẴNG',
-                  style: TextStyle(
-                      color: _copper,
-                      fontSize: 10,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 2)),
-              const SizedBox(height: 10),
-              const Text('Khám phá những\ncâu chuyện di sản.',
-                  style: TextStyle(
-                      color: Colors.white,
-                      fontFamily: 'serif',
-                      fontSize: 32,
-                      height: 1.12)),
-              const SizedBox(height: 12),
-              const Text('Chọn một mục trưng bày hoặc quét mã QR tại bảo tàng.',
-                  style: TextStyle(color: _muted, fontSize: 13)),
-              const SizedBox(height: 18),
-              _chatButton(),
-              const SizedBox(height: 24),
-              if (_loading)
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 80),
-                  child:
-                      Center(child: CircularProgressIndicator(color: _copper)),
-                )
-              else if (_error != null)
-                _errorCard()
-              else ...[
-                if (featured != null) _featuredCard(featured),
-                const SizedBox(height: 16),
-                _scanButton(),
-                const SizedBox(height: 22),
-                _locationCard(appState),
-                const SizedBox(height: 28),
-                Row(children: [
-                  const Expanded(
-                    child: Text('Không gian trưng bày',
-                        style: TextStyle(
-                            color: Colors.white,
-                            fontFamily: 'serif',
-                            fontSize: 23)),
+              if (!compactHeader)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
+                  child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        const Expanded(
+                            child: Text('Khám phá',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontFamily: 'serif',
+                                  fontSize: 30,
+                                ))),
+                        if (!_loading && _error == null)
+                          Text('${visibleTopics.length} chủ đề',
+                              style: const TextStyle(
+                                color: _muted,
+                                fontSize: 12,
+                              )),
+                      ]),
+                ),
+              Padding(
+                padding: EdgeInsets.fromLTRB(20, compactHeader ? 8 : 0, 20, 0),
+                child: TextField(
+                  controller: _searchController,
+                  style: const TextStyle(color: Colors.white),
+                  textInputAction: TextInputAction.search,
+                  onChanged: (_) {
+                    setState(() {});
+                    _scrollToTop();
+                  },
+                  onSubmitted: (_) => FocusScope.of(context).unfocus(),
+                  decoration: InputDecoration(
+                    hintText: 'Tìm chủ đề…',
+                    hintStyle: const TextStyle(color: _muted),
+                    prefixIcon: const Icon(Icons.search, color: _copper),
+                    suffixIcon: _searchController.text.isEmpty
+                        ? null
+                        : IconButton(
+                            tooltip: 'Xóa tìm kiếm',
+                            onPressed: () {
+                              setState(_searchController.clear);
+                              _scrollToTop();
+                            },
+                            icon: const Icon(Icons.close, color: _muted),
+                          ),
+                    filled: true,
+                    fillColor: _surface,
+                    contentPadding: const EdgeInsets.symmetric(vertical: 12),
+                    border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(16),
+                        borderSide: const BorderSide(color: Color(0xFF39322D))),
+                    enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(16),
+                        borderSide: const BorderSide(color: Color(0xFF39322D))),
                   ),
-                  Text('${visibleTopics.length} MỤC',
-                      style: const TextStyle(color: _muted, fontSize: 10)),
-                ]),
-                const SizedBox(height: 14),
+                ),
+              ),
+              if (_groups.isNotEmpty)
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.fromLTRB(20, 10, 12, 6),
                   child: Row(children: [
                     _groupChip('Tất cả', null),
                     for (final group in _groups)
                       _groupChip(group.title, group.id),
                   ]),
-                ),
+                )
+              else
                 const SizedBox(height: 16),
-                if (visibleTopics.isEmpty)
-                  const Padding(
-                    padding: EdgeInsets.all(24),
-                    child: Text('Chưa có mục trưng bày trong nhóm này.',
-                        style: TextStyle(color: _muted)),
-                  ),
-                for (final topic in visibleTopics)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: _topicCard(topic, groupNames[topic.groupId]),
-                  ),
-              ],
-            ],
+              Expanded(
+                child: LayoutBuilder(builder: (context, constraints) {
+                  final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+                  final columns =
+                      constraints.maxWidth < 340 || scale > 1.5 ? 1 : 2;
+                  final cardWidth =
+                      (constraints.maxWidth - 40 - (columns - 1) * 14) /
+                          columns;
+                  return RefreshIndicator(
+                    onRefresh: _loadCatalog,
+                    color: _copper,
+                    child: CustomScrollView(
+                      controller: _scrollController,
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      keyboardDismissBehavior:
+                          ScrollViewKeyboardDismissBehavior.onDrag,
+                      slivers: [
+                        if (_loading)
+                          const SliverFillRemaining(
+                              hasScrollBody: false,
+                              child: Center(
+                                  child: CircularProgressIndicator(
+                                      color: _copper)))
+                        else if (_error != null)
+                          SliverFillRemaining(
+                              hasScrollBody: false, child: _errorCard())
+                        else if (visibleTopics.isEmpty)
+                          SliverFillRemaining(
+                              hasScrollBody: false, child: _emptyState())
+                        else
+                          SliverPadding(
+                            padding: const EdgeInsets.fromLTRB(20, 6, 20, 24),
+                            sliver: SliverGrid(
+                              gridDelegate:
+                                  SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: columns,
+                                crossAxisSpacing: 14,
+                                mainAxisSpacing: 16,
+                                mainAxisExtent:
+                                    cardWidth / 1.12 + 24 + 3 * 22 * scale,
+                              ),
+                              delegate: SliverChildBuilderDelegate(
+                                (context, index) =>
+                                    _topicCard(visibleTopics[index]),
+                                childCount: visibleTopics.length,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  );
+                }),
+              ),
+            ]),
           ),
         ),
       ),
     );
   }
 
-  Widget _errorCard() => Container(
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: _surface,
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Column(children: [
-          const Icon(Icons.wifi_off, color: _copper, size: 34),
+  Widget _errorCard() => Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+          const Icon(Icons.wifi_off, color: _copper, size: 36),
           const SizedBox(height: 12),
           const Text('Không tải được danh mục',
-              style: TextStyle(color: Colors.white, fontSize: 17)),
+              style: TextStyle(color: Colors.white, fontSize: 18)),
           const SizedBox(height: 8),
-          Text(_error!,
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: _muted, fontSize: 12)),
+          const Text('Kiểm tra kết nối mạng rồi thử lại nhé.',
+              textAlign: TextAlign.center, style: TextStyle(color: _muted)),
           const SizedBox(height: 12),
           TextButton(onPressed: _loadCatalog, child: const Text('Thử lại')),
         ]),
       );
 
-  Widget _chatButton() => SizedBox(
-        width: double.infinity,
-        child: OutlinedButton.icon(
-          onPressed: _openChat,
-          icon: const Icon(Icons.auto_awesome),
-          label: const Text('Hỏi trợ lý về toàn bộ bảo tàng'),
-          style: OutlinedButton.styleFrom(
-            foregroundColor: _copper,
-            side: const BorderSide(color: _copper),
-            padding: const EdgeInsets.all(16),
-          ),
-        ),
-      );
-
-  Widget _featuredCard(MuseumTopic topic) => Material(
-        color: _surface,
-        borderRadius: BorderRadius.circular(24),
-        child: InkWell(
-          onTap: () => _openTopic(topic),
-          borderRadius: BorderRadius.circular(24),
-          child: SizedBox(
-            height: 300,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(24),
-              child: Stack(fit: StackFit.expand, children: [
-                FutureBuilder<MuseumAsset?>(
-                  future: _coverFor(topic.id),
-                  builder: (context, snapshot) {
-                    if (!snapshot.hasData) {
-                      return const ColoredBox(color: Color(0xFF40332C));
-                    }
-                    return Image.network(
-                      _api.imageUrl(snapshot.data!).toString(),
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) =>
-                          const ColoredBox(color: Color(0xFF40332C)),
-                    );
-                  },
-                ),
-                const DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [Colors.transparent, Color(0xE6000000)],
-                    ),
-                  ),
-                ),
-                Positioned(
-                  left: 20,
-                  right: 20,
-                  bottom: 20,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(topic.id,
-                          style: const TextStyle(
-                              color: _copper,
-                              fontSize: 10,
-                              letterSpacing: 1.5)),
-                      const SizedBox(height: 7),
-                      Text(topic.title,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                              color: Colors.white,
-                              fontFamily: 'serif',
-                              fontSize: 28)),
-                      const SizedBox(height: 8),
-                      const Row(children: [
-                        Text('Khám phá mục trưng bày',
-                            style: TextStyle(color: _copper, fontSize: 12)),
-                        SizedBox(width: 8),
-                        Icon(Icons.arrow_forward, color: _copper, size: 16),
-                      ]),
-                    ],
-                  ),
-                ),
-              ]),
-            ),
-          ),
-        ),
-      );
-
-  Widget _scanButton() => SizedBox(
-        width: double.infinity,
-        child: FilledButton.icon(
-          onPressed: _scanQr,
-          icon: const Icon(Icons.qr_code_scanner),
-          label: const Text('Quét mã QR tại bảo tàng'),
-          style: FilledButton.styleFrom(
-            backgroundColor: _copper,
-            foregroundColor: _ink,
-            padding: const EdgeInsets.all(16),
-          ),
-        ),
-      );
-
-  Widget _locationCard(AppState appState) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        decoration: BoxDecoration(
-          color: _surface,
-          borderRadius: BorderRadius.circular(18),
-        ),
-        child: Row(children: [
-          const Icon(Icons.place_outlined, color: _copper),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(appState.confirmedLocation ?? 'Chưa xác nhận vị trí',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: Colors.white)),
-          ),
-          TextButton(
-            onPressed: () => Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (_) => LocationPickerScreen(api: _api),
-              ),
-            ),
-            child: const Text('Chọn điểm'),
-          ),
+  Widget _emptyState() => Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+          const Icon(Icons.search_off, color: _copper, size: 36),
+          const SizedBox(height: 12),
+          Text(
+              _topics.isEmpty
+                  ? 'Chưa có chủ đề trưng bày'
+                  : 'Không tìm thấy chủ đề',
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.white, fontSize: 18)),
+          const SizedBox(height: 8),
+          const Text('Thử từ khóa khác hoặc chọn tất cả nhóm.',
+              textAlign: TextAlign.center, style: TextStyle(color: _muted)),
+          if (_searchController.text.isNotEmpty || _selectedGroupId != null)
+            TextButton(
+                onPressed: () => _updateFilter(clearSearch: true),
+                child: const Text('Xóa bộ lọc')),
         ]),
       );
 
-  Widget _groupChip(String label, String? id) {
-    final selected = _selectedGroupId == id;
-    return Padding(
-      padding: const EdgeInsets.only(right: 8),
-      child: ChoiceChip(
-        label: Text(label),
-        selected: selected,
-        onSelected: (_) => setState(() => _selectedGroupId = id),
-        showCheckmark: false,
-        backgroundColor: _surface,
-        selectedColor: _copper,
-        labelStyle: TextStyle(color: selected ? _ink : _muted),
-      ),
-    );
-  }
+  Widget _groupChip(String label, String? id) => Padding(
+        padding: const EdgeInsets.only(right: 8),
+        child: ChoiceChip(
+          label: Text(label),
+          selected: _selectedGroupId == id,
+          onSelected: (_) => _updateFilter(groupId: id),
+          showCheckmark: false,
+          backgroundColor: _surface,
+          selectedColor: _copper,
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+          labelStyle: TextStyle(color: _selectedGroupId == id ? _ink : _muted),
+        ),
+      );
 
-  Widget _topicCard(MuseumTopic topic, String? groupName) => Material(
-        color: _surface,
-        borderRadius: BorderRadius.circular(18),
-        child: InkWell(
-          onTap: () => _openTopic(topic),
-          borderRadius: BorderRadius.circular(18),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(children: [
-              Container(
-                width: 58,
-                height: 72,
-                decoration: BoxDecoration(
-                  color: const Color(0xFF332A25),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: const Icon(Icons.museum_outlined, color: _copper),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(groupName ?? topic.groupId,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: _copper, fontSize: 10)),
-                    const SizedBox(height: 5),
-                    Text(topic.title,
-                        maxLines: 2,
+  Widget _imagePlaceholder({bool loading = false}) => ColoredBox(
+        color: const Color(0xFF302923),
+        child: Center(
+            child: loading
+                ? const SizedBox(
+                    width: 22,
+                    height: 22,
+                    child: CircularProgressIndicator(
+                        strokeWidth: 2, color: _copper))
+                : const Column(mainAxisSize: MainAxisSize.min, children: [
+                    Icon(Icons.image_outlined, color: _copper, size: 30),
+                    SizedBox(height: 6),
+                    Text('Chưa có ảnh',
+                        style: TextStyle(color: _muted, fontSize: 12)),
+                  ])),
+      );
+
+  Widget _topicCard(MuseumTopic topic) => Semantics(
+        label: 'Mở chủ đề ${topic.title}',
+        button: true,
+        child: Material(
+          key: ValueKey(topic.id),
+          color: _surface,
+          clipBehavior: Clip.antiAlias,
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(18),
+              side: const BorderSide(color: Color(0xFF322C27))),
+          child: InkWell(
+            onTap: () {
+              FocusScope.of(context).unfocus();
+              _openTopic(topic);
+            },
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  AspectRatio(
+                    aspectRatio: 1.12,
+                    child: FutureBuilder<MuseumAsset?>(
+                      future: _coverFor(topic.id),
+                      builder: (context, snapshot) {
+                        if (snapshot.connectionState != ConnectionState.done) {
+                          return _imagePlaceholder(loading: true);
+                        }
+                        final asset = snapshot.data;
+                        if (asset == null) return _imagePlaceholder();
+                        return Image.network(
+                          _api.imageUrl(asset).toString(),
+                          fit: BoxFit.cover,
+                          cacheWidth: 600,
+                          excludeFromSemantics: true,
+                          frameBuilder:
+                              (context, child, frame, synchronouslyLoaded) =>
+                                  synchronouslyLoaded || frame != null
+                                      ? child
+                                      : _imagePlaceholder(loading: true),
+                          errorBuilder: (_, __, ___) => _imagePlaceholder(),
+                        );
+                      },
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Text(topic.title,
+                        maxLines: 3,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                             color: Colors.white,
                             fontFamily: 'serif',
-                            fontSize: 17)),
-                    const SizedBox(height: 5),
-                    Text(topic.id,
-                        style: const TextStyle(color: _muted, fontSize: 10)),
-                  ],
-                ),
-              ),
-              const Icon(Icons.chevron_right, color: _muted),
-            ]),
+                            fontSize: 16,
+                            height: 1.3)),
+                  ),
+                ]),
           ),
         ),
       );

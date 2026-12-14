@@ -26,33 +26,53 @@ class MuseumGroup {
 
 class MuseumChatSource {
   final String chunkId;
+  final String topicId;
   final String title;
+  final String sectionTitle;
+  final List<String> imageUrls;
   final List<String> imageNames;
 
-  const MuseumChatSource(
-      {required this.chunkId, required this.title, required this.imageNames});
+  const MuseumChatSource({
+    required this.chunkId,
+    required this.topicId,
+    required this.title,
+    this.sectionTitle = '',
+    this.imageUrls = const [],
+    this.imageNames = const [],
+  });
 
   factory MuseumChatSource.fromJson(Map<String, dynamic> json) =>
       MuseumChatSource(
-        chunkId: json['chunk_id'] as String,
-        title: json['title'] as String,
-        imageNames: (json['image_names'] as List<dynamic>).cast<String>(),
+        chunkId: (json['chunk_id'] as String?) ?? '',
+        topicId: (json['topic_id'] as String?) ?? '',
+        title: (json['title'] as String?) ?? '',
+        sectionTitle: (json['section_title'] as String?) ?? '',
+        imageUrls: ((json['image_urls'] as List<dynamic>?) ?? const [])
+            .cast<String>(),
+        imageNames: ((json['image_names'] as List<dynamic>?) ?? const [])
+            .cast<String>(),
       );
 }
 
 class MuseumChatResponse {
   final String answer;
   final bool answered;
+  final String model;
   final List<MuseumChatSource> sources;
 
-  const MuseumChatResponse(
-      {required this.answer, required this.answered, required this.sources});
+  const MuseumChatResponse({
+    required this.answer,
+    required this.answered,
+    this.model = '',
+    required this.sources,
+  });
 
   factory MuseumChatResponse.fromJson(Map<String, dynamic> json) =>
       MuseumChatResponse(
-        answer: json['answer'] as String,
-        answered: json['answered'] as bool,
-        sources: (json['sources'] as List<dynamic>)
+        answer: (json['answer'] as String?) ?? '',
+        answered: (json['answered'] as bool?) ?? false,
+        model: (json['model'] as String?) ?? '',
+        sources: ((json['sources'] as List<dynamic>?) ?? const [])
             .map((item) =>
                 MuseumChatSource.fromJson(item as Map<String, dynamic>))
             .toList(),
@@ -125,7 +145,7 @@ class MuseumCatalogApi {
         if (topicId != null) 'topic_id': topicId,
       }));
       final response =
-          await request.close().timeout(const Duration(seconds: 35));
+          await request.close().timeout(const Duration(seconds: 120));
       final body = await utf8.decoder.bind(response).join();
       final decoded = jsonDecode(body);
       if (response.statusCode != HttpStatus.ok) {
@@ -202,6 +222,8 @@ class MuseumCatalogApi {
 
   /// URL đầy đủ cho Image.network; file_url từ API là đường dẫn từ gốc server.
   Uri imageUrl(MuseumAsset asset) => baseUri.resolve(asset.fileUrl);
+
+  Uri assetFileUrl(String fileUrl) => baseUri.resolve(fileUrl);
 
   Future<MuseumQrResult> resolveQr(String value) async {
     final data = await _get(_url('qr/resolve', {'value': value}));

@@ -57,8 +57,5 @@ __pycache__/
 /backend/*.db
 /backend/*.sqlite*
 
-# Local OCR runtime
-.tools/
-
-# Resumable embedding cache (generated locally)
-/Dataset/processed/*_embeddings.cache.json
+# Resumable embedding cache (generated locally inside standalone rag/)
+/rag/data/index/*.cache.json

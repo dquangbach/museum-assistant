@@ -1,0 +1,46 @@
+---
+topic_id: TOPIC015
+group_id: GROUP03
+group_title: "Lịch sử đấu tranh và cách mạng"
+catalog_number: 15
+title: "Phong trào cách mạng tại Đà Nẵng 1930–1945"
+documents_count: 2
+---
+
+# TOPIC015: Phong trào cách mạng tại Đà Nẵng 1930–1945
+
+- **Mã chủ đề:** `TOPIC015` | **Nhóm trưng bày:** Nhóm 3 (`GROUP03` — Lịch sử đấu tranh và cách mạng) | **Số tài liệu biên tập:** 2
+
+## Tóm tắt chủ đề
+
+Gồm bảng về tổ chức cộng sản đầu tiên ở Đà Nẵng.
+
+## Danh sách cổ vật, hiện vật và tư liệu trưng bày
+
+- **Tổ hợp vũ khí lạnh thô sơ rèn thủ công trong tủ kính** *(đính chính quan trọng: ảnh chụp trực tiếp tủ hiện vật xác nhận đây là bộ sưu tập vũ khí lạnh gươm, kiếm, mã tấu và dao giáo rèn thủ công, KHÔNG phải súng hỏa khí như ghi chú sơ bộ trước đó)*:
+  - **2 thanh kiếm / mã tấu dài** lưỡi hơi cong, chuôi gỗ nguyên vẹn có vòng chắn tay kim loại.
+  - **3 lưỡi dao / mã tấu dài bản hẹp** (một chiếc còn cán).
+  - **2 lưỡi dao giáo / mũi nhọn** rèn thủ công phục vụ lực lượng tự vệ tiền khởi nghĩa và Cách mạng Tháng Tám 1945 *(nhãn chi tiết từng món nhỏ, chưa đọc rõ tên chủ sở hữu riêng)*.
+- **Bộ sưu tập ảnh tư liệu đen trắng trong tủ kính và bảng thuyết minh số 15:** Ảnh mít tinh/hội nghị quần chúng, 2 ảnh tập thể thanh niên – hội viên (áo dài xen Âu phục), ảnh mặt tiền ngôi nhà phố cơ sở liên lạc/hiệu sách xưa, ảnh chân dung nam thanh niên và bảng thuyết minh về tổ chức cộng sản đầu tiên tại nhà ông Nguyễn Văn Tùng (52–54 Trần Bình Trọng), báo *Còi Nhà Máy* và *Hiệu sách Việt Quảng*.
+
+## Bối cảnh lịch sử và nội dung chi tiết
+
+### Tổ chức cộng sản đầu tiên và phong trào cách mạng tại Đà Nẵng giai đoạn 1930–1945
+
+Chủ đề "Phong trào cách mạng tại Đà Nẵng 1930–1945" thuộc nhóm trưng bày Lịch sử đấu tranh và cách mạng (số thứ tự 15) tại Bảo tàng Đà Nẵng tái hiện chặng đường hình thành tổ chức cộng sản đầu tiên cho đến thắng lợi của cuộc Tổng khởi nghĩa Tháng Tám năm 1945. Theo bảng thuyết minh "Tổ chức cộng sản đầu tiên ở Đà Nẵng", tiền đề quan trọng được đặt ra từ tháng 6/1927, khi Ban vận động Hội Việt Nam Cách mạng Thanh niên Quảng Nam tại Đà Nẵng chọn căn nhà của ông Nguyễn Văn Tùng (nay ở số 52–54 Trần Bình Trọng, quận Hải Châu, gắn liền với cơ sở Trường tư thục Cự Tùng) làm trụ sở liên lạc, tổ chức các lớp học và ấn loát tài liệu cách mạng. Đến tháng 9/1927, chi bộ đầu tiên của Hội Việt Nam Cách mạng Thanh niên ở Đà Nẵng chính thức được thành lập do đồng chí Đỗ Quang làm Bí thư, sau đó tiếp tục phát triển mở rộng sang Hội An, Tam Kỳ và nhiều địa bàn lân cận. Đầu năm 1928, hội nghị thành lập Tỉnh bộ Quảng Nam được tổ chức ngay tại Đà Nẵng, và đến tháng 3/1929, Kỳ bộ Trung Kỳ quyết định tách Đà Nẵng khỏi Quảng Nam để đặt trực thuộc Kỳ bộ. Tổ chức này được xác định là tiền thân trực tiếp dẫn đến sự ra đời sớm của Đảng bộ ở Quảng Nam và Đà Nẵng.
+
+Bước sang năm 1930, phong trào cách mạng địa phương chuyển sang giai đoạn đấu tranh dưới sự lãnh đạo thống nhất của tổ chức Đảng. Ngày 28/3/1930, Thị ủy Đà Nẵng được thành lập (cùng mốc ngày thành lập Đảng bộ tỉnh Quảng Nam theo tư liệu Đảng bộ địa phương), nhanh chóng đẩy mạnh tập hợp lực lượng và xây dựng các tổ chức quần chúng nhằm hưởng ứng cao trào Xô Viết Nghệ - Tĩnh. Trong thành phố, hoạt động tuyên truyền diễn ra sôi nổi với sự xuất hiện của truyền đơn, biểu ngữ, cờ búa liềm tại nhiều nơi, gắn liền với các hoạt động báo chí cách mạng như tờ "Còi Nhà Máy" theo ghi nhận của tư liệu lịch sử Đà Nẵng. Dù sau đó phong trào bị thực dân Pháp đánh phá dữ dội và chịu nhiều tổn thất nặng nề, ngọn lửa đấu tranh vẫn được duy trì âm ỉ trong các cơ sở quần chúng và công nhân thành phố.
+
+Từ năm 1936, tận dụng điều kiện đấu tranh công khai và bán công khai trong thời kỳ vận động dân chủ, phong trào cách mạng tại Đà Nẵng từng bước được khôi phục mạnh mẽ. Bảng thuyết minh tại bảo tàng nhấn mạnh vai trò của Hiệu sách Việt Quảng như một đầu mối quan trọng chỉ đạo các cuộc đấu tranh đòi quyền dân sinh, dân chủ. Theo tư liệu của Báo Đà Nẵng, hiệu sách này do các đồng chí Lê Văn Hiến, Thái Thị Bôi và Nguyễn Sơn Trà gây dựng tại khu vực đường Bạch Đằng xưa để phát hành sách báo tiến bộ, tuyên truyền đường lối cách mạng và làm nơi liên lạc của cán bộ. Trên đà phát triển đó, tháng 5/1939, Thành ủy lâm thời Đà Nẵng được thành lập, đặt trực thuộc Xứ ủy Trung Kỳ, giúp phong trào cách mạng thành phố phát triển mạnh mẽ và thu hút đông đảo quần chúng nhân dân, đặc biệt là lực lượng thanh niên.
+
+Giai đoạn 1941–1945 chứng kiến thử thách khốc liệt nhưng cũng là bước ngoặt dẫn tới thắng lợi quyết định. Năm 1941, tổ chức Đảng tại Đà Nẵng bị thực dân Pháp khủng bố trắng khiến cơ sở cách mạng gặp nhiều khó khăn. Tuy nhiên, đến tháng 8/1942, Thành ủy lâm thời Đà Nẵng được tái lập với mật danh là Quế Lâm, trực thuộc Liên Tỉnh - Thành ủy (Quảng Nam - Hội An - Đà Nẵng), kiên trì bám dân gây dựng lại lực lượng. Tiếp đó, Ủy ban Cứu quốc và Mặt trận Việt Minh thành phố được thành lập nhằm tập hợp rộng rãi các tầng lớp nhân dân chuẩn bị khởi nghĩa. Trong cao trào Tổng khởi nghĩa Tháng Tám năm 1945, dưới sự lãnh đạo của Thành ủy và Ủy ban Khởi nghĩa (gắn với vai trò nòng cốt của các đồng chí Lê Văn Hiến, Huỳnh Ngọc Huệ), sáng ngày 26/8/1945, ngay khi tiếng còi tầm vang lên, toàn thể các lực lượng cách mạng và quần chúng Đà Nẵng đã đồng loạt nổi dậy giành chính quyền, tiếp quản các cơ quan đầu não như Tòa Đốc lý (nay là số 42 Bạch Đằng, trụ sở Bảo tàng Đà Nẵng). Ngày 28/8/1945, tại sân vận động Chi Lăng, Ủy ban Nhân dân Cách mạng lâm thời thành phố long trọng tuyên bố xóa bỏ chính quyền bù nhìn của phát xít Nhật, thành lập chính quyền nhân dân, và Đà Nẵng mang tên gọi mới đầy tự hào là Thành Thái Phiên để tưởng nhớ nhà chí sĩ yêu nước Thái Phiên.
+
+### Tư liệu ảnh và hiện vật vũ khí thô sơ thời kỳ vận động cách mạng tại Đà Nẵng
+
+Bên cạnh hệ thống bảng thuyết minh tổng quan về chủ đề "Phong trào cách mạng tại Đà Nẵng 1930–1945" (bảng số 15), Bảo tàng Đà Nẵng bố trí một tủ kính trưng bày liền kề nhằm giới thiệu trực quan các tư liệu ảnh và hiện vật gắn liền với quá trình vận động, xây dựng lực lượng cách mạng tại địa phương. Không gian bên trong tủ được thiết kế trên nền phông màu xám đậm, chia thành hai cụm trưng bày song hành gồm bộ sưu tập ảnh tư liệu đen trắng và tổ hợp vũ khí thô sơ. Cách bài trí này giúp người xem kết nối trực tiếp mạch diễn biến lịch sử trên bảng chữ với những bằng chứng thị giác về con người, địa điểm hoạt động và phương tiện chiến đấu trong giai đoạn tiền khởi nghĩa cho đến Cách mạng Tháng Tám năm 1945.
+
+Cụm ảnh tư liệu gồm năm bức ảnh đen trắng được gắn nổi trên bảng nền, ghi lại nhiều lát cắt sinh hoạt và tổ chức của phong trào yêu nước, cách mạng tại Đà Nẵng. Trong đó có một bức ảnh khổ lớn chụp cảnh đông đảo đại biểu hoặc quần chúng tập trung trong một không gian có cột trụ lớn và dải trang trí treo cao, nổi bật ở phần tiền cảnh là nhân vật mặc Âu phục đang hướng về đám đông như trong một buổi mít tinh hoặc hội nghị. Bên cạnh đó là hai bức ảnh tập thể ghi lại hình ảnh các nhóm thanh niên, hội viên hoặc cán bộ đứng xếp hàng ngay ngắn trong trang phục áo dài truyền thống xen lẫn Âu phục, thể hiện tính tổ chức và sức lan tỏa của phong trào thanh niên yêu nước. Tủ còn trưng bày một bức ảnh chụp mặt tiền một ngôi nhà phố với cửa hiệu, biển hiệu chữ và khung cửa chấn song gợi nhớ những cơ sở liên lạc, hiệu sách hoặc trụ sở hoạt động hợp pháp thời bấy giờ, cùng một bức ảnh chân dung cận cảnh một nam thanh niên mặc áo sơ mi trắng cổ mở với nụ cười rạng rỡ. Do các thẻ số đánh dấu nhỏ gắn cạnh ảnh trong khung hình không đủ độ nét để đọc rõ chú thích chi tiết, các nhân vật và địa điểm cụ thể trong từng khung ảnh cần được đối chiếu thêm với hồ sơ kiểm kê của bảo tàng.
+
+Cụm hiện vật còn lại trong tủ kính tập trung giới thiệu nhóm vũ khí lạnh thô sơ bằng kim loại rèn thủ công và gỗ, phản ánh truyền thống tự lực vũ trang của lực lượng tự vệ và nhân dân Đà Nẵng trong những năm tháng đấu tranh giành chính quyền. Quan sát trực tiếp tủ trưng bày cho thấy có hai thanh kiếm hoặc mã tấu dài lưỡi hơi cong, phần chuôi bằng gỗ còn nguyên vẹn kèm vòng chắn tay bằng kim loại bảo vệ khớp ngón tay; ba lưỡi dao hoặc mã tấu dài bản hẹp với một chiếc còn giữ được phần cán; hai lưỡi dao bản rộng hơi cong (trong đó một chiếc có cán gỗ tròn); một đầu mũi nhọn ngắn có chuôi tra cán dạng mũi giáo hoặc dao găm; cùng một vật thể hình trụ tối màu dạng ống đặt riêng ở rìa tủ. Dù một số ghi chú tổng hợp của catalog có đề cập đến vũ khí dài, hình ảnh chụp trực tiếp tủ hiện vật này thể hiện rõ đây là bộ sưu tập gươm, kiếm, mã tấu và dao giáo rèn thủ công chứ không phải súng hỏa khí.
+
+Xét trong bối cảnh trưng bày chuyên đề lịch sử đấu tranh và cách mạng tại Bảo tàng Đà Nẵng, sự kết hợp giữa ảnh tư liệu và vũ khí thô sơ mang giá trị giáo dục sâu sắc về cả hai mặt trận đấu tranh chính trị và chuẩn bị lực lượng vũ trang. Nếu các bức ảnh tư liệu khắc họa bước chuyển mình của phong trào quần chúng từ những cơ sở bí mật, lớp học, hiệu sách cho tới các cuộc tụ họp công khai, thì những thanh kiếm, mã tấu và dao giáo sẫm màu thời gian lại chứng minh quyết tâm sẵn sàng đứng lên khi thời cơ đến. Theo các tư liệu bảo tàng lịch sử, chính sự linh hoạt sử dụng vũ khí thô sơ tự tạo song hành với sức mạnh đoàn kết quần chúng đã góp phần giúp nhân dân Đà Nẵng đồng loạt nổi dậy sáng 26/8/1945, giành thắng lợi trọn vẹn và khai sinh chính quyền cách mạng Thành Thái Phiên.

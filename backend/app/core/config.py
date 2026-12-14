@@ -15,16 +15,9 @@ class Settings(BaseSettings):
     postgres_db: str = "museum"
     dataset_dir: Path = Path(__file__).resolve().parents[3] / "Dataset"
     admin_api_key: str = ""
-    gemini_api_key: str = ""
-    gemini_model: str = "gemini-3.1-flash-lite"
-    dut_ai_api_key: str = ""
-    dut_ai_base_url: str = "https://textembedding.dutai.io.vn"
-    rag_chunk_size_tokens: int = 500
-    rag_chunk_overlap_tokens: int = 80
-    rag_embedding_include_context: bool = True
-    rag_hybrid_alpha: float = 0.7
-    rag_min_rerank_score: float = 0.05
     cors_origins: list[str] = []
+    rag_service_url: str = "http://localhost:8003"
+    rag_timeout_seconds: float = 120.0
 
     @model_validator(mode="after")
     def configure_database_url(self):

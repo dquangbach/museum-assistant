@@ -114,6 +114,8 @@ void main() {
     expect(qr.kind, MuseumQrKind.topic);
     expect(qr.id, 'TOPIC005');
     expect(chat.answer, 'Người cổ săn bắt và hái lượm.');
+    expect(chat.sources.single.topicId, 'TOPIC005');
+    expect(chat.sources.single.imageUrls, ['/api/v1/assets/asset-1/file']);
     expect(chat.sources.single.imageNames, ['IMG_8798.JPG']);
   });
 }
