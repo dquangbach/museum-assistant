@@ -7,7 +7,6 @@ plugins {
 android {
     namespace = "com.example.museum_guide_app"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -28,6 +27,8 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
+
+    ndkVersion = flutter.ndkVersion
 
     buildTypes {
         release {

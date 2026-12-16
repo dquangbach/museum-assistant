@@ -5,7 +5,7 @@
 
 version:
   revision: "6a19cca56475dbfba1478ee68d7bd0c2ef891da1"
-  channel: "stable"
+  channel: "stable" 
 
 project_type: app
 

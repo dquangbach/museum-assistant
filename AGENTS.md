@@ -113,7 +113,7 @@ Always record: timestamp, current agent, progress, test results, and exact next 
 
 ## Current Task
 
-- Hoàn tất Home phương án B theo yêu cầu: lưới 2 cột ảnh từ API, tìm kiếm tiếng Việt không dấu theo tên/mô tả, lọc 5 nhóm, QR/chat toàn kho ở NavigationBar, vị trí trên header. Dùng lazy SliverGrid và cache Future ảnh; ảnh preview vẫn là ảnh đầu topic, chưa thêm thumbnail backend.
+- Đã thêm CI bằng GitHub Actions cho Flutter, backend, RAG và Docker khi push mọi nhánh/PR vào `main`; job Flutter build APK debug làm artifact, không tự deploy server. README ghi cách xem artifact và bật required status checks. Workflow chưa chạy trên GitHub vì chưa được commit/push.
 
 ---
 
@@ -152,16 +152,17 @@ Always record: timestamp, current agent, progress, test results, and exact next 
 
 ## Next Steps
 
-1. Tạo bộ đánh giá đa chủ đề trong `rag/data/eval/questions.json` + script `rag/scripts/eval.py` để đo Hit@1 / Hit@3 / Refusal Accuracy / Groundedness.
-2. (Tùy chọn) Tinh chỉnh `GEMINI_MODEL` / `GEMINI_THINKING_LEVEL` trong `.env` nếu cần giảm độ trễ phản hồi trên app Flutter (vd `gemini-3.5-flash-lite` + `minimal`).
+1. Người dùng kết nối điện thoại Android qua USB (bật USB debugging), hoặc giải phóng thêm dung lượng để khởi động AVD; emulator hiện cần thêm khoảng 1.3 GB trống ngoài mức 6.1 GB có sẵn.
+2. Cài APK đã build, xác nhận backend đang chạy và kiểm tra catalog, chi tiết/ảnh, QR, chat, narration.
+3. Build APK trỏ IP LAN cho điện thoại thật sau khi xác nhận IP/backend; lệnh hướng dẫn đã thêm trong README.
 
 ---
 
 ## Last Checkpoint
 
-- **Timestamp**: `2026-12-14` (Asia/Ho_Chi_Minh)
+- **Timestamp**: `2026-12-15 00:23` (Asia/Ho_Chi_Minh)
 - **Agent**: Codex
-- **Status**: Hoàn tất Home phương án B trong `lib/screens/home_screen.dart`; giữ API/RAG và điều hướng chi tiết/QR/vị trí. Lưới 2 cột, fallback 1 cột khi chiều rộng <340 hoặc text scale >1.5, header thu gọn khi bàn phím mở; trạng thái tải/lỗi/rỗng và kéo làm mới. Ảnh gốc vẫn tải qua API hiện có, cacheWidth chỉ giảm kích thước giải mã, chưa giảm dung lượng truyền.
-- **Modified Files**: `lib/screens/home_screen.dart`, `test/home_screen_test.dart` (mới), `test/widget_test.dart` (bỏ thao tác cuộn ListView cũ), `AGENTS.md`. Giữ nguyên các thay đổi có sẵn của người dùng.
-- **Test Results**: `flutter test` 11/11 PASS; targeted `flutter analyze lib/screens/home_screen.dart test/home_screen_test.dart test/widget_test.dart` PASS; `git diff --check` PASS. Full analyze có 3 lint prefer_const_constructors sẵn có tại navigation_screen.dart:164,165,385. Chưa chạy trên iPhone thật.
-- **Exact Next Action**: Người dùng chạy lại Flutter để xem Home mới với backend đang chạy. Có thể tiếp tục chọn ảnh bìa thủ công và bổ sung thumbnail/API cover nếu yêu cầu.
+- **Status**: Đã thêm `.github/workflows/ci.yml`: push mọi nhánh, PR vào `main`, manual dispatch; Flutter analyze/test + APK debug artifact 7 ngày, backend pytest, RAG unittest, Compose config + build api/rag. Không có deploy hay secrets. README hướng dẫn trigger, jobs, artifact và branch protection.
+- **Modified Files**: `.github/workflows/ci.yml`, `README.md`, `AGENTS.md`; không sửa code sản phẩm.
+- **Test Results**: `git diff --check -- .github/workflows/ci.yml README.md AGENTS.md` PASS. Chưa chạy tests hoặc GitHub Actions tại máy; cần commit/push để workflow chạy lần đầu.
+- **Exact Next Action**: Stage thay đổi liên quan, commit và push nhánh hiện tại; sau đó xem tab GitHub Actions để kiểm tra lần chạy đầu và tải APK artifact.

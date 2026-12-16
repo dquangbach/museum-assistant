@@ -2,6 +2,26 @@
 
 Ứng dụng Flutter hỗ trợ tham quan Bảo tàng Đà Nẵng. Danh mục nhóm, mục trưng bày, mô tả và ảnh được tải từ FastAPI/PostgreSQL. Checkpoint xác nhận vị trí vẫn là dữ liệu mẫu trên điện thoại; chưa có sơ đồ chỉ đường thật.
 
+## CI tự động trên GitHub
+
+Workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) tự chạy khi có **push lên bất kỳ nhánh nào**, khi mở/cập nhật Pull Request vào `main`, hoặc khi được chạy thủ công trong tab **Actions**. Các job chạy song song để:
+
+- chạy `flutter analyze`, `flutter test` và build APK Android debug;
+- chạy pytest cho backend và unittest cho RAG (không cần database, API key hay dịch vụ bên ngoài);
+- kiểm tra Docker Compose và build image `api` + `rag`.
+
+Khi job Flutter thành công, APK `museum-assistant-android-debug` được lưu thành artifact của lần chạy workflow trong 7 ngày; tải trong **Actions → chọn lần chạy → Artifacts**. APK CI trỏ tới backend của Android Emulator (`http://10.0.2.2:8002`), không phải địa chỉ để cài lên điện thoại thật. Workflow chỉ kiểm tra và tạo artifact; **không đăng nhập server, không triển khai ứng dụng và không cần secrets**.
+
+Để bắt buộc CI xanh trước khi gộp PR vào `main`, quản trị viên repo cần bật rule bảo vệ nhánh `main` trong GitHub **Settings → Branches/Rulesets** và chọn các status checks của job `Flutter checks and Android APK`, `Backend tests`, `RAG tests` và `Docker configuration and builds`. Chọn các check sau khi workflow chạy thành công ít nhất một lần.
+
+## Tính năng thuyết minh và Android
+
+- **Thuyết minh TTS:** app có 38 bản narration tiếng Việt gắn với `TOPIC001`–`TOPIC038` trong `assets/narration/narrations.json`; các bản hiện có mang `review_status: approved`. Đây là nội dung cho chủ đề trưng bày, chưa phải narration riêng cho từng hiện vật. App chỉ tải bản được đánh dấu duyệt.
+- **Giọng đọc:** dùng TTS tích hợp trên thiết bị qua `flutter_tts`; không gọi API TTS bên ngoài. Màn hình chi tiết có **Nghe**, **Tạm dừng**, **Tiếp tục**, **Dừng**. Ngôn ngữ và giọng đọc phụ thuộc narration/voice mà hệ điều hành cung cấp; dữ liệu hiện chỉ có tiếng Việt. Nếu máy thiếu giọng tiếng Việt, cài hoặc tải voice trong cài đặt Text-to-Speech của thiết bị rồi mở lại màn hình chi tiết.
+- **Android:** đã cấu hình quyền Internet/camera và khai báo khả năng truy vấn dịch vụ TTS. Build Android debug đã được kiểm tra thành công bằng Flutter 3.50.3, Android SDK 36, NDK 28.2.13676358 và JDK 17. Build đó tạo APK cục bộ; chưa xác nhận luồng trên điện thoại Android thật.
+
+TTS đọc nội dung narration đã đóng gói trong app; catalog/ảnh/QR/chat cần backend đang chạy. Chat cần khóa Gemini trong `.env`; narration không cần khóa API.
+
 ## Chạy backend
 
 Mở Docker Desktop hoặc OrbStack, sau đó từ thư mục gốc dự án:
@@ -13,7 +33,29 @@ docker compose exec api python -m scripts.import_dataset
 
 API mặc định ở `http://localhost:8002`; kiểm tra `http://localhost:8002/health/ready`. Xem [backend/README.md](backend/README.md) để biết thêm về database và import dữ liệu.
 
-## Chạy Flutter
+## Chạy và demo app trên Mac
+
+Đảm bảo Flutter hoạt động và Android toolchain sẵn sàng. Với Android, kiểm tra `flutter doctor -v`; cài Android SDK Platform/Build Tools 36, NDK 28.2.13676358, Android command-line tools và chấp nhận license nếu Flutter yêu cầu:
+
+```bash
+flutter --version
+flutter doctor -v
+flutter doctor --android-licenses
+flutter pub get
+```
+
+Khởi động backend từ thư mục gốc repo (cần Docker Desktop/OrbStack). Nếu demo chat, đặt `GEMINI_API_KEY` trong `.env` cục bộ; không gửi hoặc commit file `.env`:
+
+```bash
+cp -n .env.example .env
+docker compose up --build -d
+docker compose exec api python -m scripts.import_dataset
+curl -fsS http://localhost:8002/health/ready
+```
+
+Lệnh import có thể chạy lại an toàn để cập nhật database theo metadata. Chờ `health/ready` trả thành công trước khi chạy app. Xem [backend/README.md](backend/README.md) nếu Docker hoặc API chưa khởi động.
+
+Chọn đúng URL backend cho thiết bị. `localhost` dùng được trên iOS Simulator; Android Emulator dùng `10.0.2.2` để truy cập máy Mac. Điện thoại thật phải cùng mạng Wi-Fi với Mac và dùng IP LAN của Mac.
 
 Trên iOS Simulator, `localhost` là máy chạy backend:
 
@@ -28,7 +70,49 @@ Trên iPhone thật, dùng IP LAN của máy chạy backend. Cả iPhone và má
 flutter run -d 00008020-001D045001D8002E --dart-define=API_BASE_URL=http://IP_CUA_MAY:8002
 ```
 
-Trên Android Emulator, dùng `--dart-define=API_BASE_URL=http://10.0.2.2:8002`. Khi đưa backend lên cloud, dùng URL HTTPS thay cho HTTP LAN. Bản Android debug/profile cho phép HTTP nội bộ; bản release cần HTTPS. Khi iOS hỏi quyền Mạng cục bộ và Camera, hãy cho phép để tải dữ liệu và quét QR.
+Trên Android Emulator, lấy ID từ `flutter devices` rồi chạy:
+
+```bash
+flutter run -d <ANDROID_EMULATOR_ID> --dart-define=API_BASE_URL=http://10.0.2.2:8002
+```
+
+Trên điện thoại Android thật, bật **Developer options → USB debugging**, nối USB và xác nhận máy hiện trong `adb devices`. Thay `192.168.1.10` bằng IP LAN thật của Mac:
+
+```bash
+flutter run -d <ANDROID_DEVICE_ID> --dart-define=API_BASE_URL=http://192.168.1.10:8002
+```
+
+Giữ điện thoại và Mac cùng Wi-Fi, cho phép cổng `8002` qua firewall. Nếu iOS hỏi quyền Mạng cục bộ hoặc Android/iOS hỏi quyền Camera, cấp quyền khi dùng quét QR. Khi triển khai ngoài mạng phát triển, dùng HTTPS thay cho HTTP LAN.
+
+### Build và cài APK Android debug
+
+Đảm bảo backend đang chạy và thiết bị/emulator đã hiện trong `adb devices`. Android Emulator truy cập backend qua `10.0.2.2`; điện thoại thật cần IP LAN của Mac (cùng Wi-Fi, cổng `8002` được phép qua firewall).
+
+```bash
+# Android Emulator
+flutter build apk --debug --dart-define=API_BASE_URL=http://10.0.2.2:8002
+
+# Cài lên thiết bị/emulator đang kết nối ADB
+adb install -r build/app/outputs/flutter-apk/app-debug.apk
+```
+
+Với điện thoại thật, thay URL bằng IP LAN của Mac rồi build lại, ví dụ `--dart-define=API_BASE_URL=http://192.168.1.10:8002`. Cài APK lên thiết bị đang kết nối:
+
+```bash
+adb install -r build/app/outputs/flutter-apk/app-debug.apk
+```
+
+APK debug phù hợp kiểm thử nội bộ; phát hành rộng cần HTTPS và ký bản release. Có thể dùng `flutter run -d <ANDROID_DEVICE_ID> --dart-define=...` để vừa cài vừa chạy debug.
+
+### Kịch bản demo nhanh
+
+1. **Catalog và ảnh:** mở trang chủ, chọn một nhóm/chủ đề, mở chi tiết và kiểm tra ảnh tải được.
+2. **Thuyết minh:** ở màn hình chi tiết, kéo tới thẻ **Thuyết minh**; bấm **Nghe**, **Tạm dừng**, **Tiếp tục**, rồi **Dừng**. Thử với `TOPIC001` hoặc một topic khác. Bộ dữ liệu hiện chỉ có narration tiếng Việt; lựa chọn giọng đọc chỉ xuất hiện nếu máy cung cấp nhiều voice phù hợp.
+3. **Thiếu voice:** nếu thẻ báo chưa có giọng đọc tiếng Việt, cài/tải voice tiếng Việt trong cài đặt TTS của máy, sau đó đóng và mở lại chi tiết topic.
+4. **QR:** vào chức năng quét QR trong app và quét mã có payload `museum://topic/TOPIC005`; mã chủ đề được phân giải qua API backend.
+5. **Chat:** mở Trợ lý bảo tàng, hỏi một câu về nội dung trưng bày, ví dụ “Người xưa tại Bàu Dũ kiếm thức ăn bằng cách nào?”. Chức năng này cần `GEMINI_API_KEY` hợp lệ trong `.env`; lần đầu có thể mất thời gian khởi tạo.
+
+Nếu app báo lỗi tải catalog/ảnh, kiểm tra `health/ready`, URL `API_BASE_URL`, Wi-Fi và firewall. Nếu narration hiển thị thiếu bản được duyệt, xác nhận file JSON có trong app bundle và `review_status` là `approved`; narration không phụ thuộc backend.
 
 Trang chủ tải `/api/v1/groups` và `/api/v1/topics`. Chạm một mục để xem mô tả và ảnh từ `/api/v1/topics/{id}` cùng `/api/v1/topics/{id}/assets`. Màn hình **Trợ lý bảo tàng** gọi `POST /api/v1/chat` trên FastAPI backend (`:8002`) → chuyển tiếp sang dịch vụ RAG (`http://rag:8003/ask`) và ghép sẵn tiêu đề + ảnh trưng bày theo `topic_id` để chạm mở thẳng chi tiết chủ đề.
 
