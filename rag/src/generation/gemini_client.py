@@ -81,8 +81,8 @@ class GeminiClient:
         model: str = DEFAULT_GEMINI_MODEL,
         thinking_level: str = DEFAULT_THINKING_LEVEL,
         max_output_tokens: int | None = DEFAULT_MAX_OUTPUT_TOKENS,
-        timeout: float = 60.0,
-        max_retries: int = 3,
+        timeout: float = 30.0,
+        max_retries: int = 2,
         sdk_client: Any = None,
     ):
         if sdk_client is None and not (api_key or "").strip():
@@ -103,6 +103,8 @@ class GeminiClient:
         self.model = clean_model
         self.thinking_level = clean_level
         self.max_output_tokens = max_output_tokens
+        if float(timeout) <= 0:
+            raise ValueError("GEMINI_TIMEOUT_SECONDS phải > 0.")
         self.timeout = float(timeout)
         self.max_retries = max(1, int(max_retries))
         self._sdk_client = sdk_client
@@ -114,7 +116,7 @@ class GeminiClient:
         model: str | None = None,
         thinking_level: str | None = None,
         max_output_tokens: int | None = None,
-        max_retries: int = 3,
+        max_retries: int = 2,
     ) -> "GeminiClient":
         return cls(
             api_key=config.gemini_api_key,
@@ -134,7 +136,11 @@ class GeminiClient:
             raise RuntimeError(
                 "Chưa cài thư viện google-genai. Hãy chạy trong Docker hoặc cài `pip install -r rag/requirements.txt`."
             ) from exc
-        self._sdk_client = genai.Client(api_key=self.api_key)
+        # One HTTP attempt inside SDK; retries are owned only by this wrapper.
+        self._sdk_client = genai.Client(
+            api_key=self.api_key,
+            http_options={"retry_options": {"attempts": 1}},
+        )
         return self._sdk_client
 
     def _safe_error_message(self, error: Exception) -> str:
@@ -178,7 +184,9 @@ class GeminiClient:
 
         client = self._get_sdk_client()
         last_error: Exception | None = None
+        deadline = time.monotonic() + self.timeout
         for attempt in range(self.max_retries):
+            kwargs["timeout"] = max(0.001, deadline - time.monotonic())
             try:
                 interaction = client.interactions.create(**kwargs)
                 status = getattr(interaction, "status", None)
@@ -193,8 +201,10 @@ class GeminiClient:
             except Exception as error:
                 if _is_transient_error(error) and attempt + 1 < self.max_retries:
                     last_error = error
-                    time.sleep(float(2**attempt))
-                    continue
+                    delay = float(2**attempt)
+                    if time.monotonic() + delay < deadline:
+                        time.sleep(delay)
+                        continue
                 raise RuntimeError(self._safe_error_message(error)) from None
 
         raise RuntimeError(self._safe_error_message(last_error or RuntimeError("Unknown error"))) from None

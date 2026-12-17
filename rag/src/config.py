@@ -32,6 +32,8 @@ _ENV_KEYS = {
     "RAG_EMBEDDING_INCLUDE_CONTEXT",
     "RAG_HYBRID_ALPHA",
     "RAG_MIN_RERANK_SCORE",
+    "RAG_USE_RERANK",
+    "RAG_RERANK_MAX_CHARS",
     "RAG_CANDIDATE_K",
     "RAG_TOP_K",
 }
@@ -111,7 +113,9 @@ class RAGConfig:
     include_context: bool = True
     hybrid_alpha: float = 0.7
     min_rerank_score: float = 0.05
-    candidate_k: int = 10
+    use_rerank: bool = True
+    rerank_max_chars: int = 1200
+    candidate_k: int = 5
     top_k: int = 3
     dut_ai_api_key: str = ""
     dut_ai_base_url: str = "https://textembedding.dutai.io.vn"
@@ -119,7 +123,7 @@ class RAGConfig:
     gemini_model: str = "gemini-4-hydrogen"
     gemini_thinking_level: str = "low"
     gemini_max_output_tokens: int = 2048
-    gemini_timeout_seconds: float = 60.0
+    gemini_timeout_seconds: float = 30.0
 
     @property
     def postgres_dsn(self) -> str:
@@ -168,7 +172,9 @@ class RAGConfig:
             "include_context": _parse_bool(env.get("RAG_EMBEDDING_INCLUDE_CONTEXT"), True),
             "hybrid_alpha": float(env.get("RAG_HYBRID_ALPHA", "0.7")),
             "min_rerank_score": float(env.get("RAG_MIN_RERANK_SCORE", "0.05")),
-            "candidate_k": int(env.get("RAG_CANDIDATE_K", "10")),
+            "use_rerank": _parse_bool(env.get("RAG_USE_RERANK"), True),
+            "rerank_max_chars": int(env.get("RAG_RERANK_MAX_CHARS", "1200")),
+            "candidate_k": int(env.get("RAG_CANDIDATE_K", "5")),
             "top_k": int(env.get("RAG_TOP_K", "3")),
             "dut_ai_api_key": env.get("DUT_AI_API_KEY", ""),
             "dut_ai_base_url": env.get("DUT_AI_BASE_URL", "https://textembedding.dutai.io.vn"),
@@ -176,7 +182,7 @@ class RAGConfig:
             "gemini_model": env.get("GEMINI_MODEL", "gemini-4-hydrogen").strip() or "gemini-4-hydrogen",
             "gemini_thinking_level": env.get("GEMINI_THINKING_LEVEL", "low").strip().lower(),
             "gemini_max_output_tokens": int(env.get("GEMINI_MAX_OUTPUT_TOKENS", "2048")),
-            "gemini_timeout_seconds": float(env.get("GEMINI_TIMEOUT_SECONDS", "60")),
+            "gemini_timeout_seconds": float(env.get("GEMINI_TIMEOUT_SECONDS", "30")),
         }
         kwargs.update({k: v for k, v in overrides.items() if v is not None})
         return cls(**kwargs)

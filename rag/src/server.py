@@ -35,12 +35,13 @@ def build_handler(
             chunk_loader=pg.get_chunks_by_ids,
         )
     )
-    dut = dut_client if dut_client is not None else (DUTClient.from_config(cfg) if cfg.dut_ai_api_key else None)
+    dut = dut_client if dut_client is not None else (DUTClient.from_config(cfg, timeout=15, max_retries=1) if cfg.dut_ai_api_key else None)
     gemini = gemini_client if gemini_client is not None else (GeminiClient.from_config(cfg) if cfg.gemini_api_key else None)
     retriever = HybridRetriever.from_stores(
         bm25_store=pg,
         vector_store=qdrant,
         client=dut,
+        rerank_max_chars=cfg.rerank_max_chars,
     )
     generator = RAGGenerator(
         retriever=retriever,
@@ -132,7 +133,7 @@ def build_handler(
             top_k = int(payload.get("top_k") or cfg.top_k)
             candidate_k = int(payload.get("candidate_k") or cfg.candidate_k)
             alpha = float(payload["alpha"]) if "alpha" in payload and payload["alpha"] is not None else cfg.hybrid_alpha
-            use_rerank = bool(payload.get("rerank", True))
+            use_rerank = bool(payload.get("rerank", cfg.use_rerank))
 
             candidates = retriever.retrieve(
                 question=query,
@@ -195,7 +196,7 @@ def build_handler(
                 if payload.get("min_rerank_score") is not None
                 else None
             )
-            use_rerank = bool(payload.get("rerank", True))
+            use_rerank = bool(payload.get("rerank", cfg.use_rerank))
             model_override = payload.get("model")
 
             result = generator.ask(

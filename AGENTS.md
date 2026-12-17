@@ -113,7 +113,7 @@ Always record: timestamp, current agent, progress, test results, and exact next 
 
 ## Current Task
 
-- Đã thêm CI bằng GitHub Actions cho Flutter, backend, RAG và Docker khi push mọi nhánh/PR vào `main`; job Flutter build APK debug làm artifact, không tự deploy server. README ghi cách xem artifact và bật required status checks. Workflow chưa chạy trên GitHub vì chưa được commit/push.
+- Đã tối ưu latency RAG: 5 ứng viên, rerank preview tối đa 1200 ký tự, RAG_USE_RERANK để bật/tắt trên HTTP và CLI chính, timeout Gemini 30s, tắt retry SDK và tối đa 2 lần gọi ở wrapper chia ngân sách timeout còn lại. Docker RAG trên Mac đã build/apply. Model hiện tại của người dùng gemini-2.5-flash-lite trả HTTP 404 qua Interactions; đang chờ lựa chọn model, chưa đổi cấu hình model.
 
 ---
 
@@ -160,9 +160,9 @@ Always record: timestamp, current agent, progress, test results, and exact next 
 
 ## Last Checkpoint
 
-- **Timestamp**: `2026-12-17T07:53:36+07:00`
+- **Timestamp**: `2026-12-17T17:19:51+07:00`
 - **Agent**: Codex
-- **Status**: Đối chiếu .env với .env.example/config/Compose. Bổ sung 8 biến còn thiếu bằng default mẫu; loại 5 khai báo RAG lặp, giữ nguyên giá trị hiệu lực và các key. Các biến thiếu đã có fallback trong code/Compose, chưa tìm thấy lỗi embedding/rerank ở runtime.
-- **Modified Files**: `.env` (gitignored), `AGENTS.md`.
-- **Test Results**: Compose config --quiet PASS; .env ignored; các container api/db/qdrant/rag healthy; live DUT /embed PASS (1024d), /rerank PASS (2 kết quả). Kiểm tra tất cả biến mẫu đã có và giá trị trước sửa được bảo toàn PASS. Không đổi dữ liệu/index hoặc gọi Gemini.
-- **Exact Next Action**: Nếu người dùng vẫn gặp lỗi, lấy thông báo và lệnh cụ thể để xác định môi trường chạy lỗi; embedding/rerank trong Docker hiện đang hoạt động.
+- **Status**: Hoàn tất tối ưu RAG, build container rag trên Mac. Giữ rerank true mặc định, candidate=5, max_chars=1200; nguyên văn chunks cho Gemini được giữ. DUT query timeout=15s/max_retries=1; ingestion/index vẫn dùng timeout/retry gốc. Gemini timeout=30s, SDK attempts=1, wrapper tối đa 2 lần và timeout còn lại. .env/example và Compose đã đồng bộ, giữ key.
+- **Modified Files**: `.env` (ignored), `.env.example`, `docker-compose.yml`, `README.md`, `rag/src/config.py`, `rag/src/cli.py`, `rag/src/server.py`, `rag/src/retrieval/hybrid.py`, `rag/src/generation/{generator,gemini_client}.py`, `rag/tests/test_latency.py`, `AGENTS.md`.
+- **Test Results**: 49/49 tests PASS, Compose config/check diff PASS. Baseline Bàu Dũ retrieve=4.52s/rerank10=16.80s; optimized retrieve=0.74s/rerank5=5.47s/cached retrieve=0.09s. Một mẫu duy nhất, chưa đánh giá recall toàn kho. HTTP chat ngoài phạm vi trả answered=false. Chat hiện dùng gemini-2.5-flash-lite trả HTTP 404 qua Interactions. Model list có 3.5-flash-lite; kiểm tra tạm bằng model3.5/minimal PASS, full RAG trả lời đúng Bàu Dũ trong 12.65s. Không đổi model server. Timeout SDK theo thao tác mạng nên không hứa hard wall-clock deadline.
+- **Exact Next Action**: Chờ người dùng chọn sửa model qua câu hỏi async. Khuyến nghị gemini-3.5-flash-lite/minimal đã xác minh. Sau đó cập nhật .env và recreate rag, test chat bridge. Không cần re-ingest/index hay nạp Flutter.

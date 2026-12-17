@@ -15,7 +15,11 @@ class HybridRetriever:
         dense_index: Any = None,
         client: Any = None,
         max_query_cache: int = 256,
+        rerank_max_chars: int = 1200,
     ):
+        if rerank_max_chars < 256:
+            raise ValueError("RAG_RERANK_MAX_CHARS phải >= 256.")
+        self.rerank_max_chars = rerank_max_chars
         self.bm25_index = bm25_index
         self.dense_index = dense_index
         self.client = client
@@ -30,6 +34,7 @@ class HybridRetriever:
         embeddings_path: Path | None = None,
         client: Any = None,
         require_dense: bool = True,
+        rerank_max_chars: int = 1200,
     ) -> "HybridRetriever":
         bm25 = BM25Index.load(chunks_path, bm25_path)
         dense: DenseIndex | None = None
@@ -37,7 +42,7 @@ class HybridRetriever:
             dense = DenseIndex.load(chunks_path, embeddings_path)
         elif require_dense:
             raise ValueError("Chưa có chỉ mục embeddings.json; hãy chạy `python3 -m rag.src.cli index --storage local` trước.")
-        return cls(bm25_index=bm25, dense_index=dense, client=client)
+        return cls(bm25_index=bm25, dense_index=dense, client=client, rerank_max_chars=rerank_max_chars)
 
     @classmethod
     def from_stores(
@@ -46,12 +51,14 @@ class HybridRetriever:
         vector_store: Any = None,
         client: Any = None,
         max_query_cache: int = 256,
+        rerank_max_chars: int = 1200,
     ) -> "HybridRetriever":
         return cls(
             bm25_index=bm25_store,
             dense_index=vector_store,
             client=client,
             max_query_cache=max_query_cache,
+            rerank_max_chars=rerank_max_chars,
         )
 
     def _embed_query(self, query_text: str) -> list[float]:
@@ -73,7 +80,7 @@ class HybridRetriever:
         mode: str = "hybrid",
         topic_id: str | None = None,
         group_id: str | None = None,
-        candidate_k: int = 10,
+        candidate_k: int = 5,
         hybrid_alpha: float = 0.7,
     ) -> list[SearchHit]:
         if candidate_k < 1:
@@ -148,12 +155,19 @@ class HybridRetriever:
             return []
         if self.client is None:
             raise ValueError("Thiếu DUTClient để gọi /rerank.")
-        texts = [
-            f"{h.chunk['breadcrumb']}\n{h.chunk['text'].strip()}"
-            if (h.chunk.get("breadcrumb") or "").strip()
-            else h.chunk["text"].strip()
-            for h in candidates
-        ]
+        # Trim only scoring payload; generation and source text retain full chunks.
+        texts = []
+        for hit in candidates:
+            breadcrumb = (hit.chunk.get("breadcrumb") or "").strip()[:200]
+            prefix = f"{breadcrumb}\n" if breadcrumb else ""
+            budget = self.rerank_max_chars - len(prefix)
+            text = hit.chunk["text"].strip()
+            if len(text) > budget:
+                preview = text[:budget]
+                # Avoid cutting the last word when a whitespace boundary is available.
+                boundary = preview.rfind(" ")
+                text = preview[:boundary] if boundary > budget // 2 else preview
+            texts.append(prefix + text)
         rows = self.client.rerank(question, texts)
         out: list[SearchHit] = []
         for r in rows[:top_k]:

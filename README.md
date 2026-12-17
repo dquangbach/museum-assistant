@@ -204,3 +204,26 @@ curl -sS -X POST http://localhost:8002/api/v1/chat \
 # 6) Chạy toàn bộ unit tests (43 tests RAG trong Docker)
 docker compose exec rag python -m unittest discover -s rag/tests -v
 ```
+
+### Điều chỉnh độ trễ RAG
+
+Trong `.env`, `RAG_CANDIDATE_K=5` giới hạn số ứng viên gửi rerank,
+`RAG_RERANK_MAX_CHARS=1200` giới hạn ký tự mỗi đoạn dùng chấm điểm (giữ breadcrumb,
+không rút gọn chunk gốc gửi Gemini). `RAG_TOP_K=3` giữ số đoạn đưa vào câu trả lời.
+`RAG_USE_RERANK=true` giữ bước lọc độ liên quan; đặt `false` để bỏ gọi `/rerank`
+trên `/query`, `/ask` và CLI `python -m rag.src.cli`. Các script HTTP
+`chat.py`/`search.py` gửi lựa chọn riêng, dùng `--no-rerank` hoặc `/rerank off` trong chat.
+Request HTTP có thể ghi đè bằng `"rerank": true/false`.
+Khi bỏ rerank, ngưỡng `RAG_MIN_RERANK_SCORE` không áp dụng cho điểm RRF;
+Gemini vẫn được hướng dẫn từ chối nếu context không đủ. Cần đánh giá chất lượng trước
+khi dùng cấu hình này rộng rãi.
+
+`GEMINI_TIMEOUT_SECONDS=30` giảm khoảng thời gian chờ và chia phần còn lại cho các lần thử
+ở lớp bọc (tối đa 2 lần gọi); retry SDK bị tắt. Timeout không làm model sinh token nhanh hơn.
+SDK/HTTP có thể áp dụng timeout theo từng thao tác mạng, nên đây không phải hard deadline
+cho toàn bộ HTTP request. DUT AI trong luồng query dùng timeout 15s, một lần gọi mỗi bước;
+CLI ingestion/index vẫn giữ retry dài để xử lý batch.
+
+Áp dụng trên máy chạy server bằng `docker compose up -d --build rag`.
+Không cần import lại catalog, embedding lại dữ liệu hoặc nạp lại Flutter.
+Giảm số ứng viên và cắt preview có thể làm giảm recall, cần thử các câu hỏi thực tế.

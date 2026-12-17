@@ -124,7 +124,7 @@ def _cmd_index(args: argparse.Namespace, cfg: RAGConfig, storage: str) -> None:
 
 
 def _build_retriever(cfg: RAGConfig, storage: str, mode: str, need_client: bool) -> HybridRetriever:
-    client = DUTClient.from_config(cfg) if need_client else None
+    client = DUTClient.from_config(cfg, timeout=15, max_retries=1) if need_client else None
     if storage == "local":
         return HybridRetriever.load(
             chunks_path=cfg.chunks_path,
@@ -132,10 +132,11 @@ def _build_retriever(cfg: RAGConfig, storage: str, mode: str, need_client: bool)
             embeddings_path=cfg.embeddings_path,
             client=client,
             require_dense=(mode in {"hybrid", "dense"}),
+            rerank_max_chars=cfg.rerank_max_chars,
         )
     pg = _make_pg_store(cfg)
     qdrant = _make_qdrant_store(cfg, pg) if mode in {"hybrid", "dense"} else None
-    return HybridRetriever.from_stores(bm25_store=pg, vector_store=qdrant, client=client)
+    return HybridRetriever.from_stores(bm25_store=pg, vector_store=qdrant, client=client, rerank_max_chars=cfg.rerank_max_chars)
 
 
 def _cmd_query(args: argparse.Namespace, cfg: RAGConfig, storage: str) -> None:
@@ -151,7 +152,7 @@ def _cmd_query(args: argparse.Namespace, cfg: RAGConfig, storage: str) -> None:
         candidate_k=args.candidate_k,
         hybrid_alpha=alpha,
     )
-    if args.mode == "bm25" or args.no_rerank:
+    if args.mode == "bm25" or args.no_rerank or not cfg.use_rerank:
         results = candidates[: args.top_k]
     else:
         results = retriever.rerank(args.q, candidates, top_k=args.top_k)
@@ -192,7 +193,7 @@ def _cmd_ask(args: argparse.Namespace, cfg: RAGConfig, storage: str) -> None:
         top_k=args.top_k,
         candidate_k=args.candidate_k,
         hybrid_alpha=args.alpha,
-        use_rerank=not args.no_rerank,
+        use_rerank=cfg.use_rerank and not args.no_rerank,
         min_rerank_score=args.min_score,
         model=args.model,
     )

@@ -42,7 +42,7 @@ class RAGGenerator:
         llm_client: Any = None,
         default_min_rerank_score: float = 0.05,
         default_top_k: int = 3,
-        default_candidate_k: int = 10,
+        default_candidate_k: int = 5,
         default_hybrid_alpha: float = 0.7,
     ):
         self.retriever = retriever
