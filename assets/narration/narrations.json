@@ -7,11 +7,25 @@
     "source_reference": "Dataset/metadata/topics.json; ảnh 8784–8790"
   },
   {
+    "topic_id": "TOPIC001",
+    "language": "en",
+    "text": "Welcome to the Da Nang Museum. This section introduces the exhibition spaces through floor plans, signs, historical photographs, and films. You can consult the floor plan to help plan your visit.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8784–8790; English translation of the bundled Vietnamese narration"
+  },
+  {
     "topic_id": "TOPIC002",
     "language": "vi",
     "text": "Khu vực Thiên nhiên giới thiệu môi trường tự nhiên địa phương qua các mẫu vỏ sò, ốc, san hô, bản đồ và hình ảnh cảnh quan. Tên từng mẫu vật cần được đối chiếu với nhãn gốc trước khi bổ sung lời giới thiệu chi tiết.",
     "review_status": "approved",
     "source_reference": "Dataset/metadata/topics.json; ảnh 8791–8792"
+  },
+  {
+    "topic_id": "TOPIC002",
+    "language": "en",
+    "text": "The Nature section introduces the local natural environment through shells, coral specimens, maps, and landscape photographs. Individual specimens need to be checked against their original labels before more detailed descriptions can be added.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8791–8792; English translation of the bundled Vietnamese narration"
   },
   {
     "topic_id": "TOPIC003",
@@ -21,11 +35,25 @@
     "source_reference": "Dataset/metadata/topics.json; ảnh 8794–8795"
   },
   {
+    "topic_id": "TOPIC003",
+    "language": "en",
+    "text": "The Marine Ecosystem section explores the sea through information panels, screens, and specimens in display cases. The available photographs are not clear enough to identify individual species, so this narration provides a general introduction to the section.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8794–8795; English translation of the bundled Vietnamese narration"
+  },
+  {
     "topic_id": "TOPIC004",
     "language": "vi",
     "text": "Khu vực Địa chất và khoáng sản trưng bày các mẫu đá, khoáng vật cùng hình ảnh địa tầng và nội dung minh họa. Tên từng mẫu cần được kiểm tra theo nhãn hiện vật để có thể giới thiệu chính xác hơn.",
     "review_status": "approved",
     "source_reference": "Dataset/metadata/topics.json; ảnh 8796–8797"
+  },
+  {
+    "topic_id": "TOPIC004",
+    "language": "en",
+    "text": "The Geology and Minerals section displays rocks and minerals alongside images of geological layers and explanatory material. Each specimen's name needs to be checked against its label to provide a more precise introduction.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8796–8797; English translation of the bundled Vietnamese narration"
   },
   {
     "topic_id": "TOPIC005",
@@ -35,11 +63,25 @@
     "source_reference": "Dataset/metadata/topics.json; ảnh 8798–8815"
   },
   {
+    "topic_id": "TOPIC005",
+    "language": "en",
+    "text": "The Prehistoric and Early Historic Da Nang section presents evidence of settlement, burial, production, and personal adornment. Displays include burial jars and pots, tools, jewelry, pottery, information about the Vuon Dinh Khue Bac archaeological site, and a model excavation pit.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8798–8815; English translation of the bundled Vietnamese narration"
+  },
+  {
     "topic_id": "TOPIC006",
     "language": "vi",
     "text": "Khu vực này giới thiệu di sản Champa và các di chỉ khảo cổ tại địa phương. Các tư liệu được ghi nhận gồm bản dập văn khắc, đồ gốm, đồ trang sức, mặt ngói Kala và gạch Champa có niên đại thế kỷ thứ mười, cùng bảng về di chỉ Nam Thổ Sơn.",
     "review_status": "approved",
     "source_reference": "Dataset/metadata/topics.json; ảnh 8816–8821"
+  },
+  {
+    "topic_id": "TOPIC006",
+    "language": "en",
+    "text": "This section introduces Champa heritage and local archaeological sites. Recorded materials include inscription rubbings, pottery, jewelry, Kala roof tiles, tenth-century Champa bricks, and an information panel about the Nam Tho Son site.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8816–8821; English translation of the bundled Vietnamese narration"
   },
   {
     "topic_id": "TOPIC007",
@@ -49,11 +91,25 @@
     "source_reference": "Dataset/metadata/topics.json; ảnh 8823–8840"
   },
   {
+    "topic_id": "TOPIC007",
+    "language": "en",
+    "text": "The Villages section explores community life through maps of old villages and wells, royal decrees, inscriptions, and everyday objects. These materials offer a glimpse into the living spaces and heritage of villages in the past.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8823–8840; English translation of the bundled Vietnamese narration"
+  },
+  {
     "topic_id": "TOPIC008",
     "language": "vi",
     "text": "Chủ đề Thương cảng Đà Nẵng thời Nguyễn giới thiệu hoạt động giao thương qua nhóm tư liệu và đồ vật được ghi nhận quanh khu vực trưng bày. Một số hiện vật và ranh giới giữa các mục lân cận vẫn cần được đối chiếu với nhãn gốc trước khi hoàn thiện lời thuyết minh.",
     "review_status": "approved",
     "source_reference": "Dataset/metadata/topics.json; ảnh 8841–8849"
+  },
+  {
+    "topic_id": "TOPIC008",
+    "language": "en",
+    "text": "The Da Nang Trading Port under the Nguyen Dynasty section introduces commerce through documents and objects recorded around the display area. Some objects and the boundaries between neighboring sections still need to be checked against the original labels before this narration can be completed.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8841–8849; English translation of the bundled Vietnamese narration"
   },
   {
     "topic_id": "TOPIC009",
@@ -63,11 +119,25 @@
     "source_reference": "Dataset/metadata/topics.json; ảnh 8850–8860"
   },
   {
+    "topic_id": "TOPIC009",
+    "language": "en",
+    "text": "The Da Nang in the Feudal Period section introduces administration, population, and water transport. Old maps, photographs of historic sites, administrative documents, and materials about the Da Nang to Hoi An waterway illustrate aspects of the city during this period.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8850–8860; English translation of the bundled Vietnamese narration"
+  },
+  {
     "topic_id": "TOPIC010",
     "language": "vi",
     "text": "Khu vực này giới thiệu quá trình phát triển đô thị Đà Nẵng trong giai đoạn 1888 đến 1945. Bảng thuyết minh đề cập tổ chức và hạ tầng đô thị; hình ảnh xe kéo tay góp phần tái hiện một khía cạnh đời sống thành thị thời kỳ đó.",
     "review_status": "approved",
     "source_reference": "Dataset/metadata/topics.json; ảnh 8883–8884"
+  },
+  {
+    "topic_id": "TOPIC010",
+    "language": "en",
+    "text": "This section introduces Da Nang's urban development from eighteen eighty-eight to nineteen forty-five. Information panels discuss urban organization and infrastructure. Photographs of hand-pulled rickshaws help illustrate one aspect of city life at the time.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8883–8884; English translation of the bundled Vietnamese narration"
   },
   {
     "topic_id": "TOPIC011",
@@ -77,11 +147,25 @@
     "source_reference": "Dataset/metadata/topics.json; ảnh 8861–8882"
   },
   {
+    "topic_id": "TOPIC011",
+    "language": "en",
+    "text": "The Social and Cultural Life under French Colonial Rule section introduces everyday objects such as gramophones, oil lamps, betel-chewing utensils, vessels, scales, irons, and copper kettles. These objects reflect daily social life. Their precise dates should be checked against individual labels.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8861–8882; English translation of the bundled Vietnamese narration"
+  },
+  {
     "topic_id": "TOPIC012",
     "language": "vi",
     "text": "Khu vực Đà Nẵng giai đoạn 1945 đến 1975 giới thiệu đời sống đô thị qua một số phương tiện và thiết bị sinh hoạt. Các tư liệu được ghi nhận gồm xe máy Gobel có nhãn năm 1950, ti vi, máy hát Akai, đài và máy ảnh.",
     "review_status": "approved",
     "source_reference": "Dataset/metadata/topics.json; ảnh 8885–8887"
+  },
+  {
+    "topic_id": "TOPIC012",
+    "language": "en",
+    "text": "The Da Nang from nineteen forty-five to nineteen seventy-five section introduces urban life through vehicles and household equipment. Recorded items include a Gobel motorcycle labeled nineteen fifty, televisions, an Akai music player, radios, and cameras.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8885–8887; English translation of the bundled Vietnamese narration"
   },
   {
     "topic_id": "TOPIC013",
@@ -91,11 +175,25 @@
     "source_reference": "Dataset/metadata/topics.json; ảnh 8888–8904"
   },
   {
+    "topic_id": "TOPIC013",
+    "language": "en",
+    "text": "This section introduces the war against the French and Spanish coalition from eighteen fifty-eight to eighteen sixty and the Nguyen Dynasty's defense system. The display includes materials about Nguyen Tri Phuong, cannons, ammunition, weapons, warship models, and reconstructed scenes.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8888–8904; English translation of the bundled Vietnamese narration"
+  },
+  {
     "topic_id": "TOPIC014",
     "language": "vi",
     "text": "Khu vực này giới thiệu các phong trào yêu nước tại Đà Nẵng trước năm 1930, gồm Nghĩa Hội, phong trào Duy Tân và phong trào chống thuế năm 1908. Tư liệu trưng bày có hình ảnh, bài viết, tài liệu và một số hiện vật gắn với các nhân vật được giới thiệu.",
     "review_status": "approved",
     "source_reference": "Dataset/metadata/topics.json; ảnh 8905–8911"
+  },
+  {
+    "topic_id": "TOPIC014",
+    "language": "en",
+    "text": "This section introduces patriotic movements in Da Nang before nineteen thirty, including the Nghia Hoi movement, the Duy Tan reform movement, and the anti-tax movement of nineteen oh eight. Displays include photographs, articles, documents, and objects associated with the people featured here.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8905–8911; English translation of the bundled Vietnamese narration"
   },
   {
     "topic_id": "TOPIC015",
@@ -105,11 +203,25 @@
     "source_reference": "Dataset/metadata/topics.json; ảnh 8912–8914"
   },
   {
+    "topic_id": "TOPIC015",
+    "language": "en",
+    "text": "The Revolutionary Movement in Da Nang from nineteen thirty to nineteen forty-five section presents materials about the first local communist organization. Displayed photographs, documents, and objects need to be checked against their labels to establish each item's precise connection.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8912–8914; English translation of the bundled Vietnamese narration"
+  },
+  {
     "topic_id": "TOPIC016",
     "language": "vi",
     "text": "Khu vực này giới thiệu Đà Nẵng trong kháng chiến chống thực dân Pháp giai đoạn 1945 đến 1954, với tư liệu về Xưởng vũ khí Nho Bản và sự tham gia chiến dịch Điện Biên Phủ. Bản vẽ, vũ khí tự chế, lựu đạn, khuôn đúc và ảnh tư liệu là các nhóm nội dung được ghi nhận.",
     "review_status": "approved",
     "source_reference": "Dataset/metadata/topics.json; ảnh 8915–8924"
+  },
+  {
+    "topic_id": "TOPIC016",
+    "language": "en",
+    "text": "This section introduces Da Nang during the resistance against French colonial rule from nineteen forty-five to nineteen fifty-four. It includes materials about the Nho Ban weapons workshop and participation in the Dien Bien Phu campaign. Recorded displays include drawings, improvised weapons, grenades, casting molds, and historical photographs.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8915–8924; English translation of the bundled Vietnamese narration"
   },
   {
     "topic_id": "TOPIC017",
@@ -119,11 +231,25 @@
     "source_reference": "Dataset/metadata/topics.json; ảnh 8925–8929"
   },
   {
+    "topic_id": "TOPIC017",
+    "language": "en",
+    "text": "The Da Nang during the Resistance against the United States section covers nineteen fifty-four to nineteen seventy-five. It introduces life and activities during the resistance. Cargo bicycles, motorcycles, ao dai dresses, and photographs of movements appear in the displays. Their owners and uses need to be verified against the labels.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8925–8929; English translation of the bundled Vietnamese narration"
+  },
+  {
     "topic_id": "TOPIC018",
     "language": "vi",
     "text": "Khu vực Biệt động thành Đà Nẵng giới thiệu hoạt động của lực lượng biệt động và các đồ dùng liên quan đến hoạt động bí mật. Tủ trưng bày có súng, ống nhòm, mũ, giấy tờ và một số dụng cụ nhỏ; chưa thể gắn chắc chắn từng món với một nhân vật cụ thể.",
     "review_status": "approved",
     "source_reference": "Dataset/metadata/topics.json; ảnh 8930–8939"
+  },
+  {
+    "topic_id": "TOPIC018",
+    "language": "en",
+    "text": "The Da Nang Urban Special Forces section introduces the force's activities and objects connected with covert operations. Display cases contain firearms, binoculars, hats, papers, and small tools. The available information does not yet reliably link individual objects to specific people.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8930–8939; English translation of the bundled Vietnamese narration"
   },
   {
     "topic_id": "TOPIC019",
@@ -133,11 +259,25 @@
     "source_reference": "Dataset/metadata/topics.json; ảnh 8940–8941"
   },
   {
+    "topic_id": "TOPIC019",
+    "language": "en",
+    "text": "The Mom No Base section introduces an operational site on Son Tra through information panels and photographs of the coastline, terrain, and remains of the base. This section mainly contains photographic materials. The available records do not identify separate objects with clear labels.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8940–8941; English translation of the bundled Vietnamese narration"
+  },
+  {
     "topic_id": "TOPIC020",
     "language": "vi",
     "text": "Khu vực này giới thiệu nhân vật Khuất Thúc Cự, được ghi trên bảng trưng bày là Chủ tịch Ủy ban kháng chiến huyện Tam Kỳ. Bộ quần áo kaki và một số vật dụng được đặt trong tủ gần đó; mối liên hệ của từng vật dụng cần được xác nhận trước khi thuyết minh chi tiết.",
     "review_status": "approved",
     "source_reference": "Dataset/metadata/topics.json; ảnh 8944–8948"
+  },
+  {
+    "topic_id": "TOPIC020",
+    "language": "en",
+    "text": "This section introduces Khuat Thuc Cu, identified on the exhibition panel as Chairman of the Tam Ky District Resistance Committee. A khaki outfit and several objects are displayed nearby. Each object's connection to him needs confirmation before a detailed account can be given.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8944–8948; English translation of the bundled Vietnamese narration"
   },
   {
     "topic_id": "TOPIC021",
@@ -147,11 +287,25 @@
     "source_reference": "Dataset/metadata/topics.json; ảnh 8949–8966"
   },
   {
+    "topic_id": "TOPIC021",
+    "language": "en",
+    "text": "The Behind Prison Doors section reflects on life in prison and wartime keepsakes. It contains many objects and documents. Identifying which items belong to particular people or stories requires further checking against the original labels.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8949–8966; English translation of the bundled Vietnamese narration"
+  },
+  {
     "topic_id": "TOPIC022",
     "language": "vi",
     "text": "Chủ đề này giới thiệu chiến công của Mẹ Nhu và bảy dũng sĩ Thanh Khê ngày 26 tháng 12 năm 1968. Bảng thuyết minh, chân dung và hình ảnh kỷ niệm là những tư liệu chính được ghi nhận trong khu vực trưng bày.",
     "review_status": "approved",
     "source_reference": "Dataset/metadata/topics.json; ảnh 8967"
+  },
+  {
+    "topic_id": "TOPIC022",
+    "language": "en",
+    "text": "This section introduces the actions of Mother Nhu and the seven Thanh Khe fighters on December twenty-sixth, nineteen sixty-eight. An information panel, portraits, and commemorative photographs are the main materials recorded in this exhibition area.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8967; English translation of the bundled Vietnamese narration"
   },
   {
     "topic_id": "TOPIC023",
@@ -161,11 +315,25 @@
     "source_reference": "Dataset/metadata/topics.json; ảnh 8968; 8981"
   },
   {
+    "topic_id": "TOPIC023",
+    "language": "en",
+    "text": "The K20 Revolutionary Base section presents traces of revolutionary activity through an information panel and photographs of houses, tunnel entrances, and tunnels. These materials help visitors picture the historic site introduced here.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8968; 8981; English translation of the bundled Vietnamese narration"
+  },
+  {
     "topic_id": "TOPIC024",
     "language": "vi",
     "text": "Chủ đề 76 ngày đêm đấu tranh của Đà Nẵng năm 1966 giới thiệu phong trào đấu tranh chính trị qua ảnh biểu tình, tư liệu báo chí và hình ảnh sinh hoạt. Một số hiện vật trong tủ cần được kiểm tra nhãn trước khi xác định mối liên hệ với sự kiện.",
     "review_status": "approved",
     "source_reference": "Dataset/metadata/topics.json; ảnh 8982–8989"
+  },
+  {
+    "topic_id": "TOPIC024",
+    "language": "en",
+    "text": "The Seventy-Six Days and Nights of Struggle in Da Nang in nineteen sixty-six section introduces a political protest movement through demonstration photographs, newspaper materials, and images of daily activities. Some objects need to have their labels checked before their connection to the event can be established.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8982–8989; English translation of the bundled Vietnamese narration"
   },
   {
     "topic_id": "TOPIC025",
@@ -175,11 +343,25 @@
     "source_reference": "Dataset/metadata/topics.json; ảnh 8990; 8992–8993"
   },
   {
+    "topic_id": "TOPIC025",
+    "language": "en",
+    "text": "This section introduces student protest movements through documents, publications, symbols, and photographs of demonstrations. Some equipment in the display cases lacks sufficiently clear labels, so this introduction focuses on the theme and materials that have been identified.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 8990; 8992–8993; English translation of the bundled Vietnamese narration"
+  },
+  {
     "topic_id": "TOPIC026",
     "language": "vi",
     "text": "Chủ đề Đặc khu ủy Quảng Đà giới thiệu tư liệu về tổ chức và hoạt động của cơ quan. Các vật dụng được ghi nhận gồm máy đánh chữ, máy ảnh, đồng hồ, tài liệu, thiết bị thông tin và đồ dùng cá nhân; thông tin cụ thể cần đối chiếu theo từng nhãn.",
     "review_status": "approved",
     "source_reference": "Dataset/metadata/topics.json; ảnh 9002–9007"
+  },
+  {
+    "topic_id": "TOPIC026",
+    "language": "en",
+    "text": "The Quang Da Special Zone Party Committee section introduces materials about the organization's structure and activities. Recorded objects include typewriters, cameras, clocks, documents, communications equipment, and personal belongings. Specific details need to be checked against each label.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 9002–9007; English translation of the bundled Vietnamese narration"
   },
   {
     "topic_id": "TOPIC027",
@@ -189,11 +371,25 @@
     "source_reference": "Dataset/metadata/topics.json; ảnh 9008–9012"
   },
   {
+    "topic_id": "TOPIC027",
+    "language": "en",
+    "text": "This section introduces the campaign to liberate Da Nang on March twenty-ninth, nineteen seventy-five. Recorded displays include flags, medals, photographs of forces entering the city, and materials about life after liberation.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 9008–9012; English translation of the bundled Vietnamese narration"
+  },
+  {
     "topic_id": "TOPIC028",
     "language": "vi",
     "text": "Chủ đề Chứng tích chiến tranh giới thiệu bom đạn và các dấu tích của chiến tranh tại Đà Nẵng. Tư liệu ghi nhận bom, đuôi bom, súng, đạn pháo và các bộ phận quân sự; tên gọi và thông số cần được kiểm tra đúng theo nhãn hiện vật.",
     "review_status": "approved",
     "source_reference": "Dataset/metadata/topics.json; ảnh 9013–9019"
+  },
+  {
+    "topic_id": "TOPIC028",
+    "language": "en",
+    "text": "The Traces of War section presents bombs, ammunition, and other evidence of warfare in Da Nang. Recorded objects include bombs, bomb tail fins, firearms, artillery shells, and military components. Names and technical details need to be verified against the object labels.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 9013–9019; English translation of the bundled Vietnamese narration"
   },
   {
     "topic_id": "TOPIC029",
@@ -203,11 +399,25 @@
     "source_reference": "Dataset/metadata/topics.json; ảnh 9020–9033"
   },
   {
+    "topic_id": "TOPIC029",
+    "language": "en",
+    "text": "This section addresses defoliants, the dangers of Agent Orange, and efforts to address the consequences of war. Recorded materials include newspapers, photographs, gas masks, military clothing and equipment, and documents. The grouping of these materials still needs confirmation.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 9020–9033; English translation of the bundled Vietnamese narration"
+  },
+  {
     "topic_id": "TOPIC030",
     "language": "vi",
     "text": "Chủ đề Đà Nẵng thời bao cấp, từ năm 1975 đến 1986, giới thiệu đời sống và bối cảnh kinh tế sau năm 1975. Bảng thuyết minh, hình ảnh và niên biểu là những tư liệu được ghi nhận; dữ liệu hiện có chưa xác định rõ các hiện vật rời thuộc riêng mục này.",
     "review_status": "approved",
     "source_reference": "Dataset/metadata/topics.json; ảnh 9034–9035"
+  },
+  {
+    "topic_id": "TOPIC030",
+    "language": "en",
+    "text": "The Da Nang during the Subsidy Period section covers nineteen seventy-five to nineteen eighty-six. It introduces daily life and the economic context after nineteen seventy-five through information panels, photographs, and timelines. The available records do not clearly identify separate objects belonging specifically to this section.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 9034–9035; English translation of the bundled Vietnamese narration"
   },
   {
     "topic_id": "TOPIC031",
@@ -217,11 +427,25 @@
     "source_reference": "Dataset/metadata/topics.json; ảnh 9035–9036"
   },
   {
+    "topic_id": "TOPIC031",
+    "language": "en",
+    "text": "This section introduces Da Nang in the early years of economic reform, from nineteen eighty-seven to nineteen ninety-seven. Information panels, photographs of urban construction, and timeline dates present selected changes during this period.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 9035–9036; English translation of the bundled Vietnamese narration"
+  },
+  {
     "topic_id": "TOPIC032",
     "language": "vi",
     "text": "Chủ đề Đà Nẵng tương lai giới thiệu định hướng phát triển thành phố qua bảng nội dung, màn hình và hình ảnh cảnh quan, công trình. Đây là nội dung về định hướng, không phải một giai đoạn lịch sử đã kết thúc.",
     "review_status": "approved",
     "source_reference": "Dataset/metadata/topics.json; ảnh 9037–9038"
+  },
+  {
+    "topic_id": "TOPIC032",
+    "language": "en",
+    "text": "The Da Nang of the Future section introduces the city's development directions through information panels, screens, and images of landscapes and buildings. This section concerns future plans and aspirations rather than a completed historical period.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 9037–9038; English translation of the bundled Vietnamese narration"
   },
   {
     "topic_id": "TOPIC033",
@@ -231,11 +455,25 @@
     "source_reference": "Dataset/metadata/topics.json; ảnh 9039–9045"
   },
   {
+    "topic_id": "TOPIC033",
+    "language": "en",
+    "text": "This section introduces the culture of Vietnamese communities in the Quang region and village community life through photographs of festivals and boat races, bronze drums, village documents, and ritual objects. Individual small objects need to be identified from their labels before more details can be added.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 9039–9045; English translation of the bundled Vietnamese narration"
+  },
+  {
     "topic_id": "TOPIC034",
     "language": "vi",
     "text": "Chủ đề Văn hóa biển giới thiệu đời sống, nghề nghiệp và tín ngưỡng của cư dân ven biển. Dụng cụ câu cá, thiết bị tín hiệu và định vị, cùng hình ảnh hoạt động nghề biển là các tư liệu được ghi nhận tại khu vực này.",
     "review_status": "approved",
     "source_reference": "Dataset/metadata/topics.json; ảnh 9046; 9050–9053"
+  },
+  {
+    "topic_id": "TOPIC034",
+    "language": "en",
+    "text": "The Maritime Culture section introduces the lives, occupations, and beliefs of coastal communities. Recorded materials include fishing tools, signaling and navigation equipment, and photographs of activities connected with maritime livelihoods.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 9046; 9050–9053; English translation of the bundled Vietnamese narration"
   },
   {
     "topic_id": "TOPIC035",
@@ -245,11 +483,25 @@
     "source_reference": "Dataset/metadata/topics.json; ảnh 9054–9055"
   },
   {
+    "topic_id": "TOPIC035",
+    "language": "en",
+    "text": "The Traditional Agriculture section introduces farming livelihoods and fishing in rice fields through an information panel. The available photographs do not show clear labels for individual farming tools, so further details need to be added after checking the objects.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 9054–9055; English translation of the bundled Vietnamese narration"
+  },
+  {
     "topic_id": "TOPIC036",
     "language": "vi",
     "text": "Chủ đề Nghề thủ công truyền thống giới thiệu nghề đan tre và nghề làm bánh tráng Túy Loan. Rổ, rá, nong nia, cối xay và dụng cụ làm bánh tráng cùng hình ảnh người làm nghề giúp minh họa các công việc thủ công được giới thiệu.",
     "review_status": "approved",
     "source_reference": "Dataset/metadata/topics.json; ảnh 9057–9058"
+  },
+  {
+    "topic_id": "TOPIC036",
+    "language": "en",
+    "text": "The Traditional Crafts section introduces bamboo weaving and Tuy Loan rice-paper making. Baskets, woven trays, grinding mills, rice-paper-making tools, and photographs of craftspeople illustrate the work presented here.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 9057–9058; English translation of the bundled Vietnamese narration"
   },
   {
     "topic_id": "TOPIC037",
@@ -259,10 +511,24 @@
     "source_reference": "Dataset/metadata/topics.json; ảnh 9056; 9059–9060"
   },
   {
+    "topic_id": "TOPIC037",
+    "language": "en",
+    "text": "The Performing Arts section introduces the performing traditions of the Quang region through costumes, drums, string instruments, tuong theatre figures, and performance films. Instrument names and theatrical roles need to be checked against labels before this narration can be completed.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 9056; 9059–9060; English translation of the bundled Vietnamese narration"
+  },
+  {
     "topic_id": "TOPIC038",
     "language": "vi",
     "text": "Chủ đề Đèn cổ giới thiệu bộ sưu tập đèn cổ qua bảng thuyết minh. Dữ liệu ảnh hiện có chưa cho thấy rõ các hiện vật đèn đi kèm, vì vậy chưa thể mô tả kiểu dáng, niên đại hay nguồn gốc của từng chiếc đèn.",
     "review_status": "approved",
     "source_reference": "Dataset/metadata/topics.json; ảnh 9061"
+  },
+  {
+    "topic_id": "TOPIC038",
+    "language": "en",
+    "text": "The Ancient Lamps section introduces a collection of old lamps through an information panel. The available photographs do not clearly show the accompanying lamps, so the shape, date, and origin of individual lamps cannot yet be described.",
+    "review_status": "approved",
+    "source_reference": "Dataset/metadata/topics.json; ảnh 9061; English translation of the bundled Vietnamese narration"
   }
 ]

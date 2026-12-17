@@ -3,6 +3,27 @@ import 'package:flutter_tts/flutter_tts.dart';
 class NarrationTtsService {
   final FlutterTts _tts = FlutterTts();
 
+  static String _normalizeLocale(String locale) =>
+      locale.replaceAll('_', '-').toLowerCase();
+
+  static String? findDeviceLocale(String language, List<String> locales) {
+    final requested = _normalizeLocale(language);
+    final preferred = requested == 'en'
+        ? 'en-us'
+        : requested == 'vi'
+            ? 'vi-vn'
+            : requested;
+    for (final target in [requested, preferred]) {
+      for (final locale in locales) {
+        if (_normalizeLocale(locale) == target) return locale;
+      }
+    }
+    for (final locale in locales) {
+      if (_normalizeLocale(locale).startsWith('$requested-')) return locale;
+    }
+    return null;
+  }
+
   Future<List<String>> getAvailableLanguages() async {
     final result = await _tts.getLanguages;
     if (result is! List) return [];
@@ -23,7 +44,9 @@ class NarrationTtsService {
                 'identifier': voice['identifier'].toString(),
             })
         .where(
-          (voice) => voice['locale']?.toLowerCase() == language.toLowerCase(),
+          (voice) =>
+              _normalizeLocale(voice['locale'] ?? '') ==
+              _normalizeLocale(language),
         )
         .toList();
   }
@@ -35,7 +58,7 @@ class NarrationTtsService {
   }) async {
     final availableLanguages = await getAvailableLanguages();
     final languageExists = availableLanguages.any(
-      (item) => item.toLowerCase() == language.toLowerCase(),
+      (item) => _normalizeLocale(item) == _normalizeLocale(language),
     );
 
     if (!languageExists || text.trim().isEmpty) return false;

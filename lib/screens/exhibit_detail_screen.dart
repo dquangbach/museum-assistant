@@ -35,6 +35,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
   List<Map<String, String>> _voices = [];
   Map<String, String>? _selectedVoice;
   String? _narrationMessage;
+  bool _changingNarrationLanguage = false;
   bool _isSpeaking = false;
   bool _isPaused = false;
   MuseumTopic? _topic;
@@ -123,8 +124,17 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
 
       final deviceLanguages = await _ttsService.getAvailableLanguages();
 
-      final selectedLanguage =
+      var selectedLanguage =
           topicNarrations.isEmpty ? 'vi' : topicNarrations.first.language;
+      final available = topicNarrations
+          .where((item) =>
+              _findDeviceLocale(item.language, deviceLanguages) != null)
+          .toList();
+      if (available.isNotEmpty) {
+        selectedLanguage = available.first.language;
+      }
+      final fallbackToEnglish = selectedLanguage == 'en' &&
+          _findDeviceLocale('vi', deviceLanguages) == null;
 
       MuseumNarration? narration;
       for (final item in topicNarrations) {
@@ -154,7 +164,9 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
         } else if (locale == null) {
           _narrationMessage = 'Thiết bị chưa có giọng đọc cho ngôn ngữ này.';
         } else {
-          _narrationMessage = null;
+          _narrationMessage = fallbackToEnglish
+              ? 'Máy chưa có giọng tiếng Việt. Đã chọn English để bạn nghe thuyết minh.'
+              : null;
         }
       });
     } catch (error) {
@@ -166,15 +178,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
   }
 
   String? _findDeviceLocale(String language, List<String> deviceLanguages) {
-    for (final locale in deviceLanguages) {
-      final normalized = locale.toLowerCase();
-      final requested = language.toLowerCase();
-
-      if (normalized == requested || normalized.startsWith('$requested-')) {
-        return locale;
-      }
-    }
-    return null;
+    return NarrationTtsService.findDeviceLocale(language, deviceLanguages);
   }
 
   Future<void> _playNarration() async {
@@ -229,37 +233,43 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
   }
 
   Future<void> _selectNarrationLanguage(String language) async {
-    await _stopNarration();
-
-    MuseumNarration? narration;
-    for (final item in _approvedNarrations) {
-      if (item.language == language) {
-        narration = item;
-        break;
+    if (_changingNarrationLanguage) return;
+    setState(() => _changingNarrationLanguage = true);
+    try {
+      await _stopNarration();
+      MuseumNarration? narration;
+      for (final item in _approvedNarrations) {
+        if (item.language == language) {
+          narration = item;
+          break;
+        }
       }
+      final locale = _findDeviceLocale(
+          language, await _ttsService.getAvailableLanguages());
+      final voices = locale == null
+          ? <Map<String, String>>[]
+          : await _ttsService.getVoices(locale);
+      if (!mounted) return;
+      setState(() {
+        _selectedLanguage = language;
+        _selectedNarration = narration;
+        _ttsLocale = locale;
+        _voices = voices;
+        _selectedVoice = voices.isEmpty ? null : voices.first;
+        _narrationMessage = narration == null
+            ? 'Chưa có thuyết minh được duyệt cho ngôn ngữ này.'
+            : locale == null
+                ? 'Máy chưa có giọng đọc cho ngôn ngữ này. Hãy thử chọn English hoặc cài thêm giọng đọc trong Cài đặt.'
+                : null;
+      });
+    } catch (_) {
+      if (mounted) {
+        setState(() =>
+            _narrationMessage = 'Không đổi được ngôn ngữ. Vui lòng thử lại.');
+      }
+    } finally {
+      if (mounted) setState(() => _changingNarrationLanguage = false);
     }
-
-    final locale = _findDeviceLocale(
-      language,
-      await _ttsService.getAvailableLanguages(),
-    );
-    final voices = locale == null
-        ? <Map<String, String>>[]
-        : await _ttsService.getVoices(locale);
-
-    if (!mounted) return;
-    setState(() {
-      _selectedLanguage = language;
-      _selectedNarration = narration;
-      _ttsLocale = locale;
-      _voices = voices;
-      _selectedVoice = voices.isEmpty ? null : voices.first;
-      _narrationMessage = narration == null
-          ? 'Chưa có thuyết minh được duyệt cho ngôn ngữ này.'
-          : locale == null
-              ? 'Thiết bị chưa có giọng đọc cho ngôn ngữ này.'
-              : null;
-    });
   }
 
   void _openImage(MuseumAsset asset) {
@@ -464,7 +474,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                           ),
                         ))
                     .toList(),
-                onChanged: _isSpeaking || _isPaused
+                onChanged: _changingNarrationLanguage
                     ? null
                     : (language) {
                         if (language != null) {
@@ -494,7 +504,8 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
             Wrap(
               spacing: 8,
               children: [
-                if (_selectedNarration != null &&
+                if (!_changingNarrationLanguage &&
+                    _selectedNarration != null &&
                     _ttsLocale != null &&
                     !_isSpeaking &&
                     !_isPaused)

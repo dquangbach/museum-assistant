@@ -227,3 +227,13 @@ CLI ingestion/index vẫn giữ retry dài để xử lý batch.
 Áp dụng trên máy chạy server bằng `docker compose up -d --build rag`.
 Không cần import lại catalog, embedding lại dữ liệu hoặc nạp lại Flutter.
 Giảm số ứng viên và cắt preview có thể làm giảm recall, cần thử các câu hỏi thực tế.
+
+### Thuyết minh tiếng Việt và tiếng Anh
+
+Mỗi topic có bản thuyết minh tiếng Việt và bản dịch tiếng Anh đóng gói trong app.
+Trong chi tiết topic, chọn Tiếng Việt hoặc English ở phần Thuyết minh rồi nhấn Nghe.
+App ưu tiên tiếng Việt khi máy có giọng phù hợp; nếu thiếu, tự chọn English khi có
+bản tiếng Anh và giọng Anh trên thiết bị. Đổi ngôn ngữ sẽ dừng bài đang đọc.
+Giọng đọc dùng TTS hệ thống của thiết bị; bản tiếng Anh dịch từ 38 bản tiếng Việt
+hiện có, tên riêng cần nghe thử trên thiết bị thật. Không cần gọi API dịch hoặc Gemini.
+Build và cài lại Flutter để cập nhật nội dung; không cần rebuild Docker hay index RAG.

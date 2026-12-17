@@ -113,7 +113,7 @@ Always record: timestamp, current agent, progress, test results, and exact next 
 
 ## Current Task
 
-- Đã tối ưu latency RAG: 5 ứng viên, rerank preview tối đa 1200 ký tự, RAG_USE_RERANK để bật/tắt trên HTTP và CLI chính, timeout Gemini 30s, tắt retry SDK và tối đa 2 lần gọi ở wrapper chia ngân sách timeout còn lại. Docker RAG trên Mac đã build/apply. Model hiện tại của người dùng gemini-2.5-flash-lite trả HTTP 404 qua Interactions; đang chờ lựa chọn model, chưa đổi cấu hình model.
+- Hoàn tất thuyết minh song ngữ VI/EN cho 38 topic, fallback English khi máy thiếu giọng VI, lựa chọn ngôn ngữ/giọng hệ thống trong màn chi tiết. Không cần thay đổi backend hoặc RAG.
 
 ---
 
@@ -160,9 +160,9 @@ Always record: timestamp, current agent, progress, test results, and exact next 
 
 ## Last Checkpoint
 
-- **Timestamp**: `2026-12-17T17:19:51+07:00`
+- **Timestamp**: `2026-12-17T22:09:41+07:00`
 - **Agent**: Codex
-- **Status**: Hoàn tất tối ưu RAG, build container rag trên Mac. Giữ rerank true mặc định, candidate=5, max_chars=1200; nguyên văn chunks cho Gemini được giữ. DUT query timeout=15s/max_retries=1; ingestion/index vẫn dùng timeout/retry gốc. Gemini timeout=30s, SDK attempts=1, wrapper tối đa 2 lần và timeout còn lại. .env/example và Compose đã đồng bộ, giữ key.
-- **Modified Files**: `.env` (ignored), `.env.example`, `docker-compose.yml`, `README.md`, `rag/src/config.py`, `rag/src/cli.py`, `rag/src/server.py`, `rag/src/retrieval/hybrid.py`, `rag/src/generation/{generator,gemini_client}.py`, `rag/tests/test_latency.py`, `AGENTS.md`.
-- **Test Results**: 49/49 tests PASS, Compose config/check diff PASS. Baseline Bàu Dũ retrieve=4.52s/rerank10=16.80s; optimized retrieve=0.74s/rerank5=5.47s/cached retrieve=0.09s. Một mẫu duy nhất, chưa đánh giá recall toàn kho. HTTP chat ngoài phạm vi trả answered=false. Chat hiện dùng gemini-2.5-flash-lite trả HTTP 404 qua Interactions. Model list có 3.5-flash-lite; kiểm tra tạm bằng model3.5/minimal PASS, full RAG trả lời đúng Bàu Dũ trong 12.65s. Không đổi model server. Timeout SDK theo thao tác mạng nên không hứa hard wall-clock deadline.
-- **Exact Next Action**: Chờ người dùng chọn sửa model qua câu hỏi async. Khuyến nghị gemini-3.5-flash-lite/minimal đã xác minh. Sau đó cập nhật .env và recreate rag, test chat bridge. Không cần re-ingest/index hay nạp Flutter.
+- **Status**: Bổ sung 38 bản dịch English vào narration asset, giữ nguyên 38 bản VI và source_reference. English kế thừa review_status approved của nội dung gốc, chưa được chuyên gia/người dùng duyệt bản dịch riêng. Screen tự chọn ngôn ngữ có giọng hệ thống (VI ưu tiên, EN fallback kèm thông báo), vẫn chọn thủ công; đổi ngôn ngữ dừng bài cũ và khóa thao tác trong khi đổi. Locale matching hỗ trợ en-US/en-GB/en_US. Không dùng dịch online hay sửa backend/RAG.
+- **Modified Files**: `assets/narration/narrations.json`, `lib/screens/exhibit_detail_screen.dart`, `lib/services/narration_tts_service.dart`, `test/narration_test.dart`, `README.md`, `AGENTS.md`.
+- **Test Results**: Flutter test 16/16 PASS (5 tests mới cho coverage 38x2, locale, máy chỉ EN, máy VI+EN và thiếu giọng); targeted analyze PASS; git diff --check PASS. So sánh JSON xác nhận 38 bản tiếng Việt giữ nguyên. Chưa nghe thử hoặc nạp trên iPhone/iOS16 thật.
+- **Exact Next Action**: Nạp lại app với API_BASE_URL đang dùng để nghe thử English trên iPhone, kiểm tra phát âm tên riêng. Không cần Docker rebuild hay import/index.
