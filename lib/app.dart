@@ -34,7 +34,7 @@ class _MuseumGuideAppState extends State<MuseumGuideApp> {
     return AppStateScope(
       notifier: _appState,
       child: MaterialApp(
-        title: 'Museo - Hướng Dẫn Bảo Tàng',
+        title: 'Museo Danang',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           useMaterial3: true,

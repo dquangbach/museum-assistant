@@ -142,7 +142,7 @@ Always record: timestamp, current agent, progress, test results, and exact next 
 - Backend FastAPI `pytest` (`tests/test_backend.py` + `tests/test_chat.py`) → **12/12 PASS** (`1.61s`).
 - Flutter `/Users/bach/flutter/bin/flutter test` → **5/5 PASS** (gồm `museum_api_test.dart`, `museum_qr_test.dart`, `HomeScreen` và `ChatScreen`).
 - Live operational scripts trên host Mac:
-  - `python3 rag/scripts/rebuild.py` → **PASS** (`11s`, `38 topics -> 294 chunks`, `BM25 275251 postings`, `Qdrant unchanged=294, api=0`).
+  - `python3 rag/scripts/rebuild.py` (sau khi thêm `rag/data/raw/general.md` với frontmatter `topic_id: GENERAL`, `group_id: GROUP00`) → **PASS** (`39 topics -> 701 chunks`, `BM25 605.777 postings / vocab=40.516 / synced=True`, `Qdrant points=701 / status=green`).
   - `python3 rag/scripts/stats.py` & `python3 rag/scripts/search.py --q "sung than cong thanh dien hai" --mode bm25 --top-k 2` → **PASS** (`0.07s`, `#1 TOPIC013_S05_C01`).
 - Live FastAPI Bridge `POST http://localhost:8002/api/v1/chat`:
   - `"Người xưa tại Bàu Dũ kiếm thức ăn bằng cách nào?"` → **PASS** (`HTTP 200`, `answered=True`, `model=gemini-4-hydrogen`, text thuần sạch, join thành công `TOPIC005` + 4 ảnh `/api/v1/assets/.../file` từ PostgreSQL; đồng thời xác minh `bm25_fallback` hoạt động mượt khi DUT AI trả 530).
@@ -160,9 +160,9 @@ Always record: timestamp, current agent, progress, test results, and exact next 
 
 ## Last Checkpoint
 
-- **Timestamp**: `2026-12-15 00:23` (Asia/Ho_Chi_Minh)
+- **Timestamp**: `2026-12-17T07:53:36+07:00`
 - **Agent**: Codex
-- **Status**: Đã thêm `.github/workflows/ci.yml`: push mọi nhánh, PR vào `main`, manual dispatch; Flutter analyze/test + APK debug artifact 7 ngày, backend pytest, RAG unittest, Compose config + build api/rag. Không có deploy hay secrets. README hướng dẫn trigger, jobs, artifact và branch protection.
-- **Modified Files**: `.github/workflows/ci.yml`, `README.md`, `AGENTS.md`; không sửa code sản phẩm.
-- **Test Results**: `git diff --check -- .github/workflows/ci.yml README.md AGENTS.md` PASS. Chưa chạy tests hoặc GitHub Actions tại máy; cần commit/push để workflow chạy lần đầu.
-- **Exact Next Action**: Stage thay đổi liên quan, commit và push nhánh hiện tại; sau đó xem tab GitHub Actions để kiểm tra lần chạy đầu và tải APK artifact.
+- **Status**: Đối chiếu .env với .env.example/config/Compose. Bổ sung 8 biến còn thiếu bằng default mẫu; loại 5 khai báo RAG lặp, giữ nguyên giá trị hiệu lực và các key. Các biến thiếu đã có fallback trong code/Compose, chưa tìm thấy lỗi embedding/rerank ở runtime.
+- **Modified Files**: `.env` (gitignored), `AGENTS.md`.
+- **Test Results**: Compose config --quiet PASS; .env ignored; các container api/db/qdrant/rag healthy; live DUT /embed PASS (1024d), /rerank PASS (2 kết quả). Kiểm tra tất cả biến mẫu đã có và giá trị trước sửa được bảo toàn PASS. Không đổi dữ liệu/index hoặc gọi Gemini.
+- **Exact Next Action**: Nếu người dùng vẫn gặp lỗi, lấy thông báo và lệnh cụ thể để xác định môi trường chạy lỗi; embedding/rerank trong Docker hiện đang hoạt động.
