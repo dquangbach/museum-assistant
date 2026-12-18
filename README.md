@@ -237,3 +237,11 @@ bản tiếng Anh và giọng Anh trên thiết bị. Đổi ngôn ngữ sẽ d�
 Giọng đọc dùng TTS hệ thống của thiết bị; bản tiếng Anh dịch từ 38 bản tiếng Việt
 hiện có, tên riêng cần nghe thử trên thiết bị thật. Không cần gọi API dịch hoặc Gemini.
 Build và cài lại Flutter để cập nhật nội dung; không cần rebuild Docker hay index RAG.
+
+### QR cho toàn bộ topic
+
+Bộ QR của 38 topic nằm tại [docs/qr-samples/topics](docs/qr-samples/topics/README.md).
+Mở `docs/qr-samples/topics/index.html` trong trình duyệt để xem hoặc in các mã kèm tên topic.
+Quét bằng chức năng Quét QR trong app; backend cần đang chạy và được app truy cập.
+QR chứa ID topic nên không cần tạo lại khi đổi URL Cloudflare/IP.
+Tạo lại trên macOS bằng `swift scripts/generate_topic_qr.swift`.

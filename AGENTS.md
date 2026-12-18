@@ -160,9 +160,9 @@ Always record: timestamp, current agent, progress, test results, and exact next 
 
 ## Last Checkpoint
 
-- **Timestamp**: `2026-12-17T22:09:41+07:00`
+- **Timestamp**: `2026-12-18T10:11:43+07:00`
 - **Agent**: Codex
-- **Status**: Bổ sung 38 bản dịch English vào narration asset, giữ nguyên 38 bản VI và source_reference. English kế thừa review_status approved của nội dung gốc, chưa được chuyên gia/người dùng duyệt bản dịch riêng. Screen tự chọn ngôn ngữ có giọng hệ thống (VI ưu tiên, EN fallback kèm thông báo), vẫn chọn thủ công; đổi ngôn ngữ dừng bài cũ và khóa thao tác trong khi đổi. Locale matching hỗ trợ en-US/en-GB/en_US. Không dùng dịch online hay sửa backend/RAG.
-- **Modified Files**: `assets/narration/narrations.json`, `lib/screens/exhibit_detail_screen.dart`, `lib/services/narration_tts_service.dart`, `test/narration_test.dart`, `README.md`, `AGENTS.md`.
-- **Test Results**: Flutter test 16/16 PASS (5 tests mới cho coverage 38x2, locale, máy chỉ EN, máy VI+EN và thiếu giọng); targeted analyze PASS; git diff --check PASS. So sánh JSON xác nhận 38 bản tiếng Việt giữ nguyên. Chưa nghe thử hoặc nạp trên iPhone/iOS16 thật.
-- **Exact Next Action**: Nạp lại app với API_BASE_URL đang dùng để nghe thử English trên iPhone, kiểm tra phát âm tên riêng. Không cần Docker rebuild hay import/index.
+- **Status**: Tạo đủ 38 PNG QR topic từ Dataset/metadata/topics.json, payload museum://topic/TOPICxxx. Có manifest JSON, README danh mục và index.html xem/in với tên topic. Giữ ảnh QR demo cũ. Thêm script Swift tái tạo trên macOS dùng CoreImage/Vision, không thêm dependency backend/app.
+- **Modified Files**: `scripts/generate_topic_qr.swift`, `docs/qr-samples/topics/` (38 PNG + manifest.json + README.md + index.html), `README.md`, `AGENTS.md`.
+- **Test Results**: Vision decode từng PNG 38/38 PASS; live API qr/resolve 38/38 PASS; manifest khớp metadata và đủ 38 PNG PASS; kiểm tra trực quan TOPIC038 có viền trắng/độ nét phù hợp. Chưa quét camera iPhone thật.
+- **Exact Next Action**: Mở index.html bằng trình duyệt trên Mac hoặc in, rồi dùng Quét QR trong app để mở topic. Không cần rebuild Flutter/Docker.

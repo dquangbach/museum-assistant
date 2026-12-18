@@ -1,0 +1,230 @@
+[
+  {
+    "file" : "TOPIC001.png",
+    "payload" : "museum://topic/TOPIC001",
+    "title" : "Khái quát Bảo tàng Đà Nẵng",
+    "topic_id" : "TOPIC001"
+  },
+  {
+    "file" : "TOPIC002.png",
+    "payload" : "museum://topic/TOPIC002",
+    "title" : "Thiên nhiên",
+    "topic_id" : "TOPIC002"
+  },
+  {
+    "file" : "TOPIC003.png",
+    "payload" : "museum://topic/TOPIC003",
+    "title" : "Hệ sinh thái biển",
+    "topic_id" : "TOPIC003"
+  },
+  {
+    "file" : "TOPIC004.png",
+    "payload" : "museum://topic/TOPIC004",
+    "title" : "Địa chất khoáng sản",
+    "topic_id" : "TOPIC004"
+  },
+  {
+    "file" : "TOPIC005.png",
+    "payload" : "museum://topic/TOPIC005",
+    "title" : "Đà Nẵng thời tiền – sơ sử; văn hóa Sa Huỳnh",
+    "topic_id" : "TOPIC005"
+  },
+  {
+    "file" : "TOPIC006.png",
+    "payload" : "museum://topic/TOPIC006",
+    "title" : "Đà Nẵng thời kỳ văn hóa Champa",
+    "topic_id" : "TOPIC006"
+  },
+  {
+    "file" : "TOPIC007.png",
+    "payload" : "museum://topic/TOPIC007",
+    "title" : "Làng xã",
+    "topic_id" : "TOPIC007"
+  },
+  {
+    "file" : "TOPIC008.png",
+    "payload" : "museum://topic/TOPIC008",
+    "title" : "Đà Nẵng – thương cảng sầm uất thời Nguyễn",
+    "topic_id" : "TOPIC008"
+  },
+  {
+    "file" : "TOPIC009.png",
+    "payload" : "museum://topic/TOPIC009",
+    "title" : "Đà Nẵng thời phong kiến",
+    "topic_id" : "TOPIC009"
+  },
+  {
+    "file" : "TOPIC010.png",
+    "payload" : "museum://topic/TOPIC010",
+    "title" : "Đô thị Đà Nẵng thời thuộc Pháp (1888–1945)",
+    "topic_id" : "TOPIC010"
+  },
+  {
+    "file" : "TOPIC011.png",
+    "payload" : "museum://topic/TOPIC011",
+    "title" : "Văn hóa xã hội thời thuộc Pháp",
+    "topic_id" : "TOPIC011"
+  },
+  {
+    "file" : "TOPIC012.png",
+    "payload" : "museum://topic/TOPIC012",
+    "title" : "Đà Nẵng 1945–1975: đời sống đô thị",
+    "topic_id" : "TOPIC012"
+  },
+  {
+    "file" : "TOPIC013.png",
+    "payload" : "museum://topic/TOPIC013",
+    "title" : "Cuộc chiến với liên quân Pháp – Tây Ban Nha (1858–1860)",
+    "topic_id" : "TOPIC013"
+  },
+  {
+    "file" : "TOPIC014.png",
+    "payload" : "museum://topic/TOPIC014",
+    "title" : "Các phong trào yêu nước tại Đà Nẵng trước 1930",
+    "topic_id" : "TOPIC014"
+  },
+  {
+    "file" : "TOPIC015.png",
+    "payload" : "museum://topic/TOPIC015",
+    "title" : "Phong trào cách mạng tại Đà Nẵng 1930–1945",
+    "topic_id" : "TOPIC015"
+  },
+  {
+    "file" : "TOPIC016.png",
+    "payload" : "museum://topic/TOPIC016",
+    "title" : "Đà Nẵng trong kháng chiến chống thực dân Pháp (1945–1954)",
+    "topic_id" : "TOPIC016"
+  },
+  {
+    "file" : "TOPIC017.png",
+    "payload" : "museum://topic/TOPIC017",
+    "title" : "Đà Nẵng trong kháng chiến chống đế quốc Mỹ (1954–1975)",
+    "topic_id" : "TOPIC017"
+  },
+  {
+    "file" : "TOPIC018.png",
+    "payload" : "museum://topic/TOPIC018",
+    "title" : "Biệt động thành Đà Nẵng",
+    "topic_id" : "TOPIC018"
+  },
+  {
+    "file" : "TOPIC019.png",
+    "payload" : "museum://topic/TOPIC019",
+    "title" : "Căn cứ Mõm Nỏ",
+    "topic_id" : "TOPIC019"
+  },
+  {
+    "file" : "TOPIC020.png",
+    "payload" : "museum://topic/TOPIC020",
+    "title" : "Khuất Thúc Cự – Chủ tịch Ủy ban kháng chiến huyện Tam Kỳ",
+    "topic_id" : "TOPIC020"
+  },
+  {
+    "file" : "TOPIC021.png",
+    "payload" : "museum://topic/TOPIC021",
+    "title" : "Trong cánh cửa lao tù",
+    "topic_id" : "TOPIC021"
+  },
+  {
+    "file" : "TOPIC022.png",
+    "payload" : "museum://topic/TOPIC022",
+    "title" : "Chiến công của Mẹ Nhu và bảy dũng sĩ Thanh Khê (26/12/1968)",
+    "topic_id" : "TOPIC022"
+  },
+  {
+    "file" : "TOPIC023.png",
+    "payload" : "museum://topic/TOPIC023",
+    "title" : "Căn cứ cách mạng K20",
+    "topic_id" : "TOPIC023"
+  },
+  {
+    "file" : "TOPIC024.png",
+    "payload" : "museum://topic/TOPIC024",
+    "title" : "76 ngày đêm sôi sục đấu tranh của Đà Nẵng (1966)",
+    "topic_id" : "TOPIC024"
+  },
+  {
+    "file" : "TOPIC025.png",
+    "payload" : "museum://topic/TOPIC025",
+    "title" : "Phong trào đấu tranh của học sinh, sinh viên",
+    "topic_id" : "TOPIC025"
+  },
+  {
+    "file" : "TOPIC026.png",
+    "payload" : "museum://topic/TOPIC026",
+    "title" : "Đặc khu ủy Quảng Đà",
+    "topic_id" : "TOPIC026"
+  },
+  {
+    "file" : "TOPIC027.png",
+    "payload" : "museum://topic/TOPIC027",
+    "title" : "Chiến dịch giải phóng Đà Nẵng (29/3/1975)",
+    "topic_id" : "TOPIC027"
+  },
+  {
+    "file" : "TOPIC028.png",
+    "payload" : "museum://topic/TOPIC028",
+    "title" : "Chứng tích chiến tranh; Đà Nẵng – kho bom đạn khổng lồ",
+    "topic_id" : "TOPIC028"
+  },
+  {
+    "file" : "TOPIC029.png",
+    "payload" : "museum://topic/TOPIC029",
+    "title" : "Chất khai quang và hiểm họa “da cam”; khắc phục hậu quả chiến tranh",
+    "topic_id" : "TOPIC029"
+  },
+  {
+    "file" : "TOPIC030.png",
+    "payload" : "museum://topic/TOPIC030",
+    "title" : "Đà Nẵng thời “bao cấp” (1975–1986)",
+    "topic_id" : "TOPIC030"
+  },
+  {
+    "file" : "TOPIC031.png",
+    "payload" : "museum://topic/TOPIC031",
+    "title" : "Đà Nẵng những năm đầu “đổi mới” (1987–1997)",
+    "topic_id" : "TOPIC031"
+  },
+  {
+    "file" : "TOPIC032.png",
+    "payload" : "museum://topic/TOPIC032",
+    "title" : "Đà Nẵng tương lai",
+    "topic_id" : "TOPIC032"
+  },
+  {
+    "file" : "TOPIC033.png",
+    "payload" : "museum://topic/TOPIC033",
+    "title" : "Văn hóa người Việt xứ Quảng; sinh hoạt cộng đồng làng xã",
+    "topic_id" : "TOPIC033"
+  },
+  {
+    "file" : "TOPIC034.png",
+    "payload" : "museum://topic/TOPIC034",
+    "title" : "Văn hóa biển",
+    "topic_id" : "TOPIC034"
+  },
+  {
+    "file" : "TOPIC035.png",
+    "payload" : "museum://topic/TOPIC035",
+    "title" : "Nghề nông truyền thống",
+    "topic_id" : "TOPIC035"
+  },
+  {
+    "file" : "TOPIC036.png",
+    "payload" : "museum://topic/TOPIC036",
+    "title" : "Nghề thủ công truyền thống",
+    "topic_id" : "TOPIC036"
+  },
+  {
+    "file" : "TOPIC037.png",
+    "payload" : "museum://topic/TOPIC037",
+    "title" : "Nghệ thuật trình diễn",
+    "topic_id" : "TOPIC037"
+  },
+  {
+    "file" : "TOPIC038.png",
+    "payload" : "museum://topic/TOPIC038",
+    "title" : "Đèn cổ",
+    "topic_id" : "TOPIC038"
+  }
+]
